@@ -1,0 +1,5684 @@
+{
+ "generated": "2026-12-23T18:00:35Z",
+ "pages": [
+  {
+   "id": "systems-server",
+   "blocks": [
+    {
+     "x": "Every system in `ServerScriptService.server`, grouped by folder. The system name is the name used by the Game tab, `#moduletoggle` and the disabled-system list. The Library column shows whether server plugins can load the module with `von.loadlibrary`; see [Libraries](libraries).",
+     "t": "p"
+    },
+    {
+     "x": "combat",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`bodylook`",
+       "Replicates where each character is looking",
+       "Yes"
+      ],
+      [
+       "`combat`",
+       "Damage, shots and reloads. Every hit passes through `combat.damage`.",
+       "Yes"
+      ],
+      [
+       "`dodge`",
+       "Validates dodges and sets the invulnerability window",
+       "Yes"
+      ],
+      [
+       "`fatigue`",
+       "Block fatigue",
+       "Yes"
+      ],
+      [
+       "`gore`",
+       "Blood effects",
+       "Yes"
+      ],
+      [
+       "`immortal`",
+       "Keeps models tagged `Immortal` at full health",
+       "Yes"
+      ],
+      [
+       "`injured`",
+       "Injury trails and the injured warning",
+       "Yes"
+      ],
+      [
+       "`melee`",
+       "Melee swings, hits and blocks for players and bots",
+       "Yes"
+      ],
+      [
+       "`ragdoll`",
+       "Ragdolls dead characters",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "core",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`chat`",
+       "System chat messages",
+       "Hidden"
+      ],
+      [
+       "`datastore`",
+       "Opens data stores scoped to the GamePage",
+       "Hidden"
+      ],
+      [
+       "`docks`",
+       "Loads and unloads GamePage plugins on the server",
+       "Hidden"
+      ],
+      [
+       "`menu`",
+       "Menu requests",
+       "Hidden"
+      ],
+      [
+       "`netgraph`",
+       "Answers net graph probes with the server's tick and frame statistics. Core: runs in every place and mode and cannot be disabled.",
+       "Hidden"
+      ],
+      [
+       "`serverlist`",
+       "Lists this server in the server browser",
+       "Hidden"
+      ],
+      [
+       "`vonicide`",
+       "Server side of the IDE",
+       "Hidden"
+      ],
+      [
+       "`vonicmenu`",
+       "Server side of the VonIC menu",
+       "Hidden"
+      ],
+      [
+       "`vonicserver`",
+       "Reads the launch record and configures a VonIC server",
+       "Hidden"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "debug",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`cheatmenu`",
+       "Admin test tools",
+       "Hidden"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "items",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`beartrap`",
+       "Places bear traps, traps Von and breaks traps when he escapes",
+       "Yes"
+      ],
+      [
+       "`cash`",
+       "Cash balances, rewards and spending",
+       "Yes"
+      ],
+      [
+       "`cashpickups`",
+       "Spawns cash pickups and pays the player who collects one",
+       "Yes"
+      ],
+      [
+       "`dropping`",
+       "Drops the held tool at the player's position, outside walls",
+       "Yes"
+      ],
+      [
+       "`flashlight`",
+       "Flashlight state for every player",
+       "Yes"
+      ],
+      [
+       "`gunrig`",
+       "Attaches held guns to the arm of players and bots",
+       "Yes"
+      ],
+      [
+       "`inventory`",
+       "Gives tools and the spawn loadout",
+       "Yes"
+      ],
+      [
+       "`itemsounds`",
+       "Plays the pickup sound when a tool enters a backpack",
+       "Yes"
+      ],
+      [
+       "`medkit`",
+       "Medkit healing",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "players",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`bots`",
+       "Server-controlled bot characters",
+       "Yes"
+      ],
+      [
+       "`settingsstore`",
+       "Saves and loads each player's settings",
+       "Hidden"
+      ],
+      [
+       "`states`",
+       "Player states: bleeding, fear, winded, adrenaline",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "round",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`daynight`",
+       "Lighting and clock for each phase, and the GamePage sky",
+       "Yes"
+      ],
+      [
+       "`deathnotice`",
+       "Sends every kill feed row and death card. Disabled by the Kill feed setting.",
+       "Yes"
+      ],
+      [
+       "`duels`",
+       "Sets the `PvP` attribute of `ReplicatedStorage.Guns` in duels mode",
+       "Yes"
+      ],
+      [
+       "`dweekly`",
+       "Weekly map dressing",
+       "Yes"
+      ],
+      [
+       "`hardcore`",
+       "Team kill warnings and hardcore bans",
+       "Yes"
+      ],
+      [
+       "`lightseed`",
+       "Sets the random Workspace `lightseed` attribute",
+       "Yes"
+      ],
+      [
+       "`notices`",
+       "Notices at the top of the screen",
+       "Yes"
+      ],
+      [
+       "`round`",
+       "The day, dusk and night cycle around Von",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "shop",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`merchant`",
+       "The merchant and his sunset sequence",
+       "Yes"
+      ],
+      [
+       "`shop`",
+       "Purchases and saved loadouts",
+       "Yes"
+      ],
+      [
+       "`shopdoors`",
+       "Opens doors tagged `ShopDoor` when a character is near",
+       "Yes"
+      ],
+      [
+       "`shutters`",
+       "Store shutters",
+       "Yes"
+      ],
+      [
+       "`storeclose`",
+       "Closes the store at sundown and moves players out",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "von",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`QTEServer`",
+       "Server side of the grab minigame",
+       "Yes"
+      ],
+      [
+       "`interactions`",
+       "Unequips the held tool while the `Interacting` attribute is true",
+       "Yes"
+      ],
+      [
+       "`von`",
+       "The Von boss",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    },
+    {
+     "x": "world",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`collision`",
+       "Puts player characters in the `Players` collision group",
+       "Yes"
+      ],
+      [
+       "`destructables`",
+       "Breakable wood and glass",
+       "Yes"
+      ],
+      [
+       "`props`",
+       "Respawns training dummies in instances tagged `TrainingDummy`",
+       "Yes"
+      ],
+      [
+       "`spawning`",
+       "Joining, respawning and spawn selection",
+       "Yes"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description",
+      "Library"
+     ]
+    }
+   ],
+   "title": "Server systems"
+  },
+  {
+   "id": "systems-client",
+   "blocks": [
+    {
+     "x": "Every system in `StarterPlayerScripts.client`, grouped by folder. The system name is the name used by the Game tab, `#moduletoggle` and the disabled-system list. Client systems are inside PlayerScripts, which is hidden from plugins.",
+     "t": "p"
+    },
+    {
+     "x": "camera",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`camera`",
+       "Camera rig and camera shake"
+      ],
+      [
+       "`charactercamera`",
+       "First-person camera on the character's head"
+      ],
+      [
+       "`mouselock`",
+       "Locks the mouse in first person and releases it in menus and the IDE"
+      ],
+      [
+       "`thirdperson`",
+       "Third-person camera"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "combat",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`aimassist`",
+       "Aim assist for gamepad and touch"
+      ],
+      [
+       "`combatfx`",
+       "Tracers, impacts, holes and shot sounds"
+      ],
+      [
+       "`crosshair`",
+       "Crosshair and spread display"
+      ],
+      [
+       "`dodge`",
+       "Dodge input"
+      ],
+      [
+       "`gunhead`",
+       "Applies gun animation head movement to the camera"
+      ],
+      [
+       "`guns`",
+       "Firing, reloading and aiming"
+      ],
+      [
+       "`hitfeedback`",
+       "Hit markers and hit sounds"
+      ],
+      [
+       "`lean`",
+       "Leaning"
+      ],
+      [
+       "`melee`",
+       "Melee swings and blocks"
+      ],
+      [
+       "`qte`",
+       "Grab minigame prompts"
+      ],
+      [
+       "`stunhit`",
+       "Flash, sparks and light at stun hits"
+      ],
+      [
+       "`viewmodel`",
+       "First-person arms and weapon"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "core",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`docks`",
+       "Loads and unloads GamePage plugins on the client"
+      ],
+      [
+       "`duels`",
+       "Hides survival interface in duels mode"
+      ],
+      [
+       "`input`",
+       "Detects the input device and switches input contexts"
+      ],
+      [
+       "`states`",
+       "Client side of player states"
+      ],
+      [
+       "`vitals`",
+       "Heartbeat and vignette from health"
+      ],
+      [
+       "`vonic`",
+       "Loads VonIC before other systems"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "fx",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`ambience`",
+       "Ambient sound for each phase"
+      ],
+      [
+       "`blackout`",
+       "Black screen during executions"
+      ],
+      [
+       "`bloodmoon`",
+       "Blood moon sky and color grading"
+      ],
+      [
+       "`bloodmoontitle`",
+       "Blood moon title card"
+      ],
+      [
+       "`death`",
+       "Death screen and camera"
+      ],
+      [
+       "`destructables`",
+       "Debris from broken wood and glass"
+      ],
+      [
+       "`gore`",
+       "Blood, mist and limbs"
+      ],
+      [
+       "`lowhealthfx`",
+       "Low-health color, blur and distortion"
+      ],
+      [
+       "`ragdoll`",
+       "Ragdoll physics and removal of old bodies"
+      ],
+      [
+       "`screenfx`",
+       "Flashbangs and other full-screen flashes"
+      ],
+      [
+       "`specks`",
+       "Dust particles near the camera"
+      ],
+      [
+       "`streetlights`",
+       "Street lights and power outages"
+      ],
+      [
+       "`windowlights`",
+       "Lit windows at night"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "hud",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`cash`",
+       "Cash pickup messages"
+      ],
+      [
+       "`chat`",
+       "Chat window"
+      ],
+      [
+       "`daytimer`",
+       "Day and night timer"
+      ],
+      [
+       "`deathnotice`",
+       "Death card"
+      ],
+      [
+       "`disabledui`",
+       "Hides interface elements whose system is disabled"
+      ],
+      [
+       "`fatiguebar`",
+       "Block fatigue bar"
+      ],
+      [
+       "`healthbar`",
+       "Health bar"
+      ],
+      [
+       "`keylegend`",
+       "Key hints, including plugin bindings"
+      ],
+      [
+       "`killfeed`",
+       "Kill feed"
+      ],
+      [
+       "`netgraph`",
+       "Draws the net graph in its own screen above every other interface, dialog boxes included. Core: runs in every place and mode and cannot be disabled."
+      ],
+      [
+       "`notices`",
+       "Displays notices sent by the server"
+      ],
+      [
+       "`safezone`",
+       "Keeps the interface inside the device safe area"
+      ],
+      [
+       "`stambars`",
+       "Stamina bars"
+      ],
+      [
+       "`survivalscreen`",
+       "End-of-round survival screen"
+      ],
+      [
+       "`talk`",
+       "Chat sound"
+      ],
+      [
+       "`touchlayout`",
+       "Touch controls"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "items",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`beartrap`",
+       "Bear trap placement"
+      ],
+      [
+       "`dropping`",
+       "Dropping the held item"
+      ],
+      [
+       "`emotes`",
+       "Emotes"
+      ],
+      [
+       "`flashlight`",
+       "Flashlight beam"
+      ],
+      [
+       "`medkit`",
+       "Medkit use"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "menus",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`menu`",
+       "Main menu"
+      ],
+      [
+       "`menunav`",
+       "Gamepad menu navigation"
+      ],
+      [
+       "`settingsclient`",
+       "Settings menu"
+      ],
+      [
+       "`shop`",
+       "Shop window"
+      ],
+      [
+       "`storekick`",
+       "Fade when the store closes"
+      ],
+      [
+       "`survivalmenu`",
+       "Survival menu"
+      ],
+      [
+       "`vonicide`",
+       "The IDE"
+      ],
+      [
+       "`vonicmenu`",
+       "The VonIC menu"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "movement",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`animate`",
+       "Character animations. The server also runs it for bots."
+      ],
+      [
+       "`antistuck`",
+       "Frees characters stuck inside geometry"
+      ],
+      [
+       "`bodylook`",
+       "Bends other characters toward where they look"
+      ],
+      [
+       "`firstpersonbody`",
+       "Shows the local body in first person"
+      ],
+      [
+       "`footsteps`",
+       "Footsteps of players and bots within 150 studs"
+      ],
+      [
+       "`headlook`",
+       "Turns each Von's head toward his look target"
+      ],
+      [
+       "`hybrid`",
+       "Switches hybrid tools between gun and melee"
+      ],
+      [
+       "`movement`",
+       "Stamina, sprinting and crouching"
+      ],
+      [
+       "`movementmode`",
+       "Selects Optics or Humanoid movement"
+      ],
+      [
+       "`rootfollow`",
+       "Applies animation root motion to bodies"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    },
+    {
+     "x": "von",
+     "t": "h"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`interactions`",
+       "Client side of Von's interactions"
+      ],
+      [
+       "`rushfx`",
+       "Static before a Von rush"
+      ],
+      [
+       "`vondebug`",
+       "Von debug overlay"
+      ],
+      [
+       "`vonfx`",
+       "Effects when Von is near"
+      ],
+      [
+       "`vonsummon`",
+       "Summon pentagram and smoke"
+      ]
+     ],
+     "head": [
+      "System",
+      "Description"
+     ]
+    }
+   ],
+   "title": "Client systems"
+  },
+  {
+   "id": "net-messages",
+   "blocks": [
+    {
+     "x": "Every message declared in `shared.net.messages`. A request is answered with `net.handle` on the server and sent with `net.ask` on the client. Args lists the types checked on client-to-server calls. Reserved messages cannot be used through the [net](lib-shared-net) library.",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`blocked`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`bloodsquirt`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`cash`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`chatmsg`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`clash`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`coretamper`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`deathnotice`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`destruct`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`dockdiag`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`dockdiagresult`",
+       "Event",
+       "`string, string, string?, boolean?`",
+       "Reserved"
+      ],
+      [
+       "`dockfetch`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`dockhello`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`dockload`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`docknet`",
+       "Event",
+       "`string, string, any, any, any, any, any, any, any, any`",
+       "Reserved"
+      ],
+      [
+       "`dockstate`",
+       "Event",
+       "`string, string`",
+       "Reserved"
+      ],
+      [
+       "`dockunload`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`dodge`",
+       "Event",
+       "`Vector3`",
+       ""
+      ],
+      [
+       "`dodged`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`drop`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`execbleed`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`executioncamera`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`flashbang`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`flashlight`",
+       "Event",
+       "`boolean`",
+       ""
+      ],
+      [
+       "`getsettings`",
+       "Request",
+       "",
+       "Reserved"
+      ],
+      [
+       "`gibsound`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`goreburst`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`gorecloud`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`gunfire`",
+       "Event",
+       "`Instance, Vector3, Vector3, Instance?, Vector3?`",
+       ""
+      ],
+      [
+       "`gunreload`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`gunreloadcancel`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`gunshot`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`hybridswitch`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`impact`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`interactionfire`",
+       "Event",
+       "`Instance, Instance?`",
+       ""
+      ],
+      [
+       "`killfeed`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`lean`",
+       "Unreliable event",
+       "`number`",
+       ""
+      ],
+      [
+       "`leans`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`limbimpact`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`limbmist`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`loadingdone`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`lookpitch`",
+       "Unreliable event",
+       "`number`",
+       ""
+      ],
+      [
+       "`lookpitches`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`machetetrade`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`medkitcancel`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`medkitdone`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`medkitdrop`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`medkituse`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`meleeblock`",
+       "Event",
+       "`Instance`",
+       ""
+      ],
+      [
+       "`meleehit`",
+       "Event",
+       "`Instance, Instance, Vector3`",
+       ""
+      ],
+      [
+       "`meleeswing`",
+       "Event",
+       "`Instance, number`",
+       ""
+      ],
+      [
+       "`menurequest`",
+       "Request",
+       "`string, any`",
+       "Reserved"
+      ],
+      [
+       "`menustatus`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`netping`",
+       "Unreliable event",
+       "`number, number`",
+       ""
+      ],
+      [
+       "`netpong`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`notice`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`roundresults`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`setsetting`",
+       "Event",
+       "`string, any`",
+       "Reserved"
+      ],
+      [
+       "`settingsinfo`",
+       "Event",
+       "",
+       "Reserved"
+      ],
+      [
+       "`shake`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`shopbuy`",
+       "Event",
+       "`string`",
+       ""
+      ],
+      [
+       "`shopresult`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`storekick`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`survivalplay`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`trapplace`",
+       "Event",
+       "`Instance, Vector3, number`",
+       ""
+      ],
+      [
+       "`vondesummon`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vondesummonflash`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vonhit`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vonicide`",
+       "Request",
+       "`string, any`",
+       "Reserved"
+      ],
+      [
+       "`vonicmenu`",
+       "Request",
+       "`string, any`",
+       "Reserved"
+      ],
+      [
+       "`vonqte`",
+       "Event",
+       "`string, number?, string?, number?`",
+       ""
+      ],
+      [
+       "`vonspotted`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vonstunhit`",
+       "Unreliable event",
+       "",
+       ""
+      ],
+      [
+       "`vonsummon`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vonsummonflash`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vonteleport`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vontransform`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vontrapped`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`vontrapsound`",
+       "Event",
+       "",
+       ""
+      ],
+      [
+       "`winded`",
+       "Event",
+       "`boolean`",
+       ""
+      ]
+     ],
+     "head": [
+      "Message",
+      "Kind",
+      "Args",
+      "Plugins"
+     ]
+    }
+   ],
+   "title": "Net messages"
+  },
+  {
+   "id": "config-beartrap",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.beartrap`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`clanghits`",
+       "`3`",
+       "Most clangs one piece makes"
+      ],
+      [
+       "`clangspeed`",
+       "`10`",
+       "Speed a piece must lose in one step to clang"
+      ],
+      [
+       "`clearatday`",
+       "`false`",
+       "Traps left on the ground are cleared when day comes"
+      ],
+      [
+       "`debughighlight`",
+       "`false`",
+       "Always on top outline on every trap while testing"
+      ],
+      [
+       "`flingforce`",
+       "`35`",
+       "How hard the broken trap pieces fly"
+      ],
+      [
+       "`fxradius`",
+       "`250`",
+       "Studs from von that players get static and a heartbeat when he is caught"
+      ],
+      [
+       "`groundreach`",
+       "`3.6`",
+       "Studs under the root that count as standing so traps cant start mid jump"
+      ],
+      [
+       "`heartkick`",
+       "`0.5`",
+       "How hard that heartbeat starts from 0 to 1 it settles over a few seconds"
+      ],
+      [
+       "`immunity`",
+       "`4`",
+       "Seconds after breaking free before another trap can catch him"
+      ],
+      [
+       "`lookangle`",
+       "`15`",
+       "Degrees the view can turn while placing"
+      ],
+      [
+       "`maxslope`",
+       "`0.7`",
+       "How flat the ground has to be up vector y"
+      ],
+      [
+       "`maxtraps`",
+       "`3`",
+       "Traps one player can have down at once the oldest goes first"
+      ],
+      [
+       "`movecancel`",
+       "`4`",
+       "Studs the player can move while placing before it cancels"
+      ],
+      [
+       "`piecelife`",
+       "`6`",
+       "Seconds the broken pieces stay before fading"
+      ],
+      [
+       "`placefallback`",
+       "`2.083`",
+       "Seconds into placing the trap goes down when the animation cant report it"
+      ],
+      [
+       "`placerange`",
+       "`10`",
+       "Studs from the player a trap can go down"
+      ],
+      [
+       "`pulselife`",
+       "`10`",
+       "Seconds the placed trap pulses for its owner"
+      ],
+      [
+       "`roofcheck`",
+       "`80`",
+       "Studs straight up from the spot that must be open sky so traps cant go indoors"
+      ],
+      [
+       "`sensorsize`",
+       "`Vector3(4, 4, 4)`",
+       "The box von has to step into"
+      ],
+      [
+       "`stunfallback`",
+       "`4.7`",
+       "Seconds he is held when his trapped animation cant report a length"
+      ],
+      [
+       "`stunsoundradius`",
+       "`200`",
+       "Studs from von that players hear the Stunned sound when he is caught"
+      ],
+      [
+       "`trapdrop`",
+       "`2.9`",
+       "How far the jaws start under the trap root in the trapped animation"
+      ],
+      [
+       "`trapoffset`",
+       "`Vector3(-0.5, 0, 0)`",
+       "Studs the sprung trap is nudged from von's root in his own space x right y up z back"
+      ],
+      [
+       "`trapturn`",
+       "`0`",
+       "Degrees the sprung trap is turned from von's facing"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.beartrap"
+  },
+  {
+   "id": "config-bodylook",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.bodylook`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`armbase`",
+       "`1.5708`",
+       ""
+      ],
+      [
+       "`head`",
+       "`0.6`",
+       "Share of what is left the head turns on top of the torso"
+      ],
+      [
+       "`maxdown`",
+       "`1.2217`",
+       ""
+      ],
+      [
+       "`maxrate`",
+       "`30`",
+       "Updates a second the server relays per player"
+      ],
+      [
+       "`maxup`",
+       "`1.2217`",
+       ""
+      ],
+      [
+       "`minchange`",
+       "`0.0087`",
+       ""
+      ],
+      [
+       "`rate`",
+       "`15`",
+       "Pitch updates a second sent while it changes"
+      ],
+      [
+       "`resend`",
+       "`1`",
+       "Seconds between updates even when it holds still so new players catch up"
+      ],
+      [
+       "`smooth`",
+       "`14`",
+       "How fast bodies ease to the new pitch"
+      ],
+      [
+       "`torso`",
+       "`0.4`",
+       "Share of the pitch the torso leans at the hips the arms take the rest"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.bodylook"
+  },
+  {
+   "id": "config-bots",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.bots`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`Accuracy`",
+       "`0.6`",
+       "0 to 1, how close it aims and how much recoil it pulls down"
+      ],
+      [
+       "`ActivateDelay`",
+       "`0.5`",
+       "Seconds between activations of a tool that is not a von weapon"
+      ],
+      [
+       "`HeadChance`",
+       "`0.2`",
+       "How often it aims for the head"
+      ],
+      [
+       "`Health`",
+       "`100`",
+       ""
+      ],
+      [
+       "`Mode`",
+       "`\"basicinteraction\"`",
+       ""
+      ],
+      [
+       "`Reaction`",
+       "`0.35`",
+       "Seconds between first seeing someone and the first shot or swing"
+      ],
+      [
+       "`Speed`",
+       "`1`",
+       "Walk speed scale"
+      ],
+      [
+       "`Stance`",
+       "`\"aggressive\"`",
+       ""
+      ],
+      [
+       "`ViewRange`",
+       "`250`",
+       "Studs a bot can see"
+      ],
+      [
+       "`agent`",
+       "`{AgentHeight = 5.5, AgentCanJump = true, WaypointSpacing = 4, AgentCanClimb = true, AgentRadius = 1.5}`",
+       ""
+      ],
+      [
+       "`aimerror`",
+       "`4`",
+       "Degrees a bot with no accuracy misses its aim point by"
+      ],
+      [
+       "`aimrange`",
+       "`20`",
+       "A target farther than this makes a gun bot aim down sights"
+      ],
+      [
+       "`burst`",
+       "`{3, 6}`",
+       "Shots a smartbot fires before it strafes again to reset recoil"
+      ],
+      [
+       "`colors`",
+       "`{legs = rgb(40, 127, 71), torso = rgb(13, 105, 172), head = rgb(234, 184, 146)}`",
+       ""
+      ],
+      [
+       "`corpsetime`",
+       "`6`",
+       "Seconds a dead bot lies before it is removed"
+      ],
+      [
+       "`counterskill`",
+       "`0.8`",
+       "Smartbots with at least this accuracy stop dead before they shoot and never shoot in the air"
+      ],
+      [
+       "`crouchdrop`",
+       "`1.4`",
+       "How far its eye drops crouched, for the sight check"
+      ],
+      [
+       "`crouchrange`",
+       "`25`",
+       "Studs past which a still smartbot crouches to shoot"
+      ],
+      [
+       "`defendrange`",
+       "`100`",
+       "Smartbots on neutral turn on whoever hurts a teammate this close"
+      ],
+      [
+       "`forget`",
+       "`6`",
+       "Seconds a bot keeps chasing someone it lost sight of or holds a grudge without being hurt again"
+      ],
+      [
+       "`friendlyfire`",
+       "`false`",
+       "Teammates cannot hurt each other when a bot is involved"
+      ],
+      [
+       "`gunrange`",
+       "`{15, 60}`",
+       "Studs a gun bot tries to stay between"
+      ],
+      [
+       "`health`",
+       "`100`",
+       ""
+      ],
+      [
+       "`hunt`",
+       "`true`",
+       "Aggressive bots with nobody in sight walk toward the nearest enemy"
+      ],
+      [
+       "`infiniteammo`",
+       "`true`",
+       "Bots never run out of reserve"
+      ],
+      [
+       "`longrange`",
+       "`45`",
+       "Studs past which any gun counts as long range for peeking"
+      ],
+      [
+       "`max`",
+       "`32`",
+       "Most bots in the server at once"
+      ],
+      [
+       "`meleering`",
+       "`2.5`",
+       "Studs past reach a smartbot circles at with a blade"
+      ],
+      [
+       "`peekchance`",
+       "`0.4`",
+       "How often a smartbot peeks a corner each cycle"
+      ],
+      [
+       "`peekin`",
+       "`{0.25, 0.6}`",
+       "Seconds back behind it"
+      ],
+      [
+       "`peeklong`",
+       "`0.85`",
+       "The same with a scoped gun or a far target"
+      ],
+      [
+       "`peekout`",
+       "`{0.35, 0.8}`",
+       "Seconds out of cover per peek"
+      ],
+      [
+       "`peekstep`",
+       "`0.7`",
+       "How hard the jiggle side step pushes"
+      ],
+      [
+       "`reach`",
+       "`2.5`",
+       "Studs from a waypoint that count as reaching it"
+      ],
+      [
+       "`repath`",
+       "`1`",
+       "Seconds between new paths while following something that moves"
+      ],
+      [
+       "`stopspeed`",
+       "`0.34`",
+       "Share of walk speed that still counts as standing still for those shots"
+      ],
+      [
+       "`strafe`",
+       "`{0.5, 1.2}`",
+       "Seconds between strafe direction changes for smartbots"
+      ],
+      [
+       "`stuck`",
+       "`1`",
+       "Seconds without moving before a jump then a new path"
+      ],
+      [
+       "`teams`",
+       "`{Green = \"Bright green\", Yellow = \"Bright yellow\", Blue = \"Bright blue\", Red = \"Bright red\"}`",
+       ""
+      ],
+      [
+       "`think`",
+       "`0.1`",
+       "Seconds between brain ticks"
+      ],
+      [
+       "`turnspeed`",
+       "`12`",
+       "How fast the body turns, higher snaps"
+      ],
+      [
+       "`wallbangmult`",
+       "`0.35`",
+       "The least damage a wall can leave for a wallbang to be worth it"
+      ],
+      [
+       "`wallbangskill`",
+       "`0.5`",
+       "Smartbots with at least this accuracy shoot through walls where they last saw someone"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.bots"
+  },
+  {
+   "id": "config-destructables",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.destructables`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`breakpieces`",
+       "`4`",
+       "Pieces a fully broken part splits into"
+      ],
+      [
+       "`debrislife`",
+       "`5`",
+       "Seconds before debris fades"
+      ],
+      [
+       "`glasslife`",
+       "`2.2`",
+       "Seconds glass shards last"
+      ],
+      [
+       "`glassrings`",
+       "`2`",
+       "Rings of cracks around where big panes were hit"
+      ],
+      [
+       "`glassspokes`",
+       "`7`",
+       "Most cracks from the hit out to the edges small panes get fewer"
+      ],
+      [
+       "`hitsper`",
+       "`0.6`",
+       "Hits a spot takes to open a hole per point of Wood so 5 is 3 hits"
+      ],
+      [
+       "`holechunks`",
+       "`5`",
+       "Chunks thrown out when a hole opens or widens"
+      ],
+      [
+       "`holegrow`",
+       "`0.22`",
+       "Studs each hit after that widens it"
+      ],
+      [
+       "`holemax`",
+       "`2.2`",
+       "The widest a hole gets"
+      ],
+      [
+       "`holeradius`",
+       "`0.75`",
+       "Studs across the first hole is from its middle"
+      ],
+      [
+       "`maxdebris`",
+       "`220`",
+       "Most debris parts alive at once on a client"
+      ],
+      [
+       "`maxshards`",
+       "`90`",
+       "Most glass shards out at once on a client"
+      ],
+      [
+       "`meleepower`",
+       "`2`",
+       "One blade hit counts as this many bullets"
+      ],
+      [
+       "`shatterfrac`",
+       "`0.5`",
+       "Wood inside this share of the blast radius breaks completely"
+      ],
+      [
+       "`splinters`",
+       "`6`",
+       "Slivers per bullet hit at full particles"
+      ],
+      [
+       "`spotradius`",
+       "`1.1`",
+       "Studs apart hits can be and still wear the same spot"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.destructables"
+  },
+  {
+   "id": "config-dodge",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.dodge`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`blur`",
+       "`7`",
+       "Blur at the start of the dodge"
+      ],
+      [
+       "`camfov`",
+       "`7`",
+       "Degrees the view widens for the burst"
+      ],
+      [
+       "`camroll`",
+       "`0.1571`",
+       "How far the view rolls toward the dodge"
+      ],
+      [
+       "`cooldown`",
+       "`5`",
+       "Seconds between dodges"
+      ],
+      [
+       "`duration`",
+       "`0.32`",
+       "Seconds the dodge carries you"
+      ],
+      [
+       "`iframes`",
+       "`1.25`",
+       "Seconds a dodge makes you untouchable"
+      ],
+      [
+       "`regenpause`",
+       "`1`",
+       "Seconds run stamina stops coming back after a dodge"
+      ],
+      [
+       "`regenramp`",
+       "`2.5`",
+       "Seconds it then takes to come back to full regen speed"
+      ],
+      [
+       "`speed`",
+       "`44`",
+       "Studs a second the dodge starts at"
+      ],
+      [
+       "`tilt`",
+       "`1.7`",
+       "How far the body tips toward the dodge for everyone to see as a share of the lean tilt"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.dodge"
+  },
+  {
+   "id": "config-duels",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.duels`. This module cannot be overridden by a GamePage.",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`hide.Fx`",
+       "`{\"VonNear\", \"StoreFade\", \"RushStatic\"}`",
+       ""
+      ],
+      [
+       "`hide.Hud`",
+       "`{\"FlashlightGui\", \"BearTrapHud\", \"BannerHuds.DayCalenderTime\", \"BannerHuds.HORRIBLEBLUR\", \"BannerHuds.BG\", \"BannerHuds.bloodmoontext\"}`",
+       ""
+      ],
+      [
+       "`hide.Popups`",
+       "`{\"Shop\", \"QTEHud\", \"SurvivalScreen\", \"RushPrompt\", \"MacheteTradeGui\"}`",
+       ""
+      ],
+      [
+       "`killfeed.blame`",
+       "`10`",
+       "Seconds a hit still owns a death that comes after it"
+      ],
+      [
+       "`killfeed.fade`",
+       "`0.4`",
+       "Seconds a row takes to fade out"
+      ],
+      [
+       "`killfeed.icons`",
+       "`{headshot = \"rbxassetid://83942884414056\", wallbang = \"rbxassetid://12181404960\", flashed = \"rbxassetid://17166490271\", midair = \"rbxassetid://107332998125308\"}`",
+       ""
+      ],
+      [
+       "`killfeed.life`",
+       "`6`",
+       "Seconds a row stays before fading"
+      ],
+      [
+       "`killfeed.maxrows`",
+       "`5`",
+       "Oldest row drops off past this"
+      ],
+      [
+       "`killfeed.midairheight`",
+       "`3.5`",
+       "Studs above the ground the killer has to be for a midair kill"
+      ],
+      [
+       "`killfeed.mine`",
+       "`9`",
+       "Seconds your own kills and deaths stay"
+      ],
+      [
+       "`skipclient.1`",
+       "`\"beartrap\"`",
+       ""
+      ],
+      [
+       "`skipclient.10`",
+       "`\"shop\"`",
+       ""
+      ],
+      [
+       "`skipclient.11`",
+       "`\"streetlights\"`",
+       ""
+      ],
+      [
+       "`skipclient.12`",
+       "`\"survivalscreen\"`",
+       ""
+      ],
+      [
+       "`skipclient.13`",
+       "`\"vondebug\"`",
+       ""
+      ],
+      [
+       "`skipclient.14`",
+       "`\"vonsummon\"`",
+       ""
+      ],
+      [
+       "`skipclient.15`",
+       "`\"windowlights\"`",
+       ""
+      ],
+      [
+       "`skipclient.16`",
+       "`\"headlook\"`",
+       ""
+      ],
+      [
+       "`skipclient.17`",
+       "`\"stunhit\"`",
+       ""
+      ],
+      [
+       "`skipclient.2`",
+       "`\"blackout\"`",
+       ""
+      ],
+      [
+       "`skipclient.3`",
+       "`\"bloodmoon\"`",
+       ""
+      ],
+      [
+       "`skipclient.4`",
+       "`\"bloodmoontitle\"`",
+       ""
+      ],
+      [
+       "`skipclient.5`",
+       "`\"cash\"`",
+       ""
+      ],
+      [
+       "`skipclient.6`",
+       "`\"daytimer\"`",
+       ""
+      ],
+      [
+       "`skipclient.7`",
+       "`\"interactions\"`",
+       ""
+      ],
+      [
+       "`skipclient.8`",
+       "`\"qte\"`",
+       ""
+      ],
+      [
+       "`skipclient.9`",
+       "`\"rushfx\"`",
+       ""
+      ],
+      [
+       "`skipserver.1`",
+       "`\"QTEServer\"`",
+       ""
+      ],
+      [
+       "`skipserver.2`",
+       "`\"beartrap\"`",
+       ""
+      ],
+      [
+       "`skipserver.3`",
+       "`\"cash\"`",
+       ""
+      ],
+      [
+       "`skipserver.4`",
+       "`\"cashpickups\"`",
+       ""
+      ],
+      [
+       "`skipserver.5`",
+       "`\"daynight\"`",
+       ""
+      ],
+      [
+       "`skipserver.6`",
+       "`\"dweekly\"`",
+       ""
+      ],
+      [
+       "`skipserver.7`",
+       "`\"interactions\"`",
+       ""
+      ],
+      [
+       "`skipserver.8`",
+       "`\"lightseed\"`",
+       ""
+      ],
+      [
+       "`skipserver.9`",
+       "`\"merchant\"`",
+       ""
+      ],
+      [
+       "`skipserver.10`",
+       "`\"round\"`",
+       ""
+      ],
+      [
+       "`skipserver.11`",
+       "`\"shop\"`",
+       ""
+      ],
+      [
+       "`skipserver.12`",
+       "`\"shutters\"`",
+       ""
+      ],
+      [
+       "`skipserver.13`",
+       "`\"storeclose\"`",
+       ""
+      ],
+      [
+       "`skipserver.14`",
+       "`\"von\"`",
+       ""
+      ],
+      [
+       "`skipserver.15`",
+       "`\"shopdoors\"`",
+       ""
+      ],
+      [
+       "`skipserver.16`",
+       "`\"dodge\"`",
+       ""
+      ],
+      [
+       "`skiptools`",
+       "`{BearTrap = true}`",
+       ""
+      ],
+      [
+       "`spawn`",
+       "`{\"1v1TEST\", \"spawn\"}`",
+       ""
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.duels"
+  },
+  {
+   "id": "config-gore",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.gore`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`cloudburst`",
+       "`40`",
+       "Particles per pulse at the start of the cloud"
+      ],
+      [
+       "`cloudlife`",
+       "`2.5`",
+       "How much longer the cloud particles live"
+      ],
+      [
+       "`cloudpulse`",
+       "`0.2`",
+       "Seconds between cloud pulses"
+      ],
+      [
+       "`cloudsize`",
+       "`3`",
+       "How much bigger the cloud particles are"
+      ],
+      [
+       "`cloudspeed`",
+       "`0.4`",
+       "Share of the normal mist speed so it hangs in place"
+      ],
+      [
+       "`cloudtime`",
+       "`5`",
+       "Seconds the decap cloud keeps coming"
+      ],
+      [
+       "`decapparts`",
+       "`3`",
+       "Body parts off the torso that count as a decapitation"
+      ],
+      [
+       "`impactdrops`",
+       "`14`",
+       "Blood drops thrown by a limb hit"
+      ],
+      [
+       "`impactsplats`",
+       "`4`",
+       "Extra splats around a limb hit"
+      ],
+      [
+       "`limbimpactcooldown`",
+       "`0.15`",
+       "Seconds between hits from one limb"
+      ],
+      [
+       "`limbimpactspeed`",
+       "`14`",
+       "Speed lost in one step that counts as a limb hit"
+      ],
+      [
+       "`limbmistrate`",
+       "`1`",
+       "Multiplier on the dismember mist rate"
+      ],
+      [
+       "`limbmisttime`",
+       "`6`",
+       "Seconds a flying limb sprays mist"
+      ],
+      [
+       "`limbwatch`",
+       "`10`",
+       "Seconds a flying limb is watched for hits"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.gore"
+  },
+  {
+   "id": "config-hardcore",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.hardcore`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`bans`",
+       "`{3600, 18000, 86400, 604800}`",
+       "1 hour 5 hours 24 hours 1 week the last one repeats"
+      ],
+      [
+       "`bloodmoonname`",
+       "`\"BLOODMOON VON\"`",
+       ""
+      ],
+      [
+       "`bloodmoonweapon`",
+       "`\"AA-12\"`",
+       ""
+      ],
+      [
+       "`bloodmoonweaponimage`",
+       "`\"rbxassetid://122500342876580\"`",
+       "Placeholder the ssg 08 until an aa-12 render exists"
+      ],
+      [
+       "`hitwarn`",
+       "`8`",
+       "Seconds between team hit warnings to one player"
+      ],
+      [
+       "`killtext`",
+       "`\"DO NOT TEAMKILL OTHER PLAYERS ON YOUR...\"`",
+       ""
+      ],
+      [
+       "`rushkills`",
+       "`true`",
+       "A rush that lands kills outright"
+      ],
+      [
+       "`staminadrain`",
+       "`1.1`",
+       "Stamina drains this much faster while running"
+      ],
+      [
+       "`store`",
+       "`\"VONHardcoreBans_v1\"`",
+       ""
+      ],
+      [
+       "`tklimit`",
+       "`2`",
+       "Team kills inside the window that earn the next ban"
+      ],
+      [
+       "`tkwindow`",
+       "`86400`",
+       "Seconds team kills are remembered for"
+      ],
+      [
+       "`vonavatar`",
+       "`\"rbxassetid://77855217462228\"`",
+       "Placeholder the survival art cropped to his face"
+      ],
+      [
+       "`vonavataroffset`",
+       "`Vector2(440, 105)`",
+       ""
+      ],
+      [
+       "`vonavatarsize`",
+       "`Vector2(300, 300)`",
+       ""
+      ],
+      [
+       "`vondamage`",
+       "`2.75`",
+       "Every hit von lands on a player is multiplied by this"
+      ],
+      [
+       "`vonkillwindow`",
+       "`3`",
+       "Seconds after von hits someone that their death counts as his"
+      ],
+      [
+       "`vonname`",
+       "`\"VON\"`",
+       ""
+      ],
+      [
+       "`vonweapon`",
+       "`\"CHAINSAW\"`",
+       ""
+      ],
+      [
+       "`vonweaponimage`",
+       "`\"rbxassetid://112755456516992\"`",
+       "Placeholder the machete until a chainsaw render exists"
+      ],
+      [
+       "`warntext`",
+       "`\"TRY YOUR BEST TO NOT HIT OTHER PLAYER...\"`",
+       ""
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.hardcore"
+  },
+  {
+   "id": "config-lean",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.lean`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`body`",
+       "`0.2793`",
+       "How far the body tilts at the hips for everyone else and in third person"
+      ],
+      [
+       "`offset`",
+       "`0.85`",
+       "Studs the view slides sideways at full lean"
+      ],
+      [
+       "`resend`",
+       "`1`",
+       "Seconds between lean updates while it holds still so new players catch up"
+      ],
+      [
+       "`roll`",
+       "`0.2094`",
+       "How far the view tilts at full lean"
+      ],
+      [
+       "`speed`",
+       "`12`",
+       "How fast the lean eases in and out"
+      ],
+      [
+       "`sprint`",
+       "`false`",
+       "Whether you can lean while sprinting"
+      ],
+      [
+       "`wallpad`",
+       "`0.45`",
+       "Studs the view stays off a wall it leans into"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.lean"
+  },
+  {
+   "id": "config-lowhealth",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.lowhealth`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`burststrength`",
+       "`6`",
+       "How much stronger the static gets when a phrase glitches"
+      ],
+      [
+       "`dreadbase`",
+       "`0.12`",
+       "How strong they are at any distance once he is after you"
+      ],
+      [
+       "`dreadclear`",
+       "`1.5`",
+       "How fast they clear once the fight starts or he stops hunting you"
+      ],
+      [
+       "`dreadclose`",
+       "`15`",
+       "Studs where they peak"
+      ],
+      [
+       "`dreadfall`",
+       "`0.3`",
+       "How fast they ease off as he gets farther"
+      ],
+      [
+       "`dreadfar`",
+       "`450`",
+       "Studs where the hunted effects are at their weakest"
+      ],
+      [
+       "`dreadgapclose`",
+       "`{0.8, 2.2}`",
+       "And when he is right there"
+      ],
+      [
+       "`dreadgapfar`",
+       "`{5, 9}`",
+       "Seconds between hunted phrases when he is far"
+      ],
+      [
+       "`dreadrise`",
+       "`0.4`",
+       "How fast they build as he closes in"
+      ],
+      [
+       "`dreadstatic`",
+       "`0.8`",
+       "Static strength at the peak compared to near death"
+      ],
+      [
+       "`dreadsway`",
+       "`0.7`",
+       "View drift at the peak compared to near death"
+      ],
+      [
+       "`glitchchance`",
+       "`0.4`",
+       "Chance a phrase comes with a colour skip"
+      ],
+      [
+       "`glitchcontrast`",
+       "`0.6`",
+       "Contrast of a colour skip"
+      ],
+      [
+       "`glitchtime`",
+       "`0.07`",
+       "Seconds a colour skip lasts"
+      ],
+      [
+       "`huntphrases.1`",
+       "`\"HELLO\"`",
+       ""
+      ],
+      [
+       "`huntphrases.10`",
+       "`\"DON'T STOP\"`",
+       ""
+      ],
+      [
+       "`huntphrases.11`",
+       "`\"NOWHERE TO GO\"`",
+       ""
+      ],
+      [
+       "`huntphrases.12`",
+       "`\"I'M COMING\"`",
+       ""
+      ],
+      [
+       "`huntphrases.13`",
+       "`\"CAN YOU HEAR HIM\"`",
+       ""
+      ],
+      [
+       "`huntphrases.14`",
+       "`\"ALMOST THERE\"`",
+       ""
+      ],
+      [
+       "`huntphrases.15`",
+       "`\"YOU CAN'T HIDE\"`",
+       ""
+      ],
+      [
+       "`huntphrases.16`",
+       "`\"LOOK BEHIND YOU\"`",
+       ""
+      ],
+      [
+       "`huntphrases.2`",
+       "`\"NO ONE'S COMING\"`",
+       ""
+      ],
+      [
+       "`huntphrases.3`",
+       "`\"I SEE YOU\"`",
+       ""
+      ],
+      [
+       "`huntphrases.4`",
+       "`\"FOUND YOU\"`",
+       ""
+      ],
+      [
+       "`huntphrases.5`",
+       "`\"RUN\"`",
+       ""
+      ],
+      [
+       "`huntphrases.6`",
+       "`\"KEEP RUNNING\"`",
+       ""
+      ],
+      [
+       "`huntphrases.7`",
+       "`\"BEHIND YOU\"`",
+       ""
+      ],
+      [
+       "`huntphrases.8`",
+       "`\"CLOSER\"`",
+       ""
+      ],
+      [
+       "`huntphrases.9`",
+       "`\"HE KNOWS WHERE YOU ARE\"`",
+       ""
+      ],
+      [
+       "`lowcontrast`",
+       "`0.4`",
+       "Extra contrast while low"
+      ],
+      [
+       "`lowsaturation`",
+       "`0.5`",
+       "Extra colour while low like the winded screen"
+      ],
+      [
+       "`phrasegap`",
+       "`{1.5, 4.5}`",
+       "Seconds between phrases just under the threshold"
+      ],
+      [
+       "`phrasegapdead`",
+       "`{0.6, 2}`",
+       "Seconds between phrases close to zero health"
+      ],
+      [
+       "`phrases.1`",
+       "`\"THIS ISN'T REAL\"`",
+       ""
+      ],
+      [
+       "`phrases.10`",
+       "`\"TOO LATE\"`",
+       ""
+      ],
+      [
+       "`phrases.11`",
+       "`\"DON'T LOOK\"`",
+       ""
+      ],
+      [
+       "`phrases.12`",
+       "`\"STILL HERE?\"`",
+       ""
+      ],
+      [
+       "`phrases.13`",
+       "`\"COLD\"`",
+       ""
+      ],
+      [
+       "`phrases.14`",
+       "`\"FADING\"`",
+       ""
+      ],
+      [
+       "`phrases.15`",
+       "`\"HIS HANDS\"`",
+       ""
+      ],
+      [
+       "`phrases.16`",
+       "`\"YOU LEFT\"`",
+       ""
+      ],
+      [
+       "`phrases.2`",
+       "`\"ARE YOU STILL HERE\"`",
+       ""
+      ],
+      [
+       "`phrases.3`",
+       "`\"WAKE UP\"`",
+       ""
+      ],
+      [
+       "`phrases.4`",
+       "`\"IT DOESN'T HURT\"`",
+       ""
+      ],
+      [
+       "`phrases.5`",
+       "`\"NOBODY IS COMING\"`",
+       ""
+      ],
+      [
+       "`phrases.6`",
+       "`\"KEEP BREATHING\"`",
+       ""
+      ],
+      [
+       "`phrases.7`",
+       "`\"YOU'RE ALREADY GONE\"`",
+       ""
+      ],
+      [
+       "`phrases.8`",
+       "`\"WHO IS THIS\"`",
+       ""
+      ],
+      [
+       "`phrases.9`",
+       "`\"LET GO\"`",
+       ""
+      ],
+      [
+       "`phrasetime`",
+       "`{0.09, 0.3}`",
+       "Seconds a phrase stays up"
+      ],
+      [
+       "`phrasetransparency`",
+       "`{0.55, 0.8}`",
+       "How see through a phrase is"
+      ],
+      [
+       "`repeatchance`",
+       "`0.3`",
+       "Chance a phrase flashes a second time right after"
+      ],
+      [
+       "`staticfadein`",
+       "`1.5`",
+       "Seconds for the static to come in"
+      ],
+      [
+       "`staticfadeout`",
+       "`5`",
+       "Seconds it takes to fade away after that"
+      ],
+      [
+       "`staticlinger`",
+       "`30`",
+       "Seconds the static stays after health is back over the threshold"
+      ],
+      [
+       "`swayfov`",
+       "`1.5`",
+       "Degrees the view drifts in and out"
+      ],
+      [
+       "`swayspeed`",
+       "`1.3`",
+       "How fast the view drifts"
+      ],
+      [
+       "`threshold`",
+       "`30`",
+       "Health under this starts the effects"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.lowhealth"
+  },
+  {
+   "id": "config-medkit",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.medkit`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`droplife`",
+       "`20`",
+       "Seconds a dropped medkit lies on the ground"
+      ],
+      [
+       "`droppush`",
+       "`6`",
+       "Studs per second it leaves the hand with"
+      ],
+      [
+       "`grace`",
+       "`0.4`",
+       "Seconds of lag the server allows on the hold"
+      ],
+      [
+       "`holdtime`",
+       "`7`",
+       "Seconds the use button is held to heal to full"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.medkit"
+  },
+  {
+   "id": "config-menu",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.menu`. This module cannot be overridden by a GamePage.",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`cameracf`",
+       "`CFrame`",
+       ""
+      ],
+      [
+       "`creditsurl`",
+       "`\"https://raw.githubusercontent.com/fla...\"`",
+       "Raw.githubusercontent.com link to the credits text"
+      ],
+      [
+       "`daylength`",
+       "`60`",
+       "Seconds for a full day and night"
+      ],
+      [
+       "`disclaimerfade`",
+       "`1`",
+       "Seconds the warning text fades to black and then the black fades into the menu"
+      ],
+      [
+       "`disclaimertime`",
+       "`6`",
+       "Seconds the warning stays up before the survival menu"
+      ],
+      [
+       "`gameplaceid`",
+       "`99270305910029`",
+       "VON (Game Server) runs the real game"
+      ],
+      [
+       "`listrefresh`",
+       "`10`",
+       "Seconds between game servers updating their listing"
+      ],
+      [
+       "`listtimeout`",
+       "`30`",
+       "A listing expires if its server stops updating"
+      ],
+      [
+       "`menufade`",
+       "`5`",
+       "Seconds the menu and the world take to fade in after the logo"
+      ],
+      [
+       "`menulogofade`",
+       "`3`",
+       "Seconds the game logo fades in alone before the menu"
+      ],
+      [
+       "`menuplaceid`",
+       "`81314918556724`",
+       "This place shows the menu"
+      ],
+      [
+       "`modes.Duels`",
+       "`{mode = \"duels\"}`",
+       "No place yet so it stays greyed but studio can run it with studio = \"duels\""
+      ],
+      [
+       "`modes.Hardcore`",
+       "`{mode = \"hardcore\", placeid = 121150795829555}`",
+       ""
+      ],
+      [
+       "`modes.Survival`",
+       "`{mode = \"game\", placeid = 99270305910029}`",
+       ""
+      ],
+      [
+       "`musicfade`",
+       "`2`",
+       "Seconds the survival menu music takes to fade in"
+      ],
+      [
+       "`playfadein`",
+       "`3`",
+       "Seconds it takes to fade into the game"
+      ],
+      [
+       "`playfadeout`",
+       "`2`",
+       "Seconds the screen takes to go black after play"
+      ],
+      [
+       "`playhold`",
+       "`3`",
+       "Seconds it stays black while the player spawns"
+      ],
+      [
+       "`serverlistkey`",
+       "`\"vonservers\"`",
+       "Memory store map the game servers list themselves in"
+      ],
+      [
+       "`skipmenu`",
+       "`false`",
+       "Studio only true skips the preload disclaimer and survival menu and spawns you right away"
+      ],
+      [
+       "`splashfade`",
+       "`0.6`",
+       "Seconds the studio logo takes to fade in and to fade out"
+      ],
+      [
+       "`splashshake`",
+       "`3`",
+       "Pixels the studio logo jitters"
+      ],
+      [
+       "`splashsplit`",
+       "`4`",
+       "Pixels the red and cyan copies drift apart for the chromatic split"
+      ],
+      [
+       "`splashtime`",
+       "`3`",
+       "Seconds the studio logo shows in the menu place including its fade in and out"
+      ],
+      [
+       "`startclock`",
+       "`17`",
+       "Time of day the menu opens on"
+      ],
+      [
+       "`studio`",
+       "`\"game\"`",
+       "DO NOT SET THIS TO MENU UNLESS TESTING THE MENU duels runs the duels test"
+      ],
+      [
+       "`survivalcameracf`",
+       "`CFrame`",
+       "The survival menu shot in the real game"
+      ],
+      [
+       "`version`",
+       "`\"VON v2.0.0Alpha RECODETEST\"`",
+       "The full label text built from versionid"
+      ],
+      [
+       "`versionid`",
+       "`\"v2.0.0Alpha RECODETEST\"`",
+       ""
+      ],
+      [
+       "`vonic.gameplaceid`",
+       "`124462496037940.98`",
+       "VON (Game Server) runs the real game"
+      ],
+      [
+       "`vonic.menuplaceid`",
+       "`78856048839692`",
+       "This place shows the menu"
+      ],
+      [
+       "`vonic.universe`",
+       "`10786464170`",
+       ""
+      ],
+      [
+       "`vonic.whitelist`",
+       "`{true}`",
+       ""
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.menu"
+  },
+  {
+   "id": "config-movement",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.movement`: stamina, sprinting and crouching, applied on top of the movement engine. The movement engine itself (speeds, acceleration, air strafing, friction, jumping and ladders) is configured in [config.optics](config-optics). Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`breathcontrast`",
+       "`0.4`",
+       "Extra contrast while winded"
+      ],
+      [
+       "`breathfade`",
+       "`2`",
+       "How fast the breathing fades in and out"
+      ],
+      [
+       "`breathfov`",
+       "`2.5`",
+       "Degrees the view narrows on each heartbeat while winded"
+      ],
+      [
+       "`breathstart`",
+       "`0.2`",
+       "Heavy breathing starts at or under this much stamina"
+      ],
+      [
+       "`breathstop`",
+       "`0.35`",
+       "And keeps going until stamina is back over this"
+      ],
+      [
+       "`breathvignette`",
+       "`0.6`",
+       "How dark the screen edges get while winded"
+      ],
+      [
+       "`crouchcamera`",
+       "`-1.5`",
+       "Studs the view drops while crouched"
+      ],
+      [
+       "`crouchcameraspeed`",
+       "`10`",
+       "How fast the view eases down and back up"
+      ],
+      [
+       "`crouchspeed`",
+       "`0.45`",
+       ""
+      ],
+      [
+       "`jumpcost`",
+       "`8`",
+       "Stamina each jump takes"
+      ],
+      [
+       "`spotbreathtime`",
+       "`9`",
+       "Seconds of heavy breathing after von2 spots you"
+      ],
+      [
+       "`sprint`",
+       "`true`",
+       "False takes sprinting out, the key does nothing"
+      ],
+      [
+       "`sprintholdtime`",
+       "`0.35`",
+       "Holding the key longer than this makes letting go stop the sprint"
+      ],
+      [
+       "`sprintminimum`",
+       "`15`",
+       "Stamina needed to start sprinting"
+      ],
+      [
+       "`sprintspeed`",
+       "`1.8`",
+       "Walk speed multiplier while sprinting"
+      ],
+      [
+       "`stamina`",
+       "`100`",
+       ""
+      ],
+      [
+       "`staminadrain`",
+       "`7`",
+       "Per second while running so a full bar lasts about 14 seconds"
+      ],
+      [
+       "`staminaregen`",
+       "`3.5`",
+       "Per second while walking so a full refill takes about 30 seconds"
+      ],
+      [
+       "`staminaregendelay`",
+       "`2.5`",
+       "Seconds after sprinting or jumping before it refills"
+      ],
+      [
+       "`staminaregenidle`",
+       "`6`",
+       "Per second while standing still"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.movement"
+  },
+  {
+   "id": "config-netgraph",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.netgraph`. This module cannot be overridden by a GamePage.",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`anchor`",
+       "`Vector2(1, 1)`",
+       "Pinned to the bottom right"
+      ],
+      [
+       "`cmdrate`",
+       "`30`",
+       "Probes a second the client sends while the graph is on"
+      ],
+      [
+       "`lossbad`",
+       "`5`",
+       "Percent where loss turns yellow then red"
+      ],
+      [
+       "`losswait`",
+       "`1`",
+       "Seconds without an echo before a probe counts as lost"
+      ],
+      [
+       "`losswarn`",
+       "`1`",
+       "Percent where loss turns yellow then red"
+      ],
+      [
+       "`losswindow`",
+       "`3`",
+       "Seconds loss averages over"
+      ],
+      [
+       "`maxrate`",
+       "`90`",
+       "Probes a second the server answers per player before ignoring the rest"
+      ],
+      [
+       "`pingbad`",
+       "`250`",
+       "Ms where ping turns yellow then red"
+      ],
+      [
+       "`pingwarn`",
+       "`150`",
+       "Ms where ping turns yellow then red"
+      ],
+      [
+       "`pos`",
+       "`UDim2`",
+       ""
+      ],
+      [
+       "`refresh`",
+       "`0.25`",
+       "Seconds between text updates"
+      ],
+      [
+       "`serverframes`",
+       "`120`",
+       "Server frames tick sv and var are measured over"
+      ],
+      [
+       "`size`",
+       "`UDim2`",
+       ""
+      ],
+      [
+       "`textsize`",
+       "`16`",
+       ""
+      ],
+      [
+       "`window`",
+       "`1`",
+       "Seconds fps var ping up and cmd average over"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.netgraph"
+  },
+  {
+   "id": "config-optics",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.optics`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`accelerate`",
+       "`5.5`",
+       ""
+      ],
+      [
+       "`airaccelerate`",
+       "`12`",
+       ""
+      ],
+      [
+       "`airwishcap`",
+       "`30`",
+       ""
+      ],
+      [
+       "`autobhop`",
+       "`false`",
+       ""
+      ],
+      [
+       "`bhopcap`",
+       "`true`",
+       "Caps speed on each jump off for kz style"
+      ],
+      [
+       "`bhopchop`",
+       "`1`",
+       "What is kept of the cap once you go over it"
+      ],
+      [
+       "`bhopfactor`",
+       "`1.1`",
+       "The cap as a multiple of maxspeed"
+      ],
+      [
+       "`bhopwindow`",
+       "`0`",
+       "Extra ground ticks allowed for a perfect bhop 0 means the landing tick only"
+      ],
+      [
+       "`climbspeed`",
+       "`200`",
+       ""
+      ],
+      [
+       "`duckcooldown`",
+       "`0.6`",
+       "Seconds between crouches"
+      ],
+      [
+       "`duckeye`",
+       "`46`",
+       ""
+      ],
+      [
+       "`duckheight`",
+       "`54`",
+       ""
+      ],
+      [
+       "`duckmult`",
+       "`0.34`",
+       ""
+      ],
+      [
+       "`ducktime`",
+       "`0.4`",
+       ""
+      ],
+      [
+       "`forwardspeed`",
+       "`400`",
+       ""
+      ],
+      [
+       "`friction`",
+       "`5.2`",
+       ""
+      ],
+      [
+       "`gravity`",
+       "`800`",
+       ""
+      ],
+      [
+       "`hullwidth`",
+       "`32`",
+       ""
+      ],
+      [
+       "`jumpcooldown`",
+       "`0`",
+       "Seconds between jumps unless it is a perfect bhop"
+      ],
+      [
+       "`jumpheight`",
+       "`57`",
+       ""
+      ],
+      [
+       "`ladderjump`",
+       "`270`",
+       ""
+      ],
+      [
+       "`maxspeed`",
+       "`250`",
+       "Knife and usp overridden by a maxspeed attribute on the character"
+      ],
+      [
+       "`maxvelocity`",
+       "`3500`",
+       ""
+      ],
+      [
+       "`sidespeed`",
+       "`400`",
+       ""
+      ],
+      [
+       "`skin`",
+       "`0.25`",
+       ""
+      ],
+      [
+       "`stamina`",
+       "`true`",
+       "Jumping and landing slow you down and lower the next jump, off for kz style"
+      ],
+      [
+       "`standeye`",
+       "`64`",
+       ""
+      ],
+      [
+       "`standheight`",
+       "`72`",
+       ""
+      ],
+      [
+       "`stepsize`",
+       "`18`",
+       ""
+      ],
+      [
+       "`stopspeed`",
+       "`80`",
+       ""
+      ],
+      [
+       "`tickrate`",
+       "`128`",
+       ""
+      ],
+      [
+       "`unlockdelay`",
+       "`0.4`",
+       "Seconds after an execution qte or interaction ends before movement comes back"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.optics"
+  },
+  {
+   "id": "config-round",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.round`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`busywait`",
+       "`45`",
+       "Safety cap on how long a desummon waits for a qte interaction execution stun or aoe to finish"
+      ],
+      [
+       "`day`",
+       "`{density = 0.36, ambient = rgb(106, 96, 89), clock = 14, brightness = 3, clouds = 1}`",
+       ""
+      ],
+      [
+       "`daytime`",
+       "`160`",
+       "Seconds of prep time in the day"
+      ],
+      [
+       "`desummonfallback`",
+       "`4`",
+       "Seconds of despawn animation when the animation wont load"
+      ],
+      [
+       "`dusk`",
+       "`{density = 0.52, ambient = rgb(38, 32, 34), clock = 18.6, brightness = 0.7, clouds = 0.6}`",
+       "The slightly darker 30 seconds before he comes"
+      ],
+      [
+       "`duskdelay`",
+       "`30`",
+       "Seconds after the prep countdown ends before von is summoned"
+      ],
+      [
+       "`flashfade`",
+       "`2.5`",
+       "Seconds it takes to fade after that"
+      ],
+      [
+       "`flashhold`",
+       "`2`",
+       "Seconds the desummon flash stays fully white"
+      ],
+      [
+       "`flashmuffle`",
+       "`1.5`",
+       "Seconds sound stays muffled after the flash"
+      ],
+      [
+       "`lightingtween`",
+       "`3`",
+       "Seconds lighting takes to change between phases"
+      ],
+      [
+       "`night`",
+       "`{density = 0.66, ambient = rgb(0, 0, 0), clock = 0, brightness = 0, clouds = 0}`",
+       ""
+      ],
+      [
+       "`nighttime`",
+       "`480`",
+       "Seconds von stays before he desummons"
+      ],
+      [
+       "`prep`",
+       "`{density = 0.52, ambient = rgb(106, 96, 89), clock = 14, brightness = 3, clouds = 1}`",
+       ""
+      ],
+      [
+       "`summonwait`",
+       "`25`",
+       "Seconds night waits for von to show up before giving up and going back to day"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.round"
+  },
+  {
+   "id": "config-shop",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.shop`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`closedelay`",
+       "`6`",
+       "Seconds into sundown before everyone is moved out"
+      ],
+      [
+       "`defaultprice`",
+       "`100`",
+       "Any tool not listed here"
+      ],
+      [
+       "`inventoryspace`",
+       "`10`",
+       "Total space a player can carry each tool takes its Space attribute"
+      ],
+      [
+       "`items.AK-47`",
+       "`{price = 250, description = \"Automatic rifle. Hold the trigger and...\"}`",
+       ""
+      ],
+      [
+       "`items.BearTrap`",
+       "`{price = 80, description = \"Snaps shut on von and holds him in pl...\", display = \"Bear Trap\"}`",
+       ""
+      ],
+      [
+       "`items.Deagle`",
+       "`{price = 150, description = \"Heavy pistol. Slow but hits hard.\"}`",
+       ""
+      ],
+      [
+       "`items.Machete`",
+       "`{price = 60, description = \"Clashes with von and trades blows. Bl...\"}`",
+       ""
+      ],
+      [
+       "`items.Medkit`",
+       "`{price = 100, description = \"Hold to patch yourself up to full hea...\"}`",
+       ""
+      ],
+      [
+       "`items.SSG 08`",
+       "`{price = 300, description = \"Bolt action scout rifle with a scope.\"}`",
+       ""
+      ],
+      [
+       "`pointerrange`",
+       "`50`",
+       "Past this many studs from the store the shop pointer shows while it is open"
+      ],
+      [
+       "`region`",
+       "`\"SHOPPART\"`",
+       "Part in workspace.Regions you have to stand in"
+      ],
+      [
+       "`requires`",
+       "`{}`",
+       ""
+      ],
+      [
+       "`shutterdelay`",
+       "`5`",
+       "Seconds after the merchant's sunset animation starts that the shutters come down"
+      ],
+      [
+       "`shuttertime`",
+       "`2`",
+       "Seconds the shutters take to slide down or back up"
+      ],
+      [
+       "`spread`",
+       "`3`",
+       "Studs between players dropped off together"
+      ],
+      [
+       "`store`",
+       "`\"STORE\"`",
+       "Part in workspace.Regions covering the sales floor"
+      ],
+      [
+       "`storebarrier`",
+       "`\"STOREBARRIER\"`",
+       "Goes solid across the doorway while closed"
+      ],
+      [
+       "`storeexit`",
+       "`\"STOREEXIT\"`",
+       "Where players are moved to"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.shop"
+  },
+  {
+   "id": "config-states",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.states`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`adrenalinearmor`",
+       "`0.25`",
+       "Fraction of damage ignored"
+      ],
+      [
+       "`adrenalineclashes`",
+       "`6`",
+       "Clashes in a row without getting hit"
+      ],
+      [
+       "`adrenalinespeed`",
+       "`1.1`",
+       "Walk speed"
+      ],
+      [
+       "`adrenalinestamina`",
+       "`0.5`",
+       "Stamina drain"
+      ],
+      [
+       "`adrenalinetime`",
+       "`10`",
+       "Seconds it lasts"
+      ],
+      [
+       "`bleedamount`",
+       "`10`",
+       "Health lost over the bleed"
+      ],
+      [
+       "`bleeddrip`",
+       "`4`",
+       "Seconds between silent drops on the ground"
+      ],
+      [
+       "`bleedtick`",
+       "`1`",
+       "Seconds between ticks"
+      ],
+      [
+       "`bleedtime`",
+       "`30`",
+       "Seconds it takes"
+      ],
+      [
+       "`combatrange`",
+       "`45`",
+       "Von this close and after you counts as a fight"
+      ],
+      [
+       "`combatwindow`",
+       "`8`",
+       "Seconds after hitting being hit or clashing"
+      ],
+      [
+       "`coughhear`",
+       "`80`",
+       "Studs von hears a cough from"
+      ],
+      [
+       "`coughmax`",
+       "`28`",
+       ""
+      ],
+      [
+       "`coughmin`",
+       "`14`",
+       "Seconds between coughs picked between min and max"
+      ],
+      [
+       "`deathat`",
+       "`100`",
+       "Meter that kills"
+      ],
+      [
+       "`deathtime`",
+       "`3`",
+       "Seconds held there to die"
+      ],
+      [
+       "`disaim`",
+       "`0.6`",
+       "Aim sensitivity at a full meter"
+      ],
+      [
+       "`discalm`",
+       "`30`",
+       "Seconds without a fight before the post fight roll"
+      ],
+      [
+       "`dischance`",
+       "`0.3`",
+       "Chance the roll starts it"
+      ],
+      [
+       "`disenabled`",
+       "`false`",
+       "Testing it on halloween or sum"
+      ],
+      [
+       "`disepisode`",
+       "`55`",
+       "Peak a post fight episode climbs to"
+      ],
+      [
+       "`disepisodetime`",
+       "`90`",
+       "Seconds an episode takes to fade away"
+      ],
+      [
+       "`disfall`",
+       "`1.6`",
+       "Meter per second it fades"
+      ],
+      [
+       "`disfightdamage`",
+       "`40`",
+       "Damage taken in a fight that arms the roll"
+      ],
+      [
+       "`disforcehold`",
+       "`15`",
+       "Seconds a meter set by command holds before fading"
+      ],
+      [
+       "`dishit`",
+       "`4`",
+       "Meter added by each hit while disassociating"
+      ],
+      [
+       "`dishorrible`",
+       "`70`",
+       "Meter where the horrible one fades in"
+      ],
+      [
+       "`dishorribleepisodes`",
+       "`3`",
+       "Or this many episodes in one life"
+      ],
+      [
+       "`disneardeath`",
+       "`25`",
+       "Health at or under this starts it once out of the fight"
+      ],
+      [
+       "`disneardeathfloor`",
+       "`40`",
+       "Meter near death climbs to at the threshold"
+      ],
+      [
+       "`disneardeathpeak`",
+       "`97`",
+       "And close to zero health"
+      ],
+      [
+       "`disphrases.1`",
+       "`\"REALITY\"`",
+       ""
+      ],
+      [
+       "`disphrases.10`",
+       "`\"WHAT HANDS\"`",
+       ""
+      ],
+      [
+       "`disphrases.11`",
+       "`\"HAVE YOU\"`",
+       ""
+      ],
+      [
+       "`disphrases.12`",
+       "`\"FELT DURING\"`",
+       ""
+      ],
+      [
+       "`disphrases.13`",
+       "`\"YOUR DEATH\"`",
+       ""
+      ],
+      [
+       "`disphrases.14`",
+       "`\"AND PASSING\"`",
+       ""
+      ],
+      [
+       "`disphrases.15`",
+       "`\"BE LUCKY\"`",
+       ""
+      ],
+      [
+       "`disphrases.16`",
+       "`\"BECAUSE THE\"`",
+       ""
+      ],
+      [
+       "`disphrases.17`",
+       "`\"STABBED EYES\"`",
+       ""
+      ],
+      [
+       "`disphrases.18`",
+       "`\"OF HELL\"`",
+       ""
+      ],
+      [
+       "`disphrases.19`",
+       "`\"ARE ON YOU\"`",
+       ""
+      ],
+      [
+       "`disphrases.2`",
+       "`\"WAKE UP\"`",
+       ""
+      ],
+      [
+       "`disphrases.20`",
+       "`\"FORGIVE HELL\"`",
+       ""
+      ],
+      [
+       "`disphrases.21`",
+       "`\"CRY\"`",
+       ""
+      ],
+      [
+       "`disphrases.22`",
+       "`\"TRUELY\"`",
+       ""
+      ],
+      [
+       "`disphrases.23`",
+       "`\"EMOTIONAL?\"`",
+       ""
+      ],
+      [
+       "`disphrases.24`",
+       "`\"KEEP IT AWAY\"`",
+       ""
+      ],
+      [
+       "`disphrases.25`",
+       "`\"WHAT\"`",
+       ""
+      ],
+      [
+       "`disphrases.26`",
+       "`\"Are you okay?\"`",
+       ""
+      ],
+      [
+       "`disphrases.27`",
+       "`\"GOOD\"`",
+       ""
+      ],
+      [
+       "`disphrases.28`",
+       "`\"GOD\"`",
+       ""
+      ],
+      [
+       "`disphrases.29`",
+       "`\"THE\"`",
+       ""
+      ],
+      [
+       "`disphrases.3`",
+       "`\"HELLO\"`",
+       ""
+      ],
+      [
+       "`disphrases.30`",
+       "`\"BEST TIME\"`",
+       ""
+      ],
+      [
+       "`disphrases.31`",
+       "`\"TO ASK\"`",
+       ""
+      ],
+      [
+       "`disphrases.32`",
+       "`\"ABOUT MY\"`",
+       ""
+      ],
+      [
+       "`disphrases.33`",
+       "`\"YOUR\"`",
+       ""
+      ],
+      [
+       "`disphrases.34`",
+       "`\"YOUR HATRED\"`",
+       ""
+      ],
+      [
+       "`disphrases.35`",
+       "`\"YOUR SADNESS\"`",
+       ""
+      ],
+      [
+       "`disphrases.36`",
+       "`\"YOUR HAPPINESS\"`",
+       ""
+      ],
+      [
+       "`disphrases.37`",
+       "`\"YOUR LOVE\"`",
+       ""
+      ],
+      [
+       "`disphrases.38`",
+       "`\"YOUR ANGUISH\"`",
+       ""
+      ],
+      [
+       "`disphrases.39`",
+       "`\"ITS ALL OVER NOW\"`",
+       ""
+      ],
+      [
+       "`disphrases.4`",
+       "`\"IM NOT HERE\"`",
+       ""
+      ],
+      [
+       "`disphrases.40`",
+       "`\"BYE\"`",
+       ""
+      ],
+      [
+       "`disphrases.5`",
+       "`\"THE TASTE\"`",
+       ""
+      ],
+      [
+       "`disphrases.6`",
+       "`\"OF BLOOD\"`",
+       ""
+      ],
+      [
+       "`disphrases.7`",
+       "`\"SCREAMS YOUR\"`",
+       ""
+      ],
+      [
+       "`disphrases.8`",
+       "`\"NAME\"`",
+       ""
+      ],
+      [
+       "`disphrases.9`",
+       "`\"FOREVER\"`",
+       ""
+      ],
+      [
+       "`disrise`",
+       "`2.5`",
+       "Meter per second it climbs"
+      ],
+      [
+       "`disscared`",
+       "`18`",
+       "Extra meter while von is right on you"
+      ],
+      [
+       "`dissound`",
+       "`20`",
+       "Meter where the disassociation sounds start"
+      ],
+      [
+       "`disspeed`",
+       "`0.8`",
+       "Walk speed at a full meter"
+      ],
+      [
+       "`disstamina`",
+       "`1.6`",
+       "Stamina drain at a full meter and regen divided by it"
+      ],
+      [
+       "`disstart`",
+       "`12`",
+       "Meter it starts at"
+      ],
+      [
+       "`injuredhint`",
+       "`\"You are hurt! You may attract nearby ...\"`",
+       ""
+      ],
+      [
+       "`injuredhp`",
+       "`50`",
+       ""
+      ],
+      [
+       "`injurednotice`",
+       "`true`",
+       "The warning below, it only shows while von runs since it is about him"
+      ],
+      [
+       "`injuredspeed`",
+       "`0.8`",
+       "Walk speed while injured"
+      ],
+      [
+       "`passoutat`",
+       "`95`",
+       "Meter where passing out can happen"
+      ],
+      [
+       "`passoutchance`",
+       "`0.1`",
+       "Chance each second"
+      ],
+      [
+       "`passoutmin`",
+       "`4`",
+       "Seconds out at least"
+      ],
+      [
+       "`passoutrest`",
+       "`10`",
+       "Meter taken off the target while out"
+      ],
+      [
+       "`passoutwake`",
+       "`85`",
+       "Meter under this wakes them"
+      ],
+      [
+       "`scaredbase`",
+       "`0.12`",
+       "Strength anywhere while hunted"
+      ],
+      [
+       "`scaredclose`",
+       "`15`",
+       "Studs where it is strongest"
+      ],
+      [
+       "`scaredfar`",
+       "`450`",
+       "Studs where it is weakest"
+      ],
+      [
+       "`traillife`",
+       "`60`",
+       "Seconds a trail drop stays interesting to von"
+      ],
+      [
+       "`trailsee`",
+       "`70`",
+       "Studs von notices a trail drop from"
+      ],
+      [
+       "`trailspacing`",
+       "`4`",
+       "Studs walked between blood drops on the trail"
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.states"
+  },
+  {
+   "id": "config-von",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.von`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`alertdistance`",
+       "`250`",
+       "Inside this he spots players without needing to see them"
+      ],
+      [
+       "`allowmultiplevons`",
+       "`false`",
+       "True lets more than one von be in the map at once"
+      ],
+      [
+       "`aoehealthpool`",
+       "`1000000`",
+       "Small enough that every hit is measured to a fraction of a point"
+      ],
+      [
+       "`aoeretriggercooldown`",
+       "`20`",
+       ""
+      ],
+      [
+       "`aoetriggerdamage`",
+       "`20`",
+       ""
+      ],
+      [
+       "`attackcooldown`",
+       "`1`",
+       ""
+      ],
+      [
+       "`attackdamage`",
+       "`13`",
+       "Plain slash damage 8 hits kill a full health player or 7 with bleeding"
+      ],
+      [
+       "`attackrange`",
+       "`8`",
+       ""
+      ],
+      [
+       "`bloodmoon`",
+       "`{aggroradius = 2, stunscale = 0.25, speed = 1.275, rushrate = 2, flashlight = 0.45, flashrange = 400}`",
+       ""
+      ],
+      [
+       "`brain.aggrodecay`",
+       "`3`",
+       "Per second it cools off on its own"
+      ],
+      [
+       "`brain.aggrogain`",
+       "`6`",
+       "Per second while hunting someone doubled when they are low on health"
+      ],
+      [
+       "`brain.aggrohit`",
+       "`9`",
+       "Each time he takes a hit or a clash"
+      ],
+      [
+       "`brain.aggrosatisfied`",
+       "`45`",
+       "Dropped when he lands a hit on someone"
+      ],
+      [
+       "`brain.barrageat`",
+       "`75`",
+       "Above this aggression he can chain teleports around the player"
+      ],
+      [
+       "`brain.barragechance`",
+       "`0.12`",
+       "Chance a tactic pick turns into a barrage once he is that angry"
+      ],
+      [
+       "`brain.barragegap`",
+       "`0.4`",
+       "Seconds between barrage teleports"
+      ],
+      [
+       "`brain.barragemax`",
+       "`4`",
+       ""
+      ],
+      [
+       "`brain.barragemin`",
+       "`2`",
+       "Teleports in a barrage"
+      ],
+      [
+       "`brain.barragerandom`",
+       "`0.15`",
+       "Chance a random teleport turns into a barrage once he is that angry"
+      ],
+      [
+       "`brain.barragerest`",
+       "`30`",
+       "Seconds he wont barrage at all once tired"
+      ],
+      [
+       "`brain.barragetire`",
+       "`2`",
+       "Barrages close together before he gets tired of them"
+      ],
+      [
+       "`brain.barragewindow`",
+       "`30`",
+       "Seconds for one barrage worth of tiredness to wear off"
+      ],
+      [
+       "`brain.battlerange`",
+       "`45`",
+       "Teleports only happen with the target this close so they stay tactical and never replace walking"
+      ],
+      [
+       "`brain.blinkdistance`",
+       "`40`",
+       "Studs from the player his teleports land"
+      ],
+      [
+       "`brain.blinkheight`",
+       "`14`",
+       "A landing spot can only be this far above or below the player"
+      ],
+      [
+       "`brain.blinkmax`",
+       "`10`",
+       "And at none"
+      ],
+      [
+       "`brain.blinkmin`",
+       "`3.5`",
+       "Seconds between random teleports at full aggression"
+      ],
+      [
+       "`brain.blinkspread`",
+       "`7`",
+       "Random studs either side of that"
+      ],
+      [
+       "`brain.combatmemory`",
+       "`4`",
+       "Seconds after a slash clash or hurt that still count as fighting so he keeps running"
+      ],
+      [
+       "`brain.crashsound`",
+       "`\"rbxassetid://127507513522810\"`",
+       "Plays at his root when a rush slams into something"
+      ],
+      [
+       "`brain.crashteleport`",
+       "`0.5`",
+       "Chance he teleports once the crash stun ends"
+      ],
+      [
+       "`brain.crashvolume`",
+       "`3`",
+       ""
+      ],
+      [
+       "`brain.duelfeint`",
+       "`0.15`",
+       "Chance a random teleport still happens mid machete duel"
+      ],
+      [
+       "`brain.repathmove`",
+       "`6`",
+       "The target has to move this far before he re paths"
+      ],
+      [
+       "`brain.repathtime`",
+       "`1.2`",
+       "Or this many seconds pass"
+      ],
+      [
+       "`brain.rushat`",
+       "`80`",
+       "Aggression he has to be over to rush"
+      ],
+      [
+       "`brain.rushboost`",
+       "`0.15`",
+       "Extra run speed at full aggression"
+      ],
+      [
+       "`brain.rushchance`",
+       "`0.35`",
+       "Chance a tactic pick turns into a rush"
+      ],
+      [
+       "`brain.rushcooldown`",
+       "`12`",
+       "Seconds between rushes"
+      ],
+      [
+       "`brain.rushdamage`",
+       "`1`",
+       "Unused for lethality now a missed rush clash kills outright"
+      ],
+      [
+       "`brain.rushextra`",
+       "`10`",
+       "Extra studs on the teleport before a rush"
+      ],
+      [
+       "`brain.rushlate`",
+       "`0.2`",
+       "Seconds after his slash starts a clash press still counts"
+      ],
+      [
+       "`brain.rushprobe`",
+       "`3.5`",
+       "Studs ahead a rush checks for anything solid that stops it"
+      ],
+      [
+       "`brain.rushprompt`",
+       "`24`",
+       "Studs away the clash prompt shows up"
+      ],
+      [
+       "`brain.rushspeed`",
+       "`2`",
+       "Run speed multiplier while rushing"
+      ],
+      [
+       "`brain.rushtimeout`",
+       "`6`",
+       "Seconds a rush gives up after"
+      ],
+      [
+       "`brain.rushwindow`",
+       "`0.35`",
+       "Seconds before his slash a clash press still counts"
+      ],
+      [
+       "`brain.stalkbelow`",
+       "`35`",
+       "Below this aggression he sometimes stalks in slowly and stares"
+      ],
+      [
+       "`brain.stalking`",
+       "`false`",
+       "Lets him pick the stalk tactic where he walks in slowly and stares"
+      ],
+      [
+       "`brain.stalkstop`",
+       "`20`",
+       "Studs away a stalk stops to stare"
+      ],
+      [
+       "`brain.staretime`",
+       "`1.2`",
+       "Seconds he stares before deciding again"
+      ],
+      [
+       "`brain.startaggro`",
+       "`35`",
+       ""
+      ],
+      [
+       "`brain.stuckafter`",
+       "`3`",
+       "Seconds without moving while trying to before he counts as stuck"
+      ],
+      [
+       "`brain.tacticmax`",
+       "`3`",
+       ""
+      ],
+      [
+       "`brain.tacticmin`",
+       "`1.5`",
+       "Seconds a tactic lasts before he thinks again"
+      ],
+      [
+       "`brain.teleportafterhit`",
+       "`1`",
+       "Seconds after slashing a player that teleports and barrages are allowed both vons"
+      ],
+      [
+       "`brain.unreachabletp`",
+       "`4`",
+       "Seconds with no path to the target before he hops somewhere open"
+      ],
+      [
+       "`brain.unstuckmax`",
+       "`45`",
+       "And at most this far"
+      ],
+      [
+       "`brain.unstuckmin`",
+       "`30`",
+       "A stuck hop lands at least this far from where he was and never on the player"
+      ],
+      [
+       "`chainsawthroughview`",
+       "`0.25`",
+       "Seconds until the dropped chainsaw passes through the middle of the grabbed players view"
+      ],
+      [
+       "`clashbackdist`",
+       "`9`",
+       "Studs he backs off to after a clash"
+      ],
+      [
+       "`clashbackoff`",
+       "`0.6`",
+       "Seconds he steps back after a clash"
+      ],
+      [
+       "`defaultaoeblastradius`",
+       "`28`",
+       ""
+      ],
+      [
+       "`defaultaoechance`",
+       "`16`",
+       "1 in this many big hits does the aoe the rest stun him"
+      ],
+      [
+       "`defaultaoeinstantkillradius`",
+       "`18`",
+       ""
+      ],
+      [
+       "`defaultstuncooldown`",
+       "`1.5`",
+       "How soon he can be stunned again after one ends"
+      ],
+      [
+       "`defaultstunduration`",
+       "`1`",
+       ""
+      ],
+      [
+       "`detectiondistance`",
+       "`250`",
+       "Spotting radius past this he still hunts the nearest player but never spots them"
+      ],
+      [
+       "`duelrange`",
+       "`5.5`",
+       "Studs he keeps from the player between slashes"
+      ],
+      [
+       "`farboost`",
+       "`1.3`",
+       "Run speed multiplier past farrange for both vons"
+      ],
+      [
+       "`farrange`",
+       "`40`",
+       "Past this many studs from his target he runs faster to close the gap"
+      ],
+      [
+       "`frontslashface`",
+       "`0.7`",
+       "How dead ahead they must be for that from 1 straight ahead"
+      ],
+      [
+       "`frontslashrange`",
+       "`4.5`",
+       "A target this close and right in front skips attackcooldown once his swing ends"
+      ],
+      [
+       "`gundamage`",
+       "`5`",
+       "Damage per bullet"
+      ],
+      [
+       "`gunfirecooldown`",
+       "`0.085`",
+       "Seconds between shots in a burst"
+      ],
+      [
+       "`gunfirerange`",
+       "`90`",
+       "Max distance von will shoot from"
+      ],
+      [
+       "`gunheadmult`",
+       "`1.5`",
+       "Gun headshots on von use this instead of the guns own headshot multiplier"
+      ],
+      [
+       "`gunmult`",
+       "`0.1`",
+       "Guns deal this fraction of their player damage"
+      ],
+      [
+       "`gunpursuespeed`",
+       "`17`",
+       "Slow pursuit speed while using the gun"
+      ],
+      [
+       "`gunstageduration`",
+       "`60`",
+       "Seconds the gun stage lasts"
+      ],
+      [
+       "`gunstuncooldown`",
+       "`1`",
+       "Seconds between gun triggered stuns so guns stagger him instead of locking him"
+      ],
+      [
+       "`gunstunduration`",
+       "`0.5`",
+       "Unused now shot stuns last as long as their limb animation"
+      ],
+      [
+       "`gunstunrearm`",
+       "`0.25`",
+       "Seconds after a shot stun ends before another shot can stun him"
+      ],
+      [
+       "`headlookgiveup`",
+       "`115`",
+       "Past this angle the player is behind him so he faces forward again"
+      ],
+      [
+       "`headlookhysteresis`",
+       "`15`",
+       "Degrees the player has to come back round before he looks again so it doesnt flicker"
+      ],
+      [
+       "`headlookmaxdown`",
+       "`40`",
+       "Furthest he looks down in degrees"
+      ],
+      [
+       "`headlookmaxup`",
+       "`40`",
+       "Furthest he looks up in degrees his run lean already uses some of this"
+      ],
+      [
+       "`headlookmaxyaw`",
+       "`70`",
+       "Furthest he turns his head left or right in degrees"
+      ],
+      [
+       "`headlookrange`",
+       "`120`",
+       "He looks at the closest player this close when he isnt chasing anyone"
+      ],
+      [
+       "`headlookrate`",
+       "`0.1`",
+       "Seconds between the server picking who he looks at"
+      ],
+      [
+       "`headlookspeed`",
+       "`7`",
+       "How fast the head eases toward its target higher is snappier"
+      ],
+      [
+       "`hitcooldownextra`",
+       "`0.4`",
+       "Extra cooldown when a swing actually lands on a player"
+      ],
+      [
+       "`interactiongrace`",
+       "`1.5`",
+       "Seconds von cant attack after the machete interaction ends"
+      ],
+      [
+       "`losedistance`",
+       "`inf`",
+       ""
+      ],
+      [
+       "`machetemult`",
+       "`1`",
+       "Machete swings deal their normal damage times this"
+      ],
+      [
+       "`maxchase`",
+       "`31`",
+       "His chase speed never passes this so a sprinting player can always outrun him outside bloodmoon (player sprint is about 34)"
+      ],
+      [
+       "`maxchasetime`",
+       "`15`",
+       ""
+      ],
+      [
+       "`phase1pace`",
+       "`20`",
+       "Average damage per second a solo machete player deals to von counting clashes free hits and downtime"
+      ],
+      [
+       "`phase1time`",
+       "`350`",
+       "Seconds of solo machete until he transforms"
+      ],
+      [
+       "`phase2pace`",
+       "`7`",
+       "The same for von2 lower since he has no clashes and keeps his distance"
+      ],
+      [
+       "`phase2threshold`",
+       "`7000`",
+       "4800"
+      ],
+      [
+       "`phase2time`",
+       "`250`",
+       "Seconds of solo machete bloodmoon survives after that"
+      ],
+      [
+       "`qtecooldown`",
+       "`51`",
+       "Seconds between grabs"
+      ],
+      [
+       "`qtedecay`",
+       "`8`",
+       "Pressure lost per second"
+      ],
+      [
+       "`qtefinalwindow`",
+       "`0.8`",
+       "Seconds to hit the last input"
+      ],
+      [
+       "`qtegain`",
+       "`6.8`",
+       "Strength per press"
+      ],
+      [
+       "`qtegrabcone`",
+       "`0`",
+       "How far in front counts 0 is his whole front half higher is narrower"
+      ],
+      [
+       "`qtegrabfallback`",
+       "`1.1`",
+       "Grab time when the wind up has no grab marker"
+      ],
+      [
+       "`qtegrabrange`",
+       "`17`",
+       "And still this close and in front of him at the grab"
+      ],
+      [
+       "`qtelatency`",
+       "`0.2`",
+       "Grace for the final press travelling to the server"
+      ],
+      [
+       "`qteloseclientgrace`",
+       "`4`",
+       "Most extra seconds an ending waits for the client to finish its animation since its copy starts late"
+      ],
+      [
+       "`qtepass`",
+       "`80`",
+       "Strength needed when the second marker hits"
+      ],
+      [
+       "`qtestartstrength`",
+       "`60`",
+       ""
+      ],
+      [
+       "`qtestrengthdecay`",
+       "`16`",
+       "Strength lost per second"
+      ],
+      [
+       "`qtethreshold`",
+       "`374`",
+       "Pressure needed before von tries the grab"
+      ],
+      [
+       "`qtetradepressure`",
+       "`30`",
+       "Pressure from each blade trade"
+      ],
+      [
+       "`qtetriggerrange`",
+       "`18`",
+       "The player has to be this close for von to start the wind up"
+      ],
+      [
+       "`qtewindamage`",
+       "`50`",
+       "Health dip near the end of his win animation for the hit effects only"
+      ],
+      [
+       "`qtewindamagelead`",
+       "`0.25`",
+       "Seconds before his win animation ends that the damage lands"
+      ],
+      [
+       "`roamradius`",
+       "`60`",
+       ""
+      ],
+      [
+       "`runspeed`",
+       "`26`",
+       "His run while he can see a survivor or is fighting"
+      ],
+      [
+       "`rushmissdamage`",
+       "`80`",
+       "Damage when a rush slash isnt clashed"
+      ],
+      [
+       "`rushmissignore`",
+       "`5`",
+       "Seconds von leaves them alone after or stares at them when nobody else is in range"
+      ],
+      [
+       "`rushmissragdoll`",
+       "`3`",
+       "Seconds a missed rush clash knocks the player down for"
+      ],
+      [
+       "`slasharc`",
+       "`0.1`",
+       "How far in front the player must be from 1 dead ahead to 0 beside him"
+      ],
+      [
+       "`slashface`",
+       "`0.8`",
+       "He only starts a slash when facing the player this well"
+      ],
+      [
+       "`slashfast`",
+       "`4`",
+       "His slash animation speed until slashfastuntil"
+      ],
+      [
+       "`slashfastuntil`",
+       "`0.5`",
+       "How far through the slash it runs fast then it finishes at normal speed"
+      ],
+      [
+       "`slashheight`",
+       "`6`",
+       "Studs above or below him the slash still connects"
+      ],
+      [
+       "`slashlunge`",
+       "`22`",
+       "Speed he keeps chasing into the player with while his slash winds up"
+      ],
+      [
+       "`slashreach`",
+       "`12`",
+       "Flat studs around him the slash connects big enough that nobody outruns it"
+      ],
+      [
+       "`slashstop`",
+       "`3.5`",
+       "Studs from the player the lunge stops at"
+      ],
+      [
+       "`strafeswap`",
+       "`1.2`",
+       "Rough seconds before he switches strafe direction"
+      ],
+      [
+       "`teleportarrivedistance`",
+       "`12`",
+       "How many studs away from the player von appears"
+      ],
+      [
+       "`teleportcooldown`",
+       "`10`",
+       "Seconds between teleports"
+      ],
+      [
+       "`teleportdistance`",
+       "`35`",
+       "How far the player can get before von teleports"
+      ],
+      [
+       "`tickdelay`",
+       "`0.1`",
+       "Seconds after his slash starts that its hit tick lands"
+      ],
+      [
+       "`tradedamage`",
+       "`100`",
+       "Each clash"
+      ],
+      [
+       "`tradeprogress`",
+       "`8`",
+       "Blade trade progress gained per successful trade"
+      ],
+      [
+       "`trapaggro`",
+       "`30`",
+       "Aggression added to the first brain on release"
+      ],
+      [
+       "`traprage`",
+       "`12`",
+       "Seconds von2 stays enraged after release"
+      ],
+      [
+       "`trapragedetect`",
+       "`1.5`",
+       "Von2 spotting range multiplier while enraged"
+      ],
+      [
+       "`trapragespeed`",
+       "`1.25`",
+       "Von2 speed multiplier while enraged"
+      ],
+      [
+       "`unarmedweight`",
+       "`3`",
+       "Unarmed players count as this many times farther away so he goes for armed ones first"
+      ],
+      [
+       "`viewangle`",
+       "`360`",
+       ""
+      ],
+      [
+       "`von2drain`",
+       "`7`",
+       ""
+      ],
+      [
+       "`von2health`",
+       "`1750`",
+       "1750"
+      ],
+      [
+       "`walkspeed`",
+       "`14`",
+       ""
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.von"
+  },
+  {
+   "id": "config-weapons",
+   "blocks": [
+    {
+     "x": "Default values in `ReplicatedStorage.config.weapons`. Numbers and booleans can be overridden per GamePage with `#config` or the Game tab; see [Configs](configs).",
+     "t": "p"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "`block.arc`",
+       "`0.2`",
+       "How far in front a hit must come from 1 dead ahead to -1 behind"
+      ],
+      [
+       "`block.cooldown`",
+       "`9`",
+       "Seconds block stays disabled after it caught a hit"
+      ],
+      [
+       "`block.misscooldown`",
+       "`3`",
+       "Cooldown when the block caught nothing"
+      ],
+      [
+       "`block.perfectrefund`",
+       "`12`",
+       "Extra combat stamina a perfect block gives back on top of refund"
+      ],
+      [
+       "`block.perfectwindow`",
+       "`0.25`",
+       "Seconds after raising it that a caught hit counts as a perfect block"
+      ],
+      [
+       "`block.refund`",
+       "`30`",
+       "Combat stamina a successful block gives back"
+      ],
+      [
+       "`block.runrefund`",
+       "`0.25`",
+       ""
+      ],
+      [
+       "`block.window`",
+       "`0.75`",
+       ""
+      ],
+      [
+       "`blockfatigue.armed`",
+       "`{\"Machete\", \"Deagle\", \"AK-47\", \"SSG 08\", \"BearTrap\"}`",
+       "Carrying any of these marks a player as armed"
+      ],
+      [
+       "`blockfatigue.decaydelay`",
+       "`10`",
+       "Seconds without a caught block before it starts wearing off"
+      ],
+      [
+       "`blockfatigue.decaypersecond`",
+       "`5`",
+       ""
+      ],
+      [
+       "`blockfatigue.max`",
+       "`100`",
+       ""
+      ],
+      [
+       "`blockfatigue.perblock`",
+       "`20`",
+       "Fatigue each caught block adds"
+      ],
+      [
+       "`blockfatigue.players`",
+       "`3`",
+       "Armed players who have hurt von this night before fatigue turns on"
+      ],
+      [
+       "`blockfatigue.regencut`",
+       "`0.75`",
+       "Share of regen and block refund lost at full fatigue"
+      ],
+      [
+       "`combatstamina`",
+       "`{interactionrefund = 15, regenevery = 3.6, max = 100, swingcost = 6, regen = 5, hidedelay = 1.5}`",
+       ""
+      ],
+      [
+       "`custom`",
+       "`{}`",
+       ""
+      ],
+      [
+       "`difficulty`",
+       "`1.35`",
+       ""
+      ],
+      [
+       "`guns.AK-47.adsmove`",
+       "`0.6`",
+       "Walk speed multiplier while fully aimed"
+      ],
+      [
+       "`guns.AK-47.adsrecoil`",
+       "`0.4`",
+       ""
+      ],
+      [
+       "`guns.AK-47.adssens`",
+       "`0.75`",
+       ""
+      ],
+      [
+       "`guns.AK-47.adsspread`",
+       "`0.5`",
+       ""
+      ],
+      [
+       "`guns.AK-47.adstime`",
+       "`0.15`",
+       ""
+      ],
+      [
+       "`guns.AK-47.adszoom`",
+       "`0.85`",
+       ""
+      ],
+      [
+       "`guns.AK-47.aimsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.air`",
+       "`40`",
+       ""
+      ],
+      [
+       "`guns.AK-47.automatic`",
+       "`true`",
+       ""
+      ],
+      [
+       "`guns.AK-47.crouch`",
+       "`0.2`",
+       ""
+      ],
+      [
+       "`guns.AK-47.damage`",
+       "`36`",
+       ""
+      ],
+      [
+       "`guns.AK-47.deploytime`",
+       "`2.4`",
+       ""
+      ],
+      [
+       "`guns.AK-47.equipsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.firerate`",
+       "`0.1`",
+       ""
+      ],
+      [
+       "`guns.AK-47.headmult`",
+       "`4`",
+       ""
+      ],
+      [
+       "`guns.AK-47.hybrid`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.kickside`",
+       "`0.3`",
+       ""
+      ],
+      [
+       "`guns.AK-47.kickup`",
+       "`0.55`",
+       ""
+      ],
+      [
+       "`guns.AK-47.limbmult`",
+       "`0.75`",
+       ""
+      ],
+      [
+       "`guns.AK-47.magsize`",
+       "`30`",
+       ""
+      ],
+      [
+       "`guns.AK-47.move`",
+       "`20`",
+       ""
+      ],
+      [
+       "`guns.AK-47.pattern`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.patternreset`",
+       "`25`",
+       "Pattern steps recovered per second once you stop firing"
+      ],
+      [
+       "`guns.AK-47.pershot`",
+       "`0.55`",
+       ""
+      ],
+      [
+       "`guns.AK-47.range`",
+       "`1200`",
+       ""
+      ],
+      [
+       "`guns.AK-47.rangemod`",
+       "`0.95`",
+       "Damage kept per 100 studs"
+      ],
+      [
+       "`guns.AK-47.recovery`",
+       "`0.35`",
+       ""
+      ],
+      [
+       "`guns.AK-47.reloadsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.reloadtime`",
+       "`6`",
+       ""
+      ],
+      [
+       "`guns.AK-47.reserve`",
+       "`90`",
+       ""
+      ],
+      [
+       "`guns.AK-47.stand`",
+       "`0.35`",
+       ""
+      ],
+      [
+       "`guns.AK-47.unaimsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.AK-47.vondamage`",
+       "`3.5`",
+       ""
+      ],
+      [
+       "`guns.Deagle.adsmove`",
+       "`0.75`",
+       "Walk speed multiplier while fully aimed"
+      ],
+      [
+       "`guns.Deagle.adsrecoil`",
+       "`0.55`",
+       ""
+      ],
+      [
+       "`guns.Deagle.adssens`",
+       "`0.85`",
+       ""
+      ],
+      [
+       "`guns.Deagle.adsspread`",
+       "`0.5`",
+       ""
+      ],
+      [
+       "`guns.Deagle.adstime`",
+       "`0.18`",
+       ""
+      ],
+      [
+       "`guns.Deagle.adszoom`",
+       "`0.9`",
+       ""
+      ],
+      [
+       "`guns.Deagle.aimsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.Deagle.air`",
+       "`40`",
+       ""
+      ],
+      [
+       "`guns.Deagle.automatic`",
+       "`false`",
+       ""
+      ],
+      [
+       "`guns.Deagle.crouch`",
+       "`0.06`",
+       ""
+      ],
+      [
+       "`guns.Deagle.damage`",
+       "`63`",
+       ""
+      ],
+      [
+       "`guns.Deagle.deploytime`",
+       "`1`",
+       ""
+      ],
+      [
+       "`guns.Deagle.equipsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.Deagle.firerate`",
+       "`0.225`",
+       ""
+      ],
+      [
+       "`guns.Deagle.headmult`",
+       "`4`",
+       ""
+      ],
+      [
+       "`guns.Deagle.kickside`",
+       "`0.6`",
+       ""
+      ],
+      [
+       "`guns.Deagle.kickup`",
+       "`3.2`",
+       ""
+      ],
+      [
+       "`guns.Deagle.limbmult`",
+       "`0.75`",
+       ""
+      ],
+      [
+       "`guns.Deagle.magsize`",
+       "`7`",
+       ""
+      ],
+      [
+       "`guns.Deagle.move`",
+       "`22`",
+       ""
+      ],
+      [
+       "`guns.Deagle.pattern`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.Deagle.patternreset`",
+       "`5`",
+       "Pattern steps recovered per second once you stop firing"
+      ],
+      [
+       "`guns.Deagle.pershot`",
+       "`2.5`",
+       ""
+      ],
+      [
+       "`guns.Deagle.range`",
+       "`1800`",
+       ""
+      ],
+      [
+       "`guns.Deagle.rangemod`",
+       "`0.9`",
+       "Damage kept per 100 studs"
+      ],
+      [
+       "`guns.Deagle.recovery`",
+       "`0.6`",
+       ""
+      ],
+      [
+       "`guns.Deagle.reloadmove`",
+       "`0.5`",
+       ""
+      ],
+      [
+       "`guns.Deagle.reloadsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.Deagle.reloadtime`",
+       "`2.5`",
+       ""
+      ],
+      [
+       "`guns.Deagle.reserve`",
+       "`35`",
+       ""
+      ],
+      [
+       "`guns.Deagle.stand`",
+       "`0.12`",
+       ""
+      ],
+      [
+       "`guns.Deagle.unaimsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.Deagle.vmkick`",
+       "`0`",
+       "Viewmodel bump per shot 1 is normal and 0 is none"
+      ],
+      [
+       "`guns.Deagle.vondamage`",
+       "`9`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.air`",
+       "`49`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.automatic`",
+       "`false`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.boltaction`",
+       "`true`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.boltsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.crouch`",
+       "`0.02`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.damage`",
+       "`88`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.deploytime`",
+       "`1`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.equipsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.firerate`",
+       "`1.25`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.headmult`",
+       "`4`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.kickside`",
+       "`0.4`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.kickup`",
+       "`1.8`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.limbmult`",
+       "`0.75`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.magsize`",
+       "`10`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.move`",
+       "`16`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.pershot`",
+       "`0`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.range`",
+       "`2500`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.rangemod`",
+       "`0.98`",
+       "Damage kept per 100 studs"
+      ],
+      [
+       "`guns.SSG 08.recovery`",
+       "`0.3`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.reloadsounds`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.reloadtime`",
+       "`3`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.reserve`",
+       "`90`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.scopefov`",
+       "`{40, 15}`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.stand`",
+       "`0.03`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.unscoped`",
+       "`8`",
+       ""
+      ],
+      [
+       "`guns.SSG 08.vmkick`",
+       "`0`",
+       "Viewmodel bump per shot 1 is normal and 0 is none"
+      ],
+      [
+       "`guns.SSG 08.vonmachetes`",
+       "`2`",
+       "A hit on von deals this many machete slashes instead of the gun share"
+      ],
+      [
+       "`guns.SSG 08.zoomsound`",
+       "`\"Zoom\"`",
+       ""
+      ],
+      [
+       "`heavyspread`",
+       "`false`",
+       ""
+      ],
+      [
+       "`melee.AK-47.arcdot`",
+       "`0.3`",
+       "How far in front a target must be from 1 dead ahead to 0 beside"
+      ],
+      [
+       "`melee.AK-47.arcreach`",
+       "`6.5`",
+       ""
+      ],
+      [
+       "`melee.AK-47.bladeradius`",
+       "`0.8`",
+       ""
+      ],
+      [
+       "`melee.AK-47.clashcut`",
+       "`3`",
+       ""
+      ],
+      [
+       "`melee.AK-47.damage`",
+       "`25`",
+       ""
+      ],
+      [
+       "`melee.AK-47.headmult`",
+       "`1.5`",
+       ""
+      ],
+      [
+       "`melee.AK-47.interaction`",
+       "`\"AK47\"`",
+       ""
+      ],
+      [
+       "`melee.AK-47.interactiondamage`",
+       "`100`",
+       ""
+      ],
+      [
+       "`melee.AK-47.interactionmarkers`",
+       "`true`",
+       ""
+      ],
+      [
+       "`melee.AK-47.interactionsound`",
+       "`\"rbxassetid://92813144359608\"`",
+       ""
+      ],
+      [
+       "`melee.AK-47.interactionvolume`",
+       "`5`",
+       ""
+      ],
+      [
+       "`melee.AK-47.reach`",
+       "`9`",
+       ""
+      ],
+      [
+       "`melee.AK-47.recovery`",
+       "`0.2`",
+       ""
+      ],
+      [
+       "`melee.AK-47.successcooldown`",
+       "`0.8`",
+       ""
+      ],
+      [
+       "`melee.AK-47.swings`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`melee.AK-47.trades`",
+       "`true`",
+       ""
+      ],
+      [
+       "`melee.AK-47.tradewindow`",
+       "`0.4`",
+       ""
+      ],
+      [
+       "`melee.Machete.arcdot`",
+       "`0.3`",
+       "How far in front a target must be from 1 dead ahead to 0 beside"
+      ],
+      [
+       "`melee.Machete.arcreach`",
+       "`6.5`",
+       ""
+      ],
+      [
+       "`melee.Machete.bladeradius`",
+       "`0.8`",
+       ""
+      ],
+      [
+       "`melee.Machete.clashcut`",
+       "`3`",
+       ""
+      ],
+      [
+       "`melee.Machete.damage`",
+       "`25`",
+       ""
+      ],
+      [
+       "`melee.Machete.headmult`",
+       "`1.5`",
+       ""
+      ],
+      [
+       "`melee.Machete.interaction`",
+       "`\"Machete\"`",
+       ""
+      ],
+      [
+       "`melee.Machete.interactionsound`",
+       "`\"rbxassetid://112648712030073\"`",
+       ""
+      ],
+      [
+       "`melee.Machete.interactionvolume`",
+       "`5`",
+       ""
+      ],
+      [
+       "`melee.Machete.reach`",
+       "`9`",
+       ""
+      ],
+      [
+       "`melee.Machete.recovery`",
+       "`0.2`",
+       ""
+      ],
+      [
+       "`melee.Machete.successcooldown`",
+       "`0.8`",
+       ""
+      ],
+      [
+       "`melee.Machete.swings`",
+       "`{...}`",
+       ""
+      ],
+      [
+       "`melee.Machete.trades`",
+       "`true`",
+       ""
+      ],
+      [
+       "`melee.Machete.tradewindow`",
+       "`0.4`",
+       ""
+      ],
+      [
+       "`patternscale`",
+       "`2`",
+       ""
+      ],
+      [
+       "`patternviewfollow`",
+       "`0.6`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.CorrodedMetal`",
+       "`{thickness = 0.4, loss = 0.5}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.DiamondPlate`",
+       "`{thickness = 0.4, loss = 0.5}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.Fabric`",
+       "`{thickness = 3, loss = 0.05}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.Glass`",
+       "`{thickness = 1.5, loss = 0.1}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.Metal`",
+       "`{thickness = 0.4, loss = 0.5}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.Wood`",
+       "`{thickness = 2, loss = 0.25}`",
+       ""
+      ],
+      [
+       "`penetration.materials.Enum.Material.WoodPlanks`",
+       "`{thickness = 2, loss = 0.25}`",
+       ""
+      ],
+      [
+       "`penetration.maxsurfaces`",
+       "`2`",
+       ""
+      ],
+      [
+       "`penetration.wallhits`",
+       "`12`",
+       ""
+      ],
+      [
+       "`penetration.wallloss`",
+       "`0.3`",
+       ""
+      ],
+      [
+       "`penetration.wallresetdelay`",
+       "`30`",
+       ""
+      ],
+      [
+       "`penetration.wallresetrate`",
+       "`2`",
+       ""
+      ],
+      [
+       "`penetration.wallthickness`",
+       "`3`",
+       ""
+      ],
+      [
+       "`pvp`",
+       "`false`",
+       ""
+      ],
+      [
+       "`spraypatterns`",
+       "`true`",
+       ""
+      ],
+      [
+       "`trade`",
+       "`{decaydelay = 15, range = 22, decaypersecond = 2}`",
+       ""
+      ],
+      [
+       "`vonunit`",
+       "`\"Machete\"`",
+       ""
+      ],
+      [
+       "`windowboost`",
+       "`1.25`",
+       ""
+      ]
+     ],
+     "head": [
+      "Key",
+      "Default",
+      "Description"
+     ]
+    }
+   ],
+   "title": "config.weapons"
+  }
+ ]
+}
