@@ -1,0 +1,2393 @@
+{
+ "title": "VonIC Docs",
+ "version": 2,
+ "sections": [
+  {
+   "id": "start",
+   "title": "Getting started",
+   "pages": [
+    {
+     "id": "welcome",
+     "title": "Overview",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "VonIC is the modding platform for VON. A modification is stored as a **GamePage**: a saved record that defines which game systems run, their configuration values, the map, and the plugins that run on the server and on each client. GamePages are edited in the in-game IDE and hosted as modded servers."
+      },
+      {
+       "t": "h",
+       "x": "GamePage contents"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Part",
+        "Description"
+       ],
+       "rows": [
+        [
+         "Settings",
+         "System switches, config overrides, map, spawning, sky and lighting. See [Game tab](game-tab)."
+        ],
+        [
+         "Plugins",
+         "Luau scripts of class Server, Client or Native. See [Plugin model](plugins)."
+        ],
+        [
+         "Dependencies",
+         "Assets inserted by asset ID: customs (ModuleScripts) and toys (models, tools, modules). See [Dependencies](dependencies)."
+        ],
+        [
+         "Add-ons",
+         "Converted weapons, saved bots and the selected preset. See [Add-ons](addons)."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "When changes take effect"
+      },
+      {
+       "t": "list",
+       "x": [
+        "Settings are saved to the GamePage record immediately and are applied on the next **Run**.",
+        "A plugin is compiled when it is saved. The compiled copy runs on the next Run.",
+        "A running edit session applies nothing until **Stop** and **Run** are used."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Modded servers run in a separate universe. A GamePage cannot read or write VON player data such as cash, loadouts or bans."
+      }
+     ]
+    },
+    {
+     "id": "quickstart",
+     "title": "Quick start",
+     "blocks": [
+      {
+       "t": "list",
+       "x": [
+        "In the VonIC menu, select **New GamePage**.",
+        "Select **Edit**. A private edit server starts. The IDE is hidden on arrival; press **F8** to show it.",
+        "Optional: apply a preset from **Add-ons > Preset Setter**, or change systems in the **Game** tab.",
+        "Select **File > New plugin**, choose **Server** or **Client**, enter the code and press **Ctrl+S**.",
+        "Press **F5** (Run). The GamePage loads and your character spawns. Press **Shift+F5** (Stop) to return to the IDE.",
+        "In the VonIC menu, set the GamePage status to **Friends** or **Public** to host it."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Example server plugin"
+      },
+      {
+       "t": "code",
+       "x": "local plugin = {}\n\nfunction plugin.init()\n\tprint(\"loaded on\", von.dock)\nend\n\nfunction plugin.start()\n\tvon.combat.onhit(function(attacker, model, amount, info)\n\t\tif attacker then print(attacker.Name, \"hit\", model.Name, \"for\", amount) end\n\tend)\nend\n\nfunction plugin.stop()\n\tprint(\"unloaded\")\nend\n\nreturn plugin"
+      },
+      {
+       "t": "p",
+       "x": "Each landed hit writes a line to the **Output** window. The call order of `init`, `start` and `stop` is described in [Lifecycle](lifecycle)."
+      }
+     ]
+    },
+    {
+     "id": "hosting",
+     "title": "Hosting and status",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Status",
+        "Who can join",
+        "Requirements"
+       ],
+       "rows": [
+        [
+         "Private",
+         "The owner",
+         "None"
+        ],
+        [
+         "Friends",
+         "The owner's friends",
+         "The owner's account is age-checked and at least one year old"
+        ],
+        [
+         "Public",
+         "Any player. The server is listed in the modded server list.",
+         "The Friends requirements, plus the hosting game pass"
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "x": [
+        "The server checks the status and the player limit on every join.",
+        "The modded server list shows the name, description, thumbnail, owner and the names of the players in each public server.",
+        "Edit sessions use a separate reserved server. It is never listed and admits only the owner.",
+        "Game data stores (cash, shop, hardcore) are scoped to the GamePage.",
+        "Resetting or deleting a GamePage shuts down its live and edit servers. Deleting also erases its saved plugins."
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Names and descriptions are passed through the Roblox text filter. A name that the filter removes entirely is rejected."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ide",
+   "title": "The IDE",
+   "pages": [
+    {
+     "id": "ide-layout",
+     "title": "Layout and shortcuts",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The IDE window contains a menu bar, a toolbar, script tabs, the editor, the commands panel and a status bar. It is available only to the GamePage owner and only in an edit session."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Shortcut",
+        "Action"
+       ],
+       "rows": [
+        [
+         "F8",
+         "Show or hide the IDE. Configurable in **Settings > Keybinds**. Gamepad: L3. Touch: the IDE button."
+        ],
+        [
+         "Ctrl+S",
+         "Save the current plugin"
+        ],
+        [
+         "Ctrl+N",
+         "Create a plugin"
+        ],
+        [
+         "Ctrl+W",
+         "Close the current tab"
+        ],
+        [
+         "Ctrl+Z / Ctrl+Y",
+         "Undo / Redo"
+        ],
+        [
+         "F5",
+         "Run the GamePage"
+        ],
+        [
+         "Shift+F5",
+         "Stop the GamePage"
+        ],
+        [
+         "Shift+Tab",
+         "Cycle focus between the IDE, the commands panel and the Output window"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Menus"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Menu",
+        "Items"
+       ],
+       "rows": [
+        [
+         "File",
+         "New plugin, Save, Close tab, Back to menu. Back to menu asks for confirmation and lists unsaved plugins."
+        ],
+        [
+         "Edit",
+         "Undo, Redo, Select all, Find, Filter functions, Toggle comment, Format selection, Format document"
+        ],
+        [
+         "Debug",
+         "Run, Stop, Output"
+        ],
+        [
+         "Add-ons",
+         "Weapon Converter, Preset Setter, Bots"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "**Detach** moves the commands panel into a separate window. Clicking a window brings it to the front. While the IDE is hidden, the Output window remains visible."
+      },
+      {
+       "t": "note",
+       "x": "In a live modded server, Run and Stop are disabled. They are available only in an edit session."
+      }
+     ]
+    },
+    {
+     "id": "editor",
+     "title": "Editor",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Feature",
+        "Behavior"
+       ],
+       "rows": [
+        [
+         "Enter",
+         "Keeps the current indentation. Decreases it before `end`, `else`, `elseif` and `}`. Inserts a closing `end` after a line that opens a block."
+        ],
+        [
+         "Toggle comment",
+         "Adds or removes `--` at the start of each selected line"
+        ],
+        [
+         "Format selection / document",
+         "Re-indents the selected lines or the whole script"
+        ],
+        [
+         "Filter functions",
+         "Lists every function in the script. Selecting one moves the cursor to it."
+        ],
+        [
+         "Find",
+         "Searches the current script"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Keyboard input in the editor does not reach character controls, and the IDE shortcut is ignored while a text field has focus."
+      },
+      {
+       "t": "h",
+       "x": "Saving"
+      },
+      {
+       "t": "p",
+       "x": "**Ctrl+S** checks the syntax first. A script with a syntax error is not saved, and the error line is reported. If the source is unchanged since the last compile, the existing compiled copy is kept."
+      },
+      {
+       "t": "note",
+       "kind": "warn",
+       "x": "If the compile service is unreachable, the plugin is saved as **BACKUP**: the source is stored but no compiled copy exists, so the plugin does not run. On the next Run the server retries compilation. Until it succeeds, the previously compiled version runs and the Output window shows a warning."
+      }
+     ]
+    },
+    {
+     "id": "output",
+     "title": "Output and console",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The Output window shows `print` and `warn` output and errors from plugins on both the server and the client. It holds the last 500 lines. Selecting an error line opens the plugin at that line."
+      },
+      {
+       "t": "list",
+       "x": [
+        "Each plugin can write 60 lines per second. Further lines in the same second are dropped, and one line reports the drop.",
+        "Server lines are delivered in batches every 0.2 seconds.",
+        "In an edit session, a plugin error opens a dialog that offers to open the console at the failing line."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Console commands"
+      },
+      {
+       "t": "p",
+       "x": "Commands are entered in the box at the bottom of the Output window. Each command saves to the GamePage; the change applies on the next Run. Names are not case-sensitive. A config key without a module name is accepted when exactly one config module contains that key."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Command",
+        "Effect"
+       ],
+       "rows": [
+        [
+         "`#config[\"movement.sprintspeed\", 2]`",
+         "Sets a config value. Paths are described in [Configs](configs)."
+        ],
+        [
+         "`#config[\"movement.sprintspeed\"]`",
+         "Restores a config value to its default"
+        ],
+        [
+         "`#moduletoggle[\"shop\", false]`",
+         "Disables a system, or enables it with `true`. Dependent systems change with it."
+        ],
+        [
+         "`#map[\"clouds\", false]`",
+         "Sets a map, spawning, sky or lighting setting"
+        ],
+        [
+         "`#help`",
+         "Lists the commands"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dependencies",
+     "title": "Dependencies",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The Dependencies tab lists the assets a GamePage loads in addition to its plugins. Assets are inserted by asset ID."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Kind",
+        "Description"
+       ],
+       "rows": [
+        [
+         "Server customs",
+         "ModuleScripts that server plugins load with `require(name)`"
+        ],
+        [
+         "Client customs",
+         "ModuleScripts that client plugins load with `require(name)`"
+        ],
+        [
+         "Toys",
+         "Models, tools and modules. A toy can be selected as the map, converted into a weapon, have its humanoids registered as bots, or be copied at runtime with `von.loadtoy(name)`."
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "x": [
+        "Expanding an asset shows its instance tree, read-only, up to 400 rows.",
+        "Each asset is downloaded once per server. Stop refreshes the copies in the background for the next Run.",
+        "Every instance in a downloaded asset is sandboxed. Scripts inside a toy run under the same rules as plugins."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "toolbox",
+     "title": "Toolbox",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Tab",
+        "Content"
+       ],
+       "rows": [
+        [
+         "Models",
+         "Free models from the Roblox catalog"
+        ],
+        [
+         "Sets",
+         "An archive of legacy Roblox sets. A notice is shown the first time the tab is opened."
+        ],
+        [
+         "Presets",
+         "Assets prepared for VonIC"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Search results are cached for 10 minutes. **Insert** adds the selected asset to Dependencies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Game settings",
+   "pages": [
+    {
+     "id": "game-tab",
+     "title": "Game tab",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The Game tab has two views. **Basic** shows grouped switches and sliders. **Advanced** lists every system by folder and every config value by path. Changes apply on the next Run."
+      },
+      {
+       "t": "p",
+       "x": "A basic row can control several systems or config values. A row that depends on another row is hidden until that row is enabled. While **Turn on Von gameloop** is off, every Von setting is hidden in both views."
+      },
+      {
+       "t": "h",
+       "x": "Basic rows"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Group",
+        "Rows"
+       ],
+       "rows": [
+        [
+         "Von",
+         "Turn on Von gameloop, Von speed, Von damage, Von sight, Several Vons, Injured warning, Grab minigame, Blood moon, Von day and night, Day length, Night length"
+        ],
+        [
+         "Map",
+         "VON map, toys, Use the map's lighting, Breakable props, Void height"
+        ],
+        [
+         "Spawning",
+         "Respawn time, Spawn protection, Use spawn point, Spawn x, y, z"
+        ],
+        [
+         "Movement",
+         "Walk speed, Sprinting, Sprint speed, Unlimited stamina, Jump height, Gravity, Ground grip, Air control, Auto bunnyhop, Dodging, Leaning, Third person"
+        ],
+        [
+         "Combat",
+         "PvP, Guns, Aim assist, Spray patterns, Melee, Crosshair, Hit markers, Blood and gore, Injuries, Kill feed"
+        ],
+        [
+         "Items",
+         "Shop, Cash, Medkits, Bear traps, Flashlights, Dropping items"
+        ],
+        [
+         "Starting weapons",
+         "The loadout given on spawn"
+        ],
+        [
+         "Sky and light",
+         "VON skybox, Clouds, Cloud cover, Fog, Brightness, Exposure, Ambient color, Day and night cycle, Time, Full day, Street lights, Ambient sounds"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "While Von day and night is on, the plain day and night cycle and Time rows are disabled. The daytime appearance rows remain editable."
+      }
+     ]
+    },
+    {
+     "id": "systems",
+     "title": "Systems",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Each game feature is implemented as a system: a ModuleScript loaded by the loader on the server or the client. A disabled system is not loaded on the server or on any client."
+      },
+      {
+       "t": "list",
+       "x": [
+        "A system name covers both sides. Disabling `killfeed` removes the server and client systems of that name.",
+        "Enabling a system also enables the systems it requires. Disabling a system also disables the systems that require it. The Output window lists every system changed this way.",
+        "Core systems (`vonic`, `docks`, `settingsstore`, `settingsclient`, `menu`, `menunav`) cannot be disabled."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Complete lists: [Server systems](systems-server) and [Client systems](systems-client)."
+      }
+     ]
+    },
+    {
+     "id": "configs",
+     "title": "Configs",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Game numbers are defined in the ModuleScripts under `ReplicatedStorage.config`. A GamePage can override any number or boolean value in them. Strings and functions cannot be overridden."
+      },
+      {
+       "t": "h",
+       "x": "Paths"
+      },
+      {
+       "t": "list",
+       "x": [
+        "A path is the module name followed by keys: `optics.gravity`.",
+        "Keys are separated by `.` or `/`: `shop.items/SSG 08/price`.",
+        "Array indices are written `[1]`. Enum keys use the full enum name, for example `Enum.Material.Wood`.",
+        "A path has at most six levels."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Restrictions"
+      },
+      {
+       "t": "list",
+       "x": [
+        "The modules `menu`, `settings`, `duels` and `netgraph` cannot be overridden.",
+        "A value whose default is zero or greater cannot be set below zero.",
+        "Values are limited to a magnitude of 1,000,000."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Every key and its default value are listed in the Config reference, for example [config.optics](config-optics) and [config.weapons](config-weapons)."
+      }
+     ]
+    },
+    {
+     "id": "map",
+     "title": "Map and spawning",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "When **VON map** is on, the VON town is used. When it is off, a model toy selected in Dependencies is used as the map. The VON map and its terrain are stored while another map is active and are restored on Stop."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Setting",
+        "Effect"
+       ],
+       "rows": [
+        [
+         "Use the map's lighting",
+         "Moves a `Lighting` folder inside the map toy into the Lighting service while the map is active"
+        ],
+        [
+         "Breakable props",
+         "Enables breakable wood and glass. See [Destructibles](destructibles)."
+        ],
+        [
+         "Void height",
+         "Sets `Workspace.FallenPartsDestroyHeight`"
+        ],
+        [
+         "Respawn time",
+         "Seconds between death and respawn"
+        ],
+        [
+         "Spawn protection",
+         "Seconds during which a newly spawned character takes no damage"
+        ],
+        [
+         "Use spawn point",
+         "Applies only when the map has no SpawnLocation. On: characters spawn at Spawn x, y, z. Off: characters spawn at the center of the map."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "SpawnLocations inside the map always take precedence. Scripts inside the map run in the dependency sandbox while the map is active."
+      }
+     ]
+    },
+    {
+     "id": "presets",
+     "title": "Presets",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "**Add-ons > Preset Setter** applies a predefined configuration after a confirmation. When a different preset is applied, the plugin added by the previous preset is removed, unless it was edited."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Preset",
+        "Configuration"
+       ],
+       "rows": [
+        [
+         "VON",
+         "All systems enabled, VON map"
+        ],
+        [
+         "Basic",
+         "Von gameloop, shop, cash, bear traps and day cycle disabled"
+        ],
+        [
+         "KreedZ",
+         "Climbing maps with a timer between `KZStart` and `KZEnd` parts, KreedZ air control, combat and sprinting disabled, CS:GO eye heights. Adds the KreedZ client plugin."
+        ],
+        [
+         "KreedZ LJ",
+         "Long jump rooms. Jump statistics enabled, timer disabled."
+        ],
+        [
+         "1v1s",
+         "PvP on. Loadout AK-47, Deagle, Machete. Respawn time 3 s, spawn protection 2 s."
+        ],
+        [
+         "Bots",
+         "Rounds against bots in a generated arena. Loadout AK-47, Deagle, SSG 08, Machete. Adds the Bot Arena server plugin."
+        ],
+        [
+         "RP",
+         "VON town without Von, day and night cycle, shops and cash, PvP off"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "addons",
+   "title": "Add-ons",
+   "pages": [
+    {
+     "id": "addons",
+     "title": "Overview",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Add-ons are tools opened from the **Add-ons** menu. Each opens in its own window."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Add-on",
+        "Purpose"
+       ],
+       "rows": [
+        [
+         "[Weapon Converter](weapon-converter)",
+         "Creates a gun from a model toy"
+        ],
+        [
+         "[Preset Setter](presets)",
+         "Applies a preset"
+        ],
+        [
+         "[Bots](bots-window)",
+         "Edits saved bots and running bots"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "weapon-converter",
+     "title": "Weapon Converter",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The Weapon Converter creates a gun from a model toy. Select the toy, its handle part and a base gun. The result uses the base gun's code with the values below. A preview of the result is shown on the left."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Description"
+       ],
+       "rows": [
+        [
+         "Automatic",
+         "Fires continuously while the trigger is held"
+        ],
+        [
+         "Damage",
+         "Damage per bullet before multipliers"
+        ],
+        [
+         "Headshot multiplier",
+         "Damage multiplier on head hits"
+        ],
+        [
+         "Seconds between shots",
+         "Minimum interval between shots"
+        ],
+        [
+         "Magazine / Reserve ammo",
+         "Rounds per magazine / spare rounds"
+        ],
+        [
+         "Reload time / Equip time",
+         "Seconds"
+        ],
+        [
+         "Range",
+         "Maximum bullet distance, in studs"
+        ],
+        [
+         "Spread standing / moving",
+         "Inaccuracy while still / while moving"
+        ],
+        [
+         "Recoil up / side",
+         "Vertical / horizontal kick per shot"
+        ],
+        [
+         "Aim zoom",
+         "Field of view while aiming"
+        ],
+        [
+         "Grip offset and turn",
+         "Position and rotation of the model in the hand"
+        ],
+        [
+         "Give on spawn",
+         "Adds the weapon to the spawn loadout"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Converted weapons are listed under **Game > Weapons**. Scripts inside the source model are removed."
+      }
+     ]
+    },
+    {
+     "id": "bots-window",
+     "title": "Bots window",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Control",
+        "Description"
+       ],
+       "rows": [
+        [
+         "Saved tab",
+         "Bots for the next Run. Selecting a humanoid in a toy registers it as a bot."
+        ],
+        [
+         "Running tab",
+         "Bots in the current session. Changes apply immediately."
+        ],
+        [
+         "Bots active",
+         "Pauses or resumes every bot"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The available values are listed in [Bot settings](bot-settings)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plugins",
+   "title": "Plugins",
+   "pages": [
+    {
+     "id": "plugins",
+     "title": "Plugin model",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Class",
+        "Runs on",
+        "Execution"
+       ],
+       "rows": [
+        [
+         "Server",
+         "Server",
+         "Compiled to Luau bytecode on save and executed by a sandboxed interpreter"
+        ],
+        [
+         "Client",
+         "Every client",
+         "Same as Server. The bytecode is sent to each client."
+        ],
+        [
+         "Native",
+         "Server",
+         "Executed as plain Luau. Restricted to members of the internal group."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "A plugin is a single script. It can return a table with the optional functions `init`, `start` and `stop`; see [Lifecycle](lifecycle)."
+      },
+      {
+       "t": "list",
+       "x": [
+        "Instances are accessed only through the [sandbox](sandbox).",
+        "Instances, connections and threads created by a plugin are recorded and removed when the plugin unloads.",
+        "The global `von` is the [modding API](api-overview).",
+        "Plugins of the same GamePage share `von.shared` on each side and exchange messages across sides with [von.net](api-net).",
+        "Game modules are loaded with [von.loadlibrary](api-loadlibrary). Custom modules are loaded with [require](require)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lifecycle",
+     "title": "Lifecycle",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Stage",
+        "Description"
+       ],
+       "rows": [
+        [
+         "Build",
+         "A new environment is created and the script's main chunk runs."
+        ],
+        [
+         "Init",
+         "`init()` runs. The main chunk and `init` together have a 5 second limit. If the limit is exceeded or an error is raised, the plugin fails and is unloaded."
+        ],
+        [
+         "Barrier",
+         "Each plugin waits until every plugin of the GamePage on the same side is ready or has failed."
+        ],
+        [
+         "Start",
+         "`start()` runs on a new thread. The GamePage is then marked as loaded."
+        ],
+        [
+         "Stop",
+         "On Stop or server shutdown, `stop()` runs with a 2 second limit."
+        ],
+        [
+         "Cleanup",
+         "Every recorded connection is disconnected, every recorded thread is cancelled and every recorded instance is destroyed. Calls into `von` after this point raise an error."
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "local plugin = {}\n\nfunction plugin.init()\nend\n\nfunction plugin.start()\n\ttask.spawn(function()\n\t\twhile true do\n\t\t\ttask.wait(5)\n\t\t\tprint(#game:GetService(\"Players\"):GetPlayers(), \"players\")\n\t\tend\n\tend)\nend\n\nfunction plugin.stop()\nend\n\nreturn plugin"
+      },
+      {
+       "t": "note",
+       "x": "Cleanup does not depend on `stop`. In the example, the loop thread is cancelled during cleanup."
+      }
+     ]
+    },
+    {
+     "id": "budget",
+     "title": "Execution budget",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Server and client plugins are limited to 25,000 interpreter steps per frame, approximately 20 ms. When the limit is reached, the running plugin code raises an error until the next frame. This error cannot be suppressed with `pcall`."
+      },
+      {
+       "t": "list",
+       "x": [
+        "Errors raised in `init`, `start`, threads and connections are reported with the line number in the plugin's own source.",
+        "In an edit session, a dialog offers to open the plugin at the failing line.",
+        "In a live server, plugin errors are shown only to admins who run `:showruntime`."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "warn",
+       "x": "Native plugins are not covered by the step limit. An infinite loop in a native plugin ends only through the Roblox script timeout."
+      }
+     ]
+    },
+    {
+     "id": "sandbox",
+     "title": "Sandbox environment",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Globals"
+      },
+      {
+       "t": "p",
+       "x": "`assert error ipairs next pairs pcall xpcall rawequal rawget rawset rawlen select setmetatable getmetatable tonumber tostring type typeof unpack time newproxy print warn`"
+      },
+      {
+       "t": "p",
+       "x": "Data types: `Axes BrickColor CFrame Color3 ColorSequence ColorSequenceKeypoint DateTime Enum Faces Font NumberRange NumberSequence NumberSequenceKeypoint OverlapParams PhysicalProperties Random Ray RaycastParams Rect Region3 TweenInfo UDim UDim2 Vector2 Vector2int16 Vector3 Vector3int16`"
+      },
+      {
+       "t": "p",
+       "x": "Libraries (frozen copies): `math string table buffer utf8 bit32 vector coroutine task`, `os` with `clock time date difftime`, and `debug` with `traceback` only."
+      },
+      {
+       "t": "p",
+       "x": "Other globals: `Instance.new`, `Instance.fromExisting`, `game`, `workspace`, `require`, `von`."
+      },
+      {
+       "t": "p",
+       "x": "`task` contains `spawn`, `defer`, `delay`, `wait` and `cancel`. Threads created with `task.spawn`, `task.defer`, `task.delay`, `coroutine.create` and `coroutine.wrap` are recorded and cancelled on unload."
+      },
+      {
+       "t": "p",
+       "x": "Not available: `getfenv`, `setfenv`, `loadstring`, `_G`, `shared`, `script`, `plugin`."
+      },
+      {
+       "t": "h",
+       "x": "Services"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Availability",
+        "Services"
+       ],
+       "rows": [
+        [
+         "All plugins",
+         "Players, Workspace, ReplicatedStorage, RunService, TweenService, Debris, Lighting, SoundService, CollectionService, TextService, PhysicsService, PathfindingService, Teams, Stats, LocalizationService, ProximityPromptService"
+        ],
+        [
+         "Server and native plugins",
+         "ServerScriptService"
+        ],
+        [
+         "Client plugins",
+         "UserInputService, ContextActionService, GuiService, HapticService, StarterGui"
+        ],
+        [
+         "Server plugins with the http capability",
+         "HttpService (replaced by a restricted wrapper)"
+        ],
+        [
+         "Server plugins with the teleport capability",
+         "TeleportService"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "`game:GetService` raises an error for any other service."
+      },
+      {
+       "t": "h",
+       "x": "Instance proxies"
+      },
+      {
+       "t": "p",
+       "x": "Plugins receive proxies instead of instances. Properties, methods, events and callbacks are passed through the proxy layer. `typeof`, `RaycastParams` and `OverlapParams` accept proxies."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Rule",
+        "Detail"
+       ],
+       "rows": [
+        [
+         "Hidden instances",
+         "Read as `nil` and are omitted from `GetChildren`, `GetDescendants` and other lists. See the list below."
+        ],
+        [
+         "Locked properties",
+         "`Sandboxed`, `Capabilities`, `Source` and `LinkedSource` cannot be written."
+        ],
+        [
+         "Scripts",
+         "A script, or an instance that contains one, cannot be reparented unless it is sandboxed."
+        ],
+        [
+         "Library instances",
+         "Instances inside `ReplicatedStorage.shared` and `ServerScriptService.server` are read-only: property writes, `Destroy`, `Remove`, `ClearAllChildren`, `SetAttribute`, `AddTag` and `RemoveTag` raise an error, and nothing can be parented into them."
+        ],
+        [
+         "Refused methods",
+         "`Players:CreateHumanoidModelFromDescription`, `CreateHumanoidModelFromUserId` (and their `Async` forms), `GetCharacterAppearanceAsync`, `BanAsync`, `UnbanAsync`, `GetBanHistoryAsync`, `game:GetObjects`"
+        ],
+        [
+         "game",
+         "`game` is read-only."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Hidden instances"
+      },
+      {
+       "t": "list",
+       "x": [
+        "`ReplicatedStorage.VonIC`, `ReplicatedStorage.screens`, `ReplicatedStorage.plugindeps` and the runtime remote folder `ReplicatedStorage.net`",
+        "Every child of `ServerScriptService` except `server`",
+        "`ServerScriptService.server.core`, and the `settingsstore` and `cheatmenu` modules",
+        "`PlayerScripts` and everything inside it, which includes every client system",
+        "GUIs created from `ReplicatedStorage.screens` and VonIC windows, in `PlayerGui` and `StarterGui`",
+        "Adonis and its remotes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "require",
+     "title": "require",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "require(name: string, dockid: string?): any"
+      },
+      {
+       "t": "p",
+       "x": "Loads a custom ModuleScript by name from the GamePage's customs on the calling side. When `dockid` is given, the customs of that dock are used instead. The result is cached per dock and returned as a live view: reads and writes go to the module's table, values passed in are converted from proxies and values returned are converted to proxies."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Parameter",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "name",
+         "string",
+         "The name of the custom, as listed in Dependencies"
+        ],
+        [
+         "dockid",
+         "string?",
+         "Another dock to read customs from. Defaults to the current GamePage."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Raises an error when the dock is unknown or has no custom with that name. `require` does not accept instances or asset IDs; game modules are loaded with [von.loadlibrary](api-loadlibrary)."
+      },
+      {
+       "t": "code",
+       "x": "local util = require(\"util\")\nprint(util.round(3.14159, 2))"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "API reference",
+   "pages": [
+    {
+     "id": "api-overview",
+     "title": "von",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`von` is a frozen table provided to every plugin. Its functions can be called with `.` or `:`. Every connection, handler and instance created through `von` is recorded and removed when the plugin unloads."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Side",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`von.dock`",
+         "Both",
+         "string",
+         "The GamePage's dock ID"
+        ],
+        [
+         "`von.plugin`",
+         "Both",
+         "string",
+         "The plugin's ID"
+        ],
+        [
+         "`von.version`",
+         "Both",
+         "string",
+         "The game version, or `\"unknown\"`"
+        ],
+        [
+         "`von.config`",
+         "Both",
+         "table",
+         "A frozen copy of the GamePage's config overrides, keyed by config module and key. Contains only strings, numbers and booleans."
+        ],
+        [
+         "`von.shared`",
+         "Both",
+         "table",
+         "A writable table shared by every plugin of the GamePage on the same side"
+        ],
+        [
+         "[von.signal](api-signal)",
+         "Both",
+         "library",
+         "Creates signals"
+        ],
+        [
+         "[von.net](api-net)",
+         "Both",
+         "library",
+         "Messages between the GamePage's server and client plugins"
+        ],
+        [
+         "[von.diag](api-diag)",
+         "Both",
+         "library",
+         "Dialog boxes"
+        ],
+        [
+         "[von.loadlibrary](api-loadlibrary)",
+         "Both",
+         "function",
+         "Loads a game module as a read-only library"
+        ],
+        [
+         "[von.combat](api-combat)",
+         "Server",
+         "library",
+         "Applies damage and observes or modifies hits"
+        ],
+        [
+         "[von.map](api-map)",
+         "Server",
+         "library",
+         "Replaces and restores the map"
+        ],
+        [
+         "[von.loadtoy](api-loadtoy)",
+         "Server",
+         "function",
+         "Copies a toy"
+        ],
+        [
+         "[von.bot](api-bot)",
+         "Server",
+         "library",
+         "Creates and controls bots"
+        ],
+        [
+         "[von.vonaddon](api-vonaddon)",
+         "Server",
+         "function",
+         "Adds behavior to Von"
+        ],
+        [
+         "[von.chat](api-chat)",
+         "Client",
+         "library",
+         "Chat messages and chat commands"
+        ],
+        [
+         "[von.input](api-input)",
+         "Client",
+         "library",
+         "Key bindings"
+        ],
+        [
+         "[von.disconnect](api-disconnect)",
+         "Client",
+         "function",
+         "Kicks the local player"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Handles"
+      },
+      {
+       "t": "p",
+       "x": "Functions that register a callback return a handle: a frozen table with one method, `Disconnect()`. Calling it more than once has no effect. Every handle is disconnected automatically when the plugin unloads."
+      }
+     ]
+    },
+    {
+     "id": "api-signal",
+     "title": "von.signal",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.signal.new(): Signal"
+      },
+      {
+       "t": "p",
+       "x": "Creates a signal that exists only inside the plugin's environment."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Method",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`Connect(fn: (...any) -> ())`",
+         "Handle",
+         "Calls `fn` on every `Fire`"
+        ],
+        [
+         "`Once(fn: (...any) -> ())`",
+         "Handle",
+         "Calls `fn` on the next `Fire` only"
+        ],
+        [
+         "`Fire(...: any)`",
+         "",
+         "Calls every connected function, each on a new thread, with the given arguments"
+        ],
+        [
+         "`Wait()`",
+         "...any",
+         "Yields until the next `Fire` and returns its arguments"
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "local ready = von.signal.new()\nlocal c = ready:Connect(function(who) print(who, \"is ready\") end)\nready:Fire(\"server\")\nc:Disconnect()"
+      }
+     ]
+    },
+    {
+     "id": "api-net",
+     "title": "von.net",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Sends messages between the server plugins and the client plugins of one GamePage. Message names are scoped to the GamePage, so they do not conflict with game messages or with other GamePages."
+      },
+      {
+       "t": "h",
+       "x": "Server"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on(name: string, fn: (player: Player, ...any) -> ())`",
+         "Handle",
+         "Calls `fn` when a client plugin sends `name`"
+        ],
+        [
+         "`fire(player: Player, name: string, ...any)`",
+         "",
+         "Sends `name` to the client plugins of one player"
+        ],
+        [
+         "`fireall(name: string, ...any)`",
+         "",
+         "Sends `name` to the client plugins of every player"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Client"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on(name: string, fn: (...any) -> ())`",
+         "Handle",
+         "Calls `fn` when the server sends `name`"
+        ],
+        [
+         "`send(name: string, ...any)`",
+         "",
+         "Sends `name` to the server plugins"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Arguments follow Roblox remote event rules. Proxies are converted to instances when sent and back to proxies when received."
+      },
+      {
+       "t": "code",
+       "x": "von.net.on(\"ping\", function(player, t)\n\tvon.net.fire(player, \"pong\", t)\nend)"
+      },
+      {
+       "t": "code",
+       "x": "von.net.on(\"pong\", function(t) print(\"round trip\", os.clock() - t) end)\nvon.net.send(\"ping\", os.clock())"
+      },
+      {
+       "t": "note",
+       "kind": "warn",
+       "x": "The server receives arguments exactly as the client sent them. Validate the type and range of every argument in server handlers."
+      }
+     ]
+    },
+    {
+     "id": "api-combat",
+     "title": "von.combat",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Server only. Every source of damage in the game, including guns, melee weapons, Von and bots, calls the same damage function. Hooks and hit listeners therefore receive all damage."
+      },
+      {
+       "t": "h",
+       "x": "damage"
+      },
+      {
+       "t": "code",
+       "x": "von.combat.damage(attacker: Player?, humanoid: Humanoid, amount: number, info: DamageInfo?): boolean"
+      },
+      {
+       "t": "p",
+       "x": "Applies damage as a game hit: it runs hooks, applies the damage, shakes the victim's camera and fires hit listeners. Returns `true` when damage was applied."
+      },
+      {
+       "t": "p",
+       "x": "Returns `false` without applying damage when any of the following is true: `humanoid` is nil or has no health; `amount` is 0 or less; PvP is off and both attacker and victim are players; a hook returned `false` or reduced the amount to 0 or less; the hit is a melee hit and the victim blocked it; the victim is in a dodge invulnerability window."
+      },
+      {
+       "t": "h",
+       "x": "onhit"
+      },
+      {
+       "t": "code",
+       "x": "von.combat.onhit(fn: (attacker: Player?, model: Model, amount: number, info: DamageInfo) -> ()): Handle"
+      },
+      {
+       "t": "p",
+       "x": "Calls `fn` after every hit that applied damage. `amount` is the damage actually applied."
+      },
+      {
+       "t": "h",
+       "x": "hook"
+      },
+      {
+       "t": "code",
+       "x": "von.combat.hook(fn: (attacker: Player?, humanoid: Humanoid, amount: number, info: DamageInfo) -> (number | false | nil)): Handle"
+      },
+      {
+       "t": "p",
+       "x": "Calls `fn` before each hit is applied. A number replaces the damage amount, `false` cancels the hit, and any other value leaves it unchanged. NaN and infinite values are ignored."
+      },
+      {
+       "t": "list",
+       "x": [
+        "Hooks run after Von's damage scaling and before the `Immortal` tag cap, melee block checks and dodge invulnerability.",
+        "The order in which several hooks run is not defined.",
+        "A hook that raises an error is skipped, and a warning is written to the server output."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "DamageInfo"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`origin`",
+         "Vector3?",
+         "Position the shot or swing came from. Used for block direction, camera knock and headshot knockback."
+        ],
+        [
+         "`knock`",
+         "number?",
+         "Camera knock strength for a player victim. Default 0.8."
+        ],
+        [
+         "`headshot`",
+         "boolean?",
+         "True for a head hit"
+        ],
+        [
+         "`kind`",
+         "string?",
+         "Damage kind, for example `\"gun\"` or `\"melee\"`"
+        ],
+        [
+         "`headmult`",
+         "number?",
+         "Headshot multiplier already applied to the amount"
+        ],
+        [
+         "`part`",
+         "BasePart?",
+         "The body part that was hit"
+        ],
+        [
+         "`weapon`",
+         "string?",
+         "Weapon name, for example `\"AK-47\"`"
+        ],
+        [
+         "`wallbang`",
+         "boolean?",
+         "True when the bullet passed through a surface first"
+        ],
+        [
+         "`vonmachetes`",
+         "number?",
+         "Machete-equivalent damage units against Von"
+        ],
+        [
+         "`vondamage`",
+         "number?",
+         "Fixed damage against Von"
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "von.combat.hook(function(attacker, humanoid, amount, info)\n\tif info.headshot then return amount * 2 end\nend)"
+      }
+     ]
+    },
+    {
+     "id": "api-map",
+     "title": "von.map",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Server only."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`change(model: Model | Folder)`",
+         "Model | Folder",
+         "Replaces the current map with `model`. Scripts inside `model` are removed. When the plugin unloads, the GamePage map is restored."
+        ],
+        [
+         "`restore()`",
+         "",
+         "Restores the GamePage map"
+        ],
+        [
+         "`vonshown()`",
+         "boolean",
+         "True while the VON map is active"
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "local arena = von.loadtoy(\"Arena\")\nvon.map.change(arena)"
+      }
+     ]
+    },
+    {
+     "id": "api-loadtoy",
+     "title": "von.loadtoy",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.loadtoy(name: string): Instance"
+      },
+      {
+       "t": "p",
+       "x": "Server only. Returns a new, unparented copy of the toy named `name` from the GamePage's Dependencies. The copy is destroyed when the plugin unloads. Raises an error when no toy has that name."
+      }
+     ]
+    },
+    {
+     "id": "api-bot",
+     "title": "von.bot",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Server only. Bots use player movement and the player weapon code. Bots are available only on VonIC servers, up to `config.bots.max` at once. Bots created or adopted by a plugin are removed when it unloads: spawned bots are destroyed and adopted models are restored to plain models."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`Spawn(opts: SpawnOptions?)`",
+         "Bot?",
+         "Creates an R6 bot. Returns nil when bots are unavailable or the limit is reached."
+        ],
+        [
+         "`Adopt(model: Model, opts: SpawnOptions?)`",
+         "Bot?",
+         "Registers an existing model as a bot. The model must be in Workspace, contain a Humanoid and a HumanoidRootPart, Torso or UpperTorso, and not already be a bot. Its parts are unanchored."
+        ],
+        [
+         "`GetBot(model: Model)`",
+         "Bot?",
+         "The bot object for a bot model"
+        ],
+        [
+         "`GetAllBots()`",
+         "{Bot}",
+         "Every bot"
+        ],
+        [
+         "`ToggleBots(enabled: boolean)`",
+         "",
+         "`false` freezes every bot in place. `true` resumes them."
+        ],
+        [
+         "`Friends(a: Model, b: Model)`",
+         "boolean",
+         "True when both characters belong to the same team"
+        ],
+        [
+         "`TeamOf(model: Model)`",
+         "string?",
+         "The team name of a character"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "SpawnOptions"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`name`",
+         "string?",
+         "Model name. Default `Bot` followed by a number."
+        ],
+        [
+         "`at`",
+         "CFrame?",
+         "Spawn position. Default `CFrame.new(0, 10, 0)`."
+        ],
+        [
+         "`description`",
+         "HumanoidDescription?",
+         "Appearance"
+        ],
+        [
+         "`userid`",
+         "number?",
+         "Appearance taken from this user's avatar, when `description` is not given"
+        ],
+        [
+         "`tools`",
+         "{string}?",
+         "Tools to give"
+        ],
+        [
+         "any bot setting",
+         "",
+         "Applied after creation, for example `Team`, `Weapon`, `Accuracy`. See [Bot settings](bot-settings)."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Bot"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Method",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`SetSetting(name: string, value: any)`",
+         "(boolean, string?)",
+         "Changes a setting immediately. Numbers are clamped to the setting's range. Returns `false` and a reason when the value is invalid."
+        ],
+        [
+         "`GetSetting(name: string)`",
+         "any",
+         "The current value. `Weapon` returns the name of the held tool."
+        ],
+        [
+         "`Give(tool: Tool | string)`",
+         "Tool?",
+         "Equips a tool, replacing the current one. A string names a tool in `ServerStorage.Tools`. Guns receive a full magazine and their reserve."
+        ],
+        [
+         "`GoTo(goal: Vector3 | BasePart | Model | nil, near: number?)`",
+         "",
+         "Moves toward `goal` while the bot has no target. A part or model is followed. `near` is the stopping distance. `nil` cancels."
+        ],
+        [
+         "`Target(model: Model?)`",
+         "",
+         "Sets the combat target. `nil` returns target selection to the bot."
+        ],
+        [
+         "`Press(jump: boolean?, duck: boolean?)`",
+         "",
+         "`jump` jumps on the next update. `duck` sets the crouch state until changed."
+        ],
+        [
+         "`Remove()`",
+         "",
+         "Removes the bot"
+        ],
+        [
+         "`GetModel()`",
+         "Model",
+         "The bot's character model"
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "local b = von.bot.Spawn({name = \"Guard\", Team = \"Blue\", Weapon = \"AK-47\", Mode = \"smartbot\", Accuracy = 0.8, at = CFrame.new(0, 10, 0)})\nif b then b:GoTo(workspace.Spawn) end"
+      }
+     ]
+    },
+    {
+     "id": "api-vonaddon",
+     "title": "von.vonaddon",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.vonaddon(setup: (v: VonState, cfg: table) -> ()): Connection"
+      },
+      {
+       "t": "p",
+       "x": "Server only. Registers `setup` as a Von addon. `setup` is called once for every Von that spawns while the plugin is loaded, after the built-in addons in [von.addons](lib-von-addons), on a new thread. A Von that already exists when `von.vonaddon` is called is not affected."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Parameter",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "setup",
+         "function",
+         "Called with the Von state `v` and `cfg`, a read-only view of `ReplicatedStorage.config.von`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Returns a connection. `Disconnect` stops `setup` from being called for new Vons. Raises an error when `setup` is not a function."
+      },
+      {
+       "t": "h",
+       "x": "The v argument"
+      },
+      {
+       "t": "p",
+       "x": "`v` is the state table of one Von; its fields are listed on [Von state](lib-von-state). Phase 1 and phase 2 Vons both run addons. `v.phase` is `1` or `2`; a phase 2 `v` only contains `npc`, `humanoid`, `root`, `systems`, `phase` and `alive()`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Access",
+        "Behavior"
+       ],
+       "rows": [
+        [
+         "Reading a field",
+         "Instances are returned as sandbox proxies. Tables are returned as read-only views. Functions can be called and take and return proxies."
+        ],
+        [
+         "Assigning a field",
+         "Allowed for top-level fields of `v`, including functions such as `v.attack`. Assignments inside nested tables raise an error."
+        ],
+        [
+         "`v.systems`",
+         "Contains only the systems that the plugin can load with [von.loadlibrary](api-loadlibrary), as read-only libraries"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Unload"
+      },
+      {
+       "t": "p",
+       "x": "When the plugin unloads, every top-level field of `v` that the addon assigned is set back to the value it had before the first assignment, threads started by `setup` are cancelled and connections it made are disconnected. The Von keeps running."
+      },
+      {
+       "t": "note",
+       "x": "Built-in sections read the fields of `v` every tick. A replaced function must keep the original's parameters and return values, or Von's behavior can stop working until the plugin unloads."
+      },
+      {
+       "t": "code",
+       "x": "von.vonaddon(function(v, cfg)\n\tif v.phase ~= 1 then return end\n\tlocal attack = v.attack\n\tv.attack = function(hum, front)\n\t\tif v.chasing then attack(hum, front) end\n\tend\nend)"
+      }
+     ]
+    },
+    {
+     "id": "api-diag",
+     "title": "von.diag",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Shows VonIC dialog boxes. The title of every plugin dialog ends with ` - ` and the plugin ID."
+      },
+      {
+       "t": "h",
+       "x": "Client"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`show(opts: DialogOptions)`",
+         "DialogHandle",
+         "Shows a dialog"
+        ],
+        [
+         "`prompt(opts: DialogOptions)`",
+         "DialogResult",
+         "Shows a dialog and yields until it closes"
+        ],
+        [
+         "`information(text: string, opts: DialogOptions?)`",
+         "DialogHandle",
+         "Shows a dialog with severity `information`"
+        ],
+        [
+         "`warning(text, opts?)`, `error(text, opts?)`",
+         "DialogHandle",
+         "Same, with severity `warning` or `error`"
+        ],
+        [
+         "`confirm(text, opts?)`",
+         "DialogHandle",
+         "Severity `confirm`. Buttons default to `yesno`."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Server"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`show(player: Player, opts: DialogOptions)`",
+         "",
+         "Shows a dialog to one player. `opts.onbutton` receives the DialogResult."
+        ],
+        [
+         "`prompt(player: Player, opts: DialogOptions)`",
+         "DialogResult?",
+         "Shows a dialog and yields for the answer. Returns nil if `opts.timeout` (default 120 s) elapses or the player leaves."
+        ],
+        [
+         "`information`, `warning`, `error`, `confirm` `(player, text, opts?)`",
+         "",
+         "As on the client, with the player first"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "DialogOptions"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`severity`",
+         "string?",
+         "`information` (default), `warning`, `error` or `confirm`"
+        ],
+        [
+         "`title`",
+         "string?",
+         "Up to 80 characters. Defaults to the severity name."
+        ],
+        [
+         "`text`",
+         "string?",
+         "Up to 4000 characters"
+        ],
+        [
+         "`buttons`",
+         "string | {string | ButtonSpec}?",
+         "A preset name, or up to 6 buttons. Presets: `ok okcancel yesno yesnocancel retrycancel retryignorecancel savediscardcancel replacecancel continuecancel close debugcontinueclose`."
+        ],
+        [
+         "`default`",
+         "string?",
+         "ID of the default button"
+        ],
+        [
+         "`input`",
+         "table?",
+         "Text field: `text` (≤500), `placeholder` (≤100), `hint` (≤200), `maxlength` (1–500, default 200). Client only: `validate(text) -> (ok, hint)`."
+        ],
+        [
+         "`check`",
+         "table?",
+         "Checkbox: `text` (≤100), `checked`"
+        ],
+        [
+         "`timeout`",
+         "number?",
+         "Seconds, 1–600"
+        ],
+        [
+         "`width`",
+         "number?",
+         "Pixels, 240–900"
+        ],
+        [
+         "`sound`",
+         "boolean?",
+         "`false` disables the dialog sound"
+        ],
+        [
+         "`group`",
+         "string?",
+         "Dialogs with the same group join the one already on screen. Scoped to the plugin."
+        ],
+        [
+         "`onbutton`",
+         "function?",
+         "Client: `(id) -> boolean?`, return `false` to keep the dialog open. Server: `(result: DialogResult) -> ()`."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "ButtonSpec is `{id: string, text: string, default: boolean?, cancel: boolean?}`. DialogResult is `{button: string, text: string?, checked: boolean?}`."
+      },
+      {
+       "t": "h",
+       "x": "DialogHandle (client)"
+      },
+      {
+       "t": "p",
+       "x": "`close(id)`, `settext(text)`, `settitle(text)`, `setprogress(value: number 0–1, label)`, `setenabled(id, enabled)`, `result()`, `wait()`."
+      },
+      {
+       "t": "note",
+       "x": "On the server, text from a dialog input is filtered with TextService before it is returned. If filtering fails, `text` is nil."
+      },
+      {
+       "t": "code",
+       "x": "local r = von.diag.prompt(player, {title = \"Team name\", input = {placeholder = \"Name\", maxlength = 20}, buttons = \"okcancel\"})\nif r and r.button == \"ok\" then print(r.text) end"
+      }
+     ]
+    },
+    {
+     "id": "api-chat",
+     "title": "von.chat",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Client only."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`say(text: string, color: Color3?)`",
+         "",
+         "Adds a system message to the local player's chat, prefixed with the plugin ID. Up to 500 characters. Default color white."
+        ],
+        [
+         "`command(names: string | {string}, fn: (args: {string}, text: string) -> ())`",
+         "Handle",
+         "Registers chat commands. Each name creates the aliases `!name` and `/name`. The message is not posted to chat."
+        ]
+       ]
+      },
+      {
+       "t": "list",
+       "x": [
+        "Names are lowercase, letters and digits only, up to 20 characters.",
+        "If another command already uses `/name`, only `!name` is created.",
+        "A name registered by another plugin on the same client raises an error.",
+        "`args` contains the words after the command. `text` is the full message."
+       ]
+      },
+      {
+       "t": "code",
+       "x": "von.chat.command({\"spec\", \"spectate\"}, function(args)\n\tvon.chat.say(\"Spectating \" .. (args[1] or \"nobody\"), Color3.fromRGB(120, 200, 255))\nend)"
+      }
+     ]
+    },
+    {
+     "id": "api-input",
+     "title": "von.input",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.input.bind(name: string, key: string, label: string?, fn: () -> ()): Handle"
+      },
+      {
+       "t": "p",
+       "x": "Client only. Calls `fn` when `key` is pressed. The binding is an InputAction in an InputContext named `Plugin_<plugin id>` with priority 950. Binding an existing name replaces it."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Parameter",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "name",
+         "string",
+         "Letters, digits and underscores, up to 40 characters"
+        ],
+        [
+         "key",
+         "string",
+         "An `Enum.KeyCode` name, for example `\"R\"`"
+        ],
+        [
+         "label",
+         "string?",
+         "Text shown in the key legend, up to 30 characters. `nil` omits the binding from the legend."
+        ],
+        [
+         "fn",
+         "() -> ()",
+         "Called on press"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "`fn` is not called while a TextBox has focus, or while the local player has the attribute `MenuOpen`, `InMenu`, `IDEOpen` or `DialogOpen` set. Raises an error for an invalid name, an unknown key or a missing function."
+      },
+      {
+       "t": "code",
+       "x": "von.input.bind(\"ping\", \"G\", \"Ping\", function()\n\tvon.net.send(\"ping\")\nend)"
+      }
+     ]
+    },
+    {
+     "id": "api-disconnect",
+     "title": "von.disconnect",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.disconnect(message: string?)"
+      },
+      {
+       "t": "p",
+       "x": "Client only. Kicks the local player with the message prefixed by the plugin ID. The message is truncated to 200 characters. Default: `Disconnected by a plugin`."
+      }
+     ]
+    },
+    {
+     "id": "api-loadlibrary",
+     "title": "von.loadlibrary",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "von.loadlibrary(module: ModuleScript | string): any"
+      },
+      {
+       "t": "p",
+       "x": "Loads a game module and returns its result as a read-only library. The same library object is returned for repeated calls from the same plugin."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Parameter",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "module",
+         "ModuleScript | string",
+         "A ModuleScript proxy inside `ReplicatedStorage.shared` or, on the server, `ServerScriptService.server`. A string is resolved first as a direct child of `shared`, then as a system name."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Raises `no library <module>` when the module is outside those folders, is hidden, or does not exist. All hidden modules are listed in [Sandbox environment](sandbox)."
+      },
+      {
+       "t": "h",
+       "x": "Library rules"
+      },
+      {
+       "t": "list",
+       "x": [
+        "Library tables cannot be written. Assigning a field raises an error.",
+        "Functions receive plain values and instances; returned instances are converted to proxies and hidden instances are returned as nil.",
+        "Connections returned by a library function (RBXScriptConnection, or a table with a `disconnect` method) are recorded and disconnected on unload.",
+        "Functions passed into a library stop running when the plugin unloads.",
+        "Library code runs with full game permissions and is not limited by the execution budget."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Filtered libraries"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Library",
+        "Restriction"
+       ],
+       "rows": [
+        [
+         "`net`",
+         "Every function that takes a message name raises an error for reserved messages: names starting with `dock`, and `vonicide`, `vonicmenu`, `menurequest`, `menustatus`, `coretamper`, `getsettings`, `setsetting`, `settingsinfo`."
+        ],
+        [
+         "`locate`",
+         "`get` returns nil for hidden systems. `find`, `wait` and `all` return nil for them or omit them."
+        ],
+        [
+         "`loader`",
+         "`run`, `stopall` and `startall` raise an error. `stop` and `start` return `false` for hidden systems."
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "local characters = von.loadlibrary(\"characters\")\nlocal notices = von.loadlibrary(\"notices\")\nfor _, char in characters.livingplayers() do\n\tlocal player = characters.player(char)\n\tif player then notices.to(player, \"info\", \"Round starting\", 3) end\nend"
+      },
+      {
+       "t": "p",
+       "x": "Every library is described in the [Libraries](libraries) section."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gameplay",
+   "title": "Gameplay reference",
+   "pages": [
+    {
+     "id": "bots",
+     "title": "Bots",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Bots are R6 characters controlled by the server. They use player movement, hold player weapons and appear in the kill feed as `[BOT] Name`. Bots run only on VonIC servers, up to 32 at once."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Stance",
+        "Targets"
+       ],
+       "rows": [
+        [
+         "aggressive",
+         "Any visible enemy. Without a visible enemy, the bot moves toward the nearest enemy."
+        ],
+        [
+         "neutral",
+         "Only characters that damaged it, until `config.bots.forget` seconds pass"
+        ],
+        [
+         "passive",
+         "None"
+        ]
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "Mode",
+        "Behavior"
+       ],
+       "rows": [
+        [
+         "basicinteraction",
+         "Approaches the target and attacks"
+        ],
+        [
+         "smartbot",
+         "Strafes and fires in bursts. At or above `config.bots.counterskill` accuracy, stops before firing and does not fire while airborne. Peeks corners, crouches at long range, fires through wallbang surfaces, circles melee targets, blocks, and assists teammates."
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "A model with the attribute `VonICBot` becomes a bot when it is added to Workspace. A `BotSettings` attribute containing JSON is applied as its settings."
+      }
+     ]
+    },
+    {
+     "id": "bot-settings",
+     "title": "Bot settings",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Setting",
+        "Type and range",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`Team`",
+         "string?",
+         "Bots and players with the same team name do not attack each other. `Red`, `Blue`, `Green` and `Yellow` also color the bot. Empty string or nil clears it."
+        ],
+        [
+         "`Stance`",
+         "`aggressive` | `neutral` | `passive`",
+         "Target selection"
+        ],
+        [
+         "`Mode`",
+         "`basicinteraction` | `smartbot`",
+         "Combat behavior"
+        ],
+        [
+         "`Weapon`",
+         "string?",
+         "Name of a tool in `ServerStorage.Tools`. Empty string or nil removes the tool."
+        ],
+        [
+         "`Look`",
+         "number | HumanoidDescription",
+         "Applies a user's avatar or a description. A user ID is also used for the death card image."
+        ],
+        [
+         "`Health`",
+         "1 – 1,000,000",
+         "Maximum health"
+        ],
+        [
+         "`Speed`",
+         "0 – 5",
+         "Walk speed multiplier"
+        ],
+        [
+         "`ViewRange`",
+         "0 – 5000",
+         "Sight distance in studs"
+        ],
+        [
+         "`Reaction`",
+         "0 – 10",
+         "Seconds between seeing a target and the first shot"
+        ],
+        [
+         "`Accuracy`",
+         "0 – 1",
+         "Aim error and recoil control"
+        ],
+        [
+         "`HeadChance`",
+         "0 – 1",
+         "Probability of aiming at the head"
+        ],
+        [
+         "`ActivateDelay`",
+         "0.05 – 60",
+         "Seconds between activations of a tool that is not a VON weapon"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The underlying tuning values are listed in [config.bots](config-bots)."
+      }
+     ]
+    },
+    {
+     "id": "movement",
+     "title": "Movement",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Player movement is implemented by **Optics**, which follows Counter-Strike: Global Offensive movement rules and values in Hammer units: acceleration, air strafing, friction, crouching, ladders, bunnyhop speed limits and landing stamina."
+      },
+      {
+       "t": "list",
+       "x": [
+        "All values are in [config.optics](config-optics) and are read every frame.",
+        "A `maxspeed` attribute on a character overrides its maximum speed.",
+        "Parts tagged `Ladder` are climbable.",
+        "Sprinting, stamina and crouch speeds are in [config.movement](config-movement)."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "weapons",
+     "title": "Weapons",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Guns use CS:GO-style spread, spray patterns, recoil, and movement and jump inaccuracy. Each gun is an entry in [config.weapons](config-weapons). The server validates every shot against its own trace before applying damage."
+      },
+      {
+       "t": "list",
+       "x": [
+        "Built-in weapons: AK-47, Deagle, SSG 08, Machete.",
+        "Additional guns are created with the [Weapon Converter](weapon-converter).",
+        "A melee block stops hits from the front. A hit stopped within `config.weapons.block.perfectwindow` seconds of raising the block is a perfect block.",
+        "Hybrid tools switch between gun and melee modes."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "killfeed",
+     "title": "Kill feed and death card",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Each death adds one row to the kill feed of every player, and the victim sees a death card with the killer, the weapon, the damage taken and the damage dealt. Both are controlled by the **Kill feed** setting."
+      },
+      {
+       "t": "list",
+       "x": [
+        "The name shown for a model is its `KillfeedName` attribute when set.",
+        "A death within `config.duels.killfeed.blame` seconds (default 10) of a hit is credited to the attacker of that hit.",
+        "Row icons: headshot, wallbang, midair, and flashed when the killer had `Flashed` or `FlashedUntil` set."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "destructibles",
+     "title": "Destructibles",
+     "blocks": [
+      {
+       "t": "list",
+       "x": [
+        "A part with an IntValue named `Wood` is breakable. Hits cut square holes; a Wood value of 5 breaks after 3 hits. Thin slats break on the first hit.",
+        "Parts with the Glass material shatter on the first hit.",
+        "Bullets pass through parts tagged `Wallbang` after a number of hits. The attributes `WallbangHits` and `WallbangThickness` override the defaults."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Values are in [config.destructables](config-destructables)."
+      }
+     ]
+    },
+    {
+     "id": "tags",
+     "title": "Tags and attributes",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Name",
+        "Applies to",
+        "Effect"
+       ],
+       "rows": [
+        [
+         "`Ladder` tag",
+         "BasePart",
+         "Climbable"
+        ],
+        [
+         "`Wallbang` tag",
+         "BasePart",
+         "Bullets pass through after enough hits"
+        ],
+        [
+         "`Wood` IntValue",
+         "BasePart",
+         "Breakable wood"
+        ],
+        [
+         "`TrainingDummy` tag",
+         "Model",
+         "Respawns after dying"
+        ],
+        [
+         "`ShopDoor` tag",
+         "Model",
+         "Opens when a character is near"
+        ],
+        [
+         "`Immortal` tag",
+         "Model",
+         "Damage cannot reduce health below 1"
+        ],
+        [
+         "`KillfeedName` attribute",
+         "Model",
+         "Name shown in the kill feed and on the death card"
+        ],
+        [
+         "`VonICBot` attribute",
+         "Model",
+         "Registered as a bot when added to Workspace"
+        ],
+        [
+         "`BotSettings` attribute",
+         "Model",
+         "JSON bot settings applied on registration"
+        ],
+        [
+         "`maxspeed` attribute",
+         "Character",
+         "Overrides the maximum movement speed"
+        ],
+        [
+         "`HideBody` attribute",
+         "Player",
+         "Hides the body in first person; only the arms are shown while a tool is equipped"
+        ],
+        [
+         "`KZStart` / `KZEnd`",
+         "BasePart in the map",
+         "Start and finish of the KreedZ timer"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
