@@ -1,0 +1,4516 @@
+{
+ "title": "Libraries",
+ "sections": [
+  {
+   "id": "libraries",
+   "title": "Libraries",
+   "pages": [
+    {
+     "id": "libraries",
+     "title": "Overview",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A library is a game ModuleScript that a plugin loads with [von.loadlibrary](api-loadlibrary). Libraries are the modules in `ReplicatedStorage.shared` (server and client plugins) and `ServerScriptService.server` (server plugins), excluding hidden modules. Each module has its own page in the sections below, named after its path."
+      },
+      {
+       "t": "h",
+       "x": "Loading"
+      },
+      {
+       "t": "p",
+       "x": "A string argument is resolved first as a direct child of `shared`, then as a system name. Nested modules, and systems whose name is also used by a `shared` module, are loaded by instance:"
+      },
+      {
+       "t": "code",
+       "x": "local net = von.loadlibrary(\"net\")\nlocal combat = von.loadlibrary(\"combat\")\nlocal server = game:GetService(\"ServerScriptService\").server\nlocal roundhardcore = von.loadlibrary(server.round.hardcore)"
+      },
+      {
+       "t": "h",
+       "x": "System modules"
+      },
+      {
+       "t": "p",
+       "x": "Modules directly inside a folder of `ServerScriptService.server` are systems. Each page lists the lifecycle functions the system exports (`init(systems)`, `start()`, `stop()`), which the loader calls. To stop or start a system, use `stop(name)` and `start(name)` of the [loader](lib-shared-loader) library so that the loader's running state stays correct."
+      },
+      {
+       "t": "h",
+       "x": "Hidden modules"
+      },
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.core`, `server.players.settingsstore` and `server.debug.cheatmenu` cannot be loaded and are not documented here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-shared",
+   "title": "shared",
+   "pages": [
+    {
+     "id": "lib-shared-net",
+     "title": "net",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.net` · Server and client · `von.loadlibrary(\"net\")`"
+      },
+      {
+       "t": "p",
+       "x": "Sends the game's network messages. Every message is declared in [net.messages](lib-shared-net-messages); an undeclared name raises an error. Reserved messages raise an error in every function: names starting with `dock`, and `vonicide`, `vonicmenu`, `menurequest`, `menustatus`, `coretamper`, `getsettings`, `setsetting`, `settingsinfo`."
+      },
+      {
+       "t": "h",
+       "x": "Server"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on(name: string, fn: (player: Player, ...any) -> ())`",
+         "RBXScriptConnection",
+         "Calls `fn` when a client sends `name`. Calls whose arguments do not match the declared `args` are dropped."
+        ],
+        [
+         "`fire(player: Player, name: string, ...any)`",
+         "",
+         "Sends `name` to one client"
+        ],
+        [
+         "`fireall(name: string, ...any)`",
+         "",
+         "Sends `name` to every client"
+        ],
+        [
+         "`fireothers(except: Player?, name: string, ...any)`",
+         "",
+         "Sends `name` to every client except `except`"
+        ],
+        [
+         "`handle(name: string, fn: (player: Player, ...any) -> ...any)`",
+         "",
+         "Sets the handler of a request message, replacing the current handler. Calls with invalid arguments return nil."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Client"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on(name: string, fn: (...any) -> ())`",
+         "RBXScriptConnection",
+         "Calls `fn` when the server sends `name`"
+        ],
+        [
+         "`send(name: string, ...any)`",
+         "",
+         "Sends `name` to the server"
+        ],
+        [
+         "`ask(name: string, ...any)`",
+         "...any",
+         "Sends a request message and yields for the server's answer"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "A handler set with `handle` replaces the game's own handler for that message on the current server."
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-net-messages",
+     "title": "net.messages",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.net.messages` · Server and client · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "A table of message specifications keyed by message name. The complete list is on [Net messages](net-messages)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`invoke`",
+         "boolean?",
+         "Request message, answered with `net.handle` and sent with `net.ask`"
+        ],
+        [
+         "`unreliable`",
+         "boolean?",
+         "Sent through an UnreliableRemoteEvent"
+        ],
+        [
+         "`args`",
+         "{string}?",
+         "Type names checked on client-to-server calls. A trailing `?` marks an optional argument; `any` skips the check."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-signal",
+     "title": "signal",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.signal` · Server and client · `von.loadlibrary(\"signal\")`"
+      },
+      {
+       "t": "p",
+       "x": "The signal class used by game systems, for example `combat.hit`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`signal.new()`",
+         "Signal",
+         "Creates a signal"
+        ],
+        [
+         "`Signal:connect(fn: (...any) -> ())`",
+         "Connection",
+         "Calls `fn` on every `fire`. The connection has `connected: boolean` and `disconnect()`."
+        ],
+        [
+         "`Signal:once(fn: (...any) -> ())`",
+         "Connection",
+         "Calls `fn` on the next `fire` only"
+        ],
+        [
+         "`Signal:wait()`",
+         "...any",
+         "Yields until the next `fire` and returns its arguments"
+        ],
+        [
+         "`Signal:fire(...any)`",
+         "",
+         "Calls every connected function, each on a new thread"
+        ],
+        [
+         "`Signal:destroy()`",
+         "",
+         "Removes every connection"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Connections a plugin makes on a game signal are disconnected when the plugin unloads."
+      },
+      {
+       "t": "code",
+       "x": "local combat = von.loadlibrary(\"combat\")\ncombat.hit:connect(function(attacker, model, amount, info)\n\tprint(model.Name, amount)\nend)"
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-locate",
+     "title": "locate",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.locate` · Server and client · `von.loadlibrary(\"locate\")`"
+      },
+      {
+       "t": "p",
+       "x": "Finds system modules by name in the system folders of the current side."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`root`",
+         "Instance",
+         "The system folder of the current side"
+        ],
+        [
+         "`find(name: string)`",
+         "ModuleScript?",
+         "The system module with this name"
+        ],
+        [
+         "`all(folder: Instance, out: {ModuleScript}?)`",
+         "{ModuleScript}",
+         "Every system module under `folder`, appended to `out` when given"
+        ],
+        [
+         "`wait(name: string, timeout: number?)`",
+         "ModuleScript?",
+         "Yields until the module exists or `timeout` seconds pass"
+        ],
+        [
+         "`get(name: string)`",
+         "any",
+         "The loaded result of the system module"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Hidden systems are excluded: `get` returns nil and the other functions return nil or omit them. Client systems are inside PlayerScripts, which is hidden, so client plugins receive no client systems."
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-loader",
+     "title": "loader",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.loader` · Server and client · `von.loadlibrary(\"loader\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`disabled()`",
+         "{string}",
+         "Names in the disabled-system list, excluding core systems"
+        ],
+        [
+         "`stop(name: string)`",
+         "boolean",
+         "Calls the system's `stop` and records it as stopped. Returns `false` for core systems, hidden systems and systems that are not running. A `stop` that runs longer than 2 seconds is abandoned."
+        ],
+        [
+         "`start(name: string)`",
+         "boolean",
+         "Calls `init` and `start` of a stopped system. Returns `false` for hidden systems."
+        ],
+        [
+         "`running(name: string)`",
+         "boolean",
+         "True while the system is running"
+        ],
+        [
+         "`_CORE`",
+         "table",
+         "Names of systems that cannot be stopped"
+        ],
+        [
+         "`_STOPTIME`",
+         "number",
+         "Seconds a `stop` may run before it is abandoned: 2"
+        ],
+        [
+         "`run`, `stopall`, `startall`",
+         "",
+         "Raise an error when called by a plugin"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-characters",
+     "title": "characters",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.characters` · Server and client · `von.loadlibrary(\"characters\")`"
+      },
+      {
+       "t": "p",
+       "x": "Queries on character models. Every function accepts nil and returns nil or false for it."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`humanoid(char: Instance?)`",
+         "Humanoid?",
+         "The character's Humanoid"
+        ],
+        [
+         "`root(char: Instance?)`",
+         "BasePart?",
+         "The HumanoidRootPart"
+        ],
+        [
+         "`torso(char: Instance?)`",
+         "BasePart?",
+         "The Torso or UpperTorso, else the HumanoidRootPart"
+        ],
+        [
+         "`alive(char: Instance?)`",
+         "boolean",
+         "True when the character has a Humanoid with health above 0"
+        ],
+        [
+         "`player(char: Instance?)`",
+         "Player?",
+         "The player who owns the character"
+        ],
+        [
+         "`frompart(part: Instance?)`",
+         "Model?",
+         "The character model that contains `part`"
+        ],
+        [
+         "`interacting(char: Instance?)`",
+         "boolean",
+         "True when the character's `Interacting` attribute is true"
+        ],
+        [
+         "`ragdolled(char: Instance?)`",
+         "boolean",
+         "True while the character is ragdolled"
+        ],
+        [
+         "`iframed(char: Instance?)`",
+         "boolean",
+         "True during a dodge invulnerability window"
+        ],
+        [
+         "`indisc(char: Model?, cf: CFrame, size: Vector3)`",
+         "boolean",
+         "True when any body part other than the HumanoidRootPart is inside the cylinder at `cf`, whose axis is `cf`'s X axis, length `size.X` and radius `max(size.Y, size.Z) / 2`"
+        ],
+        [
+         "`livingplayers()`",
+         "{Model}",
+         "The characters of every player who is alive"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-ballistics",
+     "title": "ballistics",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.ballistics` · Server and client · `von.loadlibrary(\"ballistics\")`"
+      },
+      {
+       "t": "p",
+       "x": "Bullet tracing, penetration and damage multipliers. The server and the client use the same functions."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`pvpenabled()`",
+         "boolean",
+         "True when players can damage other players"
+        ],
+        [
+         "`excludelist(shooterchar: Instance?, extra: {Instance}?)`",
+         "{Instance}",
+         "The raycast exclusion list for a shot from `shooterchar`, plus `extra`"
+        ],
+        [
+         "`humanoid(part: Instance?)`",
+         "(Humanoid?, Model?)",
+         "The Humanoid and model that `part` belongs to"
+        ],
+        [
+         "`ishead(part: BasePart, model: Instance?)`",
+         "boolean",
+         "True when `part` counts as the head of `model`"
+        ],
+        [
+         "`multiplier(cfg, part: BasePart, model: Instance?)`",
+         "number",
+         "The damage multiplier of the gun config `cfg` for the body part hit"
+        ],
+        [
+         "`rule(part: BasePart)`",
+         "{thickness: number, loss: number}?",
+         "The penetration rule for the part's material, or nil when bullets cannot pass"
+        ],
+        [
+         "`trace(origin: Vector3, dir: Vector3, range: number, exclude: {Instance})`",
+         "Trace",
+         "Traces one bullet, including penetration"
+        ],
+        [
+         "`multat(t: Trace, distance: number)`",
+         "number",
+         "The damage multiplier remaining at `distance` along the trace"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Trace fields: `result: RaycastResult?`, `endpos: Vector3`, `normal: Vector3?`, `mult: number` (remaining damage multiplier), `walls: {wall}` (surfaces passed through), `stopped: boolean`."
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-gun",
+     "title": "gun",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.gun` · Server and client · `von.loadlibrary(\"gun\")`"
+      },
+      {
+       "t": "p",
+       "x": "The state of one equipped gun. The player gun code and bots both use this module, so fire rate, spread and animations match."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`priorities`",
+         "table",
+         "AnimationPriority for each gun animation name"
+        ],
+        [
+         "`new(tool: Tool, humanoid: Humanoid)`",
+         "GunState?",
+         "State for an equipped gun. Nil when the tool is not a VON gun or is a hybrid in melee mode."
+        ],
+        [
+         "`equip(s)`",
+         "",
+         "Plays the equip and idle animations. A hybrid switching modes skips the equip animation."
+        ],
+        [
+         "`canfire(s, now: number)`",
+         "boolean",
+         "True when the fire interval has elapsed"
+        ],
+        [
+         "`fire(s, rot: CFrame, acc: number, now: number)`",
+         "Vector3",
+         "Records a shot and returns its direction: `rot` with `acc` degrees of spread"
+        ],
+        [
+         "`inaccuracy(s, how)`",
+         "number",
+         "Spread in degrees. `how` is `{crouching, speed, walkspeed, air, scoped}`."
+        ],
+        [
+         "`pattern(s)`",
+         "(number?, number?)",
+         "The spray pattern kick for this shot in radians, pitch then yaw, and advances the pattern. Nil when the gun has no pattern."
+        ],
+        [
+         "`recoilscale(s)`",
+         "number",
+         "Recoil multiplier"
+        ],
+        [
+         "`setads(s, on: boolean)`",
+         "",
+         "Enables or disables aiming down sights. Scoped guns zoom instead."
+        ],
+        [
+         "`reload(s)`",
+         "",
+         "Plays the reload animation scaled to the reload time"
+        ],
+        [
+         "`step(s, dt: number, now: number, adstarget: number)`",
+         "",
+         "Per-frame update: recovers spread, returns the spray pattern after firing stops and moves aim toward `adstarget`"
+        ],
+        [
+         "`speedscale(s, reloadweight: number)`",
+         "number",
+         "Movement speed multiplier while aiming and reloading. `reloadweight` is 0–1."
+        ],
+        [
+         "`anim(s, name: string, looped: boolean)`",
+         "AnimationTrack?",
+         "Plays one of the gun's animations"
+        ],
+        [
+         "`animof(s, name: string)`",
+         "Animation?",
+         "The Animation instance for `name`"
+        ],
+        [
+         "`stopanim(s, name: string)`, `stopall(s)`",
+         "",
+         "Stops one or every animation"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-blade",
+     "title": "blade",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.blade` · Server and client · `von.loadlibrary(\"blade\")`"
+      },
+      {
+       "t": "p",
+       "x": "The state of one equipped melee weapon. The player melee code and bots both use this module, so swing order, animations and hitboxes match."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`new(tool: Tool, humanoid: Humanoid)`",
+         "BladeState?",
+         "State for an equipped melee weapon. Nil when the tool is not a VON melee weapon or is a hybrid in gun mode."
+        ],
+        [
+         "`equip(s, onready: (() -> ())?)`",
+         "",
+         "Plays the equip and idle animations. `onready` runs once a swing is possible."
+        ],
+        [
+         "`swing(s)`",
+         "(window, number, AnimationTrack?)",
+         "Starts the next swing in the sequence and returns its hit window, index and track"
+        ],
+        [
+         "`block(s)`",
+         "",
+         "Plays the block animation"
+        ],
+        [
+         "`track(s, name, looped, priority)`",
+         "AnimationTrack?",
+         "Plays one of the weapon's animations"
+        ],
+        [
+         "`stopall(s, fade: number?)`",
+         "",
+         "Stops every animation"
+        ],
+        [
+         "`box(root: BasePart)`",
+         "CFrame",
+         "The disc hitbox placed relative to `root`"
+        ],
+        [
+         "`part(model: Model, cf: CFrame)`",
+         "BasePart?",
+         "The part of `model` inside the disc nearest its center"
+        ],
+        [
+         "`scan(char: Model, cf: CFrame, hitset: {[Instance]: boolean})`",
+         "{BasePart}",
+         "Characters inside the disc that are not in `hitset`, as the parts hit"
+        ],
+        [
+         "`hitbox`",
+         "BasePart",
+         "The hitbox part whose size defines the disc"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-assets",
+     "title": "assets",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.assets` · Server and client · `von.loadlibrary(\"assets\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`track(animator: Animator, anim: Instance?, priority: Enum.AnimationPriority?, looped: boolean?)`",
+         "AnimationTrack?",
+         "Loads an animation track"
+        ],
+        [
+         "`find(parent: Instance?, name: string)`",
+         "Instance?",
+         "A descendant of `parent` named `name`"
+        ],
+        [
+         "`play(sound: Instance?, parent: Instance?, speed: number?)`",
+         "AudioPlayer?",
+         "Plays a copy of an AudioPlayer under `parent` (default SoundService), with PlaybackSpeed multiplied by `speed`. The copy is destroyed when it ends. Returns nil when `sound` is not an AudioPlayer with an asset."
+        ],
+        [
+         "`emit(holder: Instance?)`",
+         "",
+         "Emits every ParticleEmitter under `holder` once. The count is the emitter's `EmitCount` attribute, else an `EmitCount` IntValue child, else `Rate / 4` clamped to 4–40."
+        ],
+        [
+         "`setemitting(holder: Instance?, on: boolean)`",
+         "",
+         "Enables or disables every ParticleEmitter under `holder`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-audio",
+     "title": "audio",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.audio` · Server and client · `von.loadlibrary(\"audio\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`bus(name: string?)`",
+         "Instance",
+         "The audio bus named `name`. Falls back to the `World` bus."
+        ],
+        [
+         "`route(p: AudioPlayer)`",
+         "",
+         "Connects the AudioPlayer's output wire to the game's audio buses. A player parented to a BasePart or Attachment is routed through an emitter at that position."
+        ],
+        [
+         "`start()`",
+         "",
+         "Startup function called by the game. Routes every AudioPlayer added to the game."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-breakfx",
+     "title": "breakfx",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.breakfx` · Server and client · `von.loadlibrary(\"breakfx\")`"
+      },
+      {
+       "t": "p",
+       "x": "Debris for breakable wood and glass."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`glass(shape, hit: Vector3, spokes: number, rings: number)`",
+         "",
+         "Shatters a glass shape from `hit`"
+        ],
+        [
+         "`splinters(pos: Vector3, look, count: number)`",
+         "{BasePart}",
+         "Wood splinters"
+        ],
+        [
+         "`chunks(pos: Vector3, look, radius: number, thick: number, count: number)`",
+         "{BasePart}",
+         "Wood chunks"
+        ],
+        [
+         "`planks(shape, count: number)`",
+         "",
+         "Breaks a shape into planks"
+        ],
+        [
+         "`axes(cf: CFrame, size: Vector3)`",
+         "",
+         "Debug axes for a break shape"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-cameralock",
+     "title": "CameraLockModule",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.CameraLockModule` · Client · `von.loadlibrary(\"CameraLockModule\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`Lock(source)`",
+         "",
+         "Adds a camera lock keyed by `source`"
+        ],
+        [
+         "`Unlock(source)`",
+         "",
+         "Removes the lock of `source`. The camera is unlocked when no source holds a lock."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-configs",
+     "title": "configs",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.configs` · Server and client · `von.loadlibrary(\"configs\")`"
+      },
+      {
+       "t": "p",
+       "x": "GamePage config overrides. Only numbers and booleans in config modules can be overridden."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`list()`",
+         "table",
+         "Every overridable value: module to path to default"
+        ],
+        [
+         "`check(name, key, value)`",
+         "any?",
+         "`value` when it may be stored at `key` in module `name`, otherwise nil"
+        ],
+        [
+         "`clean(raw)`",
+         "table",
+         "`raw` with every value that fails `check` removed"
+        ],
+        [
+         "`current()`",
+         "table",
+         "The overrides currently applied"
+        ],
+        [
+         "`encode(t)`",
+         "string",
+         "Overrides encoded for storage"
+        ],
+        [
+         "`apply()`",
+         "",
+         "Restores every default, then writes the current overrides into the config modules"
+        ],
+        [
+         "`start()`",
+         "",
+         "Startup function called by the game. Calls `apply` once."
+        ],
+        [
+         "`_LOCKED`",
+         "table",
+         "Config modules that cannot be overridden: `menu`, `settings`, `duels`, `netgraph`"
+        ],
+        [
+         "`_LIMIT`",
+         "number",
+         "Largest absolute number accepted: 1e6"
+        ],
+        [
+         "`_DEPTH`",
+         "number",
+         "Deepest table path accepted: 6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-crosshairdraw",
+     "title": "crosshairdraw",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.crosshairdraw` · Client · `von.loadlibrary(\"crosshairdraw\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`basegap`",
+         "number",
+         "The gap reported by guns at perfect accuracy: 8.5"
+        ],
+        [
+         "`keys`",
+         "{table}",
+         "The setting definitions on the Crosshair tab"
+        ],
+        [
+         "`color()`",
+         "Color3",
+         "The player's crosshair color"
+        ],
+        [
+         "`export()`",
+         "string",
+         "The player's crosshair as a share code"
+        ],
+        [
+         "`import(code: string)`",
+         "{[string]: any}?",
+         "The crosshair settings in a share code, or nil when invalid"
+        ],
+        [
+         "`render(root: Instance, spread: number?, rest: number?)`",
+         "",
+         "Draws the crosshair into `root`. `spread` is the current gap and `rest` the standing gap; both nil without a gun."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-debugtext",
+     "title": "debugtext",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.debugtext` · Client · `von.loadlibrary(\"debugtext\")`"
+      },
+      {
+       "t": "p",
+       "x": "Lines in the debug text overlay."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`set(key: string, value: any, color: Color3?)`",
+         "",
+         "Shows or updates a line"
+        ],
+        [
+         "`watch(key: string, fn: () -> any)`",
+         "",
+         "Updates the line from `fn` every frame"
+        ],
+        [
+         "`remove(key: string)`",
+         "",
+         "Removes a line"
+        ],
+        [
+         "`clear()`",
+         "",
+         "Removes every line"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-footstepmodule",
+     "title": "FootstepModule",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.FootstepModule` · Server and client · `von.loadlibrary(\"FootstepModule\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`:GetTableFromMaterial(material: Enum.Material | string)`",
+         "{[string]: {string}}",
+         "Footstep sound IDs for a material"
+        ],
+        [
+         "`:GetRandomSound(list: {string})`",
+         "string",
+         "A random sound ID from `list`"
+        ],
+        [
+         "`:CreateSoundGroup(parent: Instance?, name: string?, properties: {[string]: any}?, isFolder: boolean?)`",
+         "SoundGroup | Folder",
+         "Creates a container for footstep sounds"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-fx",
+     "title": "fx",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.fx` · Client · `von.loadlibrary(\"fx\")`"
+      },
+      {
+       "t": "p",
+       "x": "Effect permissions from the local player's settings."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on(kind: string)`",
+         "boolean",
+         "False when screen effects are off, the effect's own setting is off, or the effect involves motion and reduced motion is on"
+        ],
+        [
+         "`scale(kind: string)`",
+         "number",
+         "Effect intensity from the `fxintensity` setting, or 0 when `on(kind)` is false"
+        ],
+        [
+         "`flashcolor()`",
+         "Color3",
+         "Black when the `blackflashes` setting is on, otherwise white"
+        ],
+        [
+         "`flashsign()`",
+         "number",
+         "-1 when `blackflashes` is on, otherwise 1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-hardcore",
+     "title": "hardcore",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.hardcore` · Server and client · `von.loadlibrary(\"hardcore\")`"
+      },
+      {
+       "t": "p",
+       "x": "Hardcore mode state and multipliers."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`on`",
+         "boolean",
+         "True when the place mode is `hardcore`"
+        ],
+        [
+         "`cfg`",
+         "table",
+         "`ReplicatedStorage.config.hardcore`"
+        ],
+        [
+         "`von(amount: number)`",
+         "number",
+         "`amount` scaled by the hardcore Von damage multiplier"
+        ],
+        [
+         "`stamina()`",
+         "number",
+         "The hardcore stamina multiplier"
+        ],
+        [
+         "`bloodmoon()`",
+         "boolean",
+         "True while the blood moon Von is active"
+        ],
+        [
+         "`vonkiller(char: Instance?)`",
+         "table?",
+         "When Von hit `char` within `vonkillwindow` seconds, the kill feed display `{name, weapon, image, avatar}`"
+        ],
+        [
+         "`survival(mode: string)`",
+         "boolean",
+         "True when `mode` follows survival rules"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-keep",
+     "title": "keep",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.keep` · Server and client · `von.loadlibrary(\"keep\")`"
+      },
+      {
+       "t": "code",
+       "x": "keep(list: {any}, c: any): any"
+      },
+      {
+       "t": "p",
+       "x": "Appends `c` to `list` and returns `c`. Every 50 additions, disconnected RBXScriptConnections are removed from `list`."
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-menufx",
+     "title": "menufx",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.menufx` · Client · `von.loadlibrary(\"menufx\")`"
+      },
+      {
+       "t": "p",
+       "x": "Animations for menu elements built with the black aero interface kit."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`button(b)`",
+         "",
+         "Hover and press animation for a button"
+        ],
+        [
+         "`card(card)`",
+         "",
+         "Hover animation for a card"
+        ],
+        [
+         "`panel(p)`",
+         "",
+         "Fades the panel in whenever it becomes visible"
+        ],
+        [
+         "`close(p)`",
+         "",
+         "Fades the panel out"
+        ],
+        [
+         "`fit(p)`, `fitof(p)`",
+         "",
+         "Scales a panel to fit the screen"
+        ],
+        [
+         "`wire(root)`",
+         "",
+         "Applies the matching animation to every element under `root`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-metadata",
+     "title": "metadata",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.metadata` · Server and client · `von.loadlibrary(\"metadata\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`all()`",
+         "table",
+         "Every release metadata string"
+        ],
+        [
+         "`text(key: string, args: {any}?)`",
+         "string",
+         "The string for `key` with `args` substituted. Returns `key` when it is missing."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-mode",
+     "title": "mode",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.mode` · Server and client · `von.loadlibrary(\"mode\")`"
+      },
+      {
+       "t": "p",
+       "x": "A string: the place mode. `menu` in the menu place, `vonicmenu` in the VonIC menu place, the mode of the matching entry in `config.menu.modes` (for example `duels` or `hardcore`), otherwise `game`. In Studio, `config.menu.studio` when set."
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-rumble",
+     "title": "rumble",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.rumble` · Client · `von.loadlibrary(\"rumble\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`pulse(strength: number, seconds: number)`",
+         "",
+         "Gamepad vibration. `strength` is clamped to 0–1. Ignored when vibration is unavailable or a stronger pulse is active."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-settings",
+     "title": "settings",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.settings` · Client · `von.loadlibrary(\"settings\")`"
+      },
+      {
+       "t": "p",
+       "x": "The local player's settings."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`cfg`",
+         "table",
+         "`ReplicatedStorage.config.settings`"
+        ],
+        [
+         "`bykey`",
+         "table",
+         "Setting definitions by key"
+        ],
+        [
+         "`get(k)`",
+         "any",
+         "The stored value of setting `k`"
+        ],
+        [
+         "`value(k)`",
+         "any",
+         "The effective value: the fast mode value when fast mode is on and defines `k`, otherwise `get(k)`"
+        ],
+        [
+         "`scale(k)`",
+         "number",
+         "A slider setting as a multiplier"
+        ],
+        [
+         "`particles()`",
+         "number",
+         "The particle amount multiplier"
+        ],
+        [
+         "`set(k, v, preview)`",
+         "",
+         "Changes a setting. With `preview`, the change is not saved."
+        ],
+        [
+         "`keybinds()`",
+         "table",
+         "The keybind table"
+        ],
+        [
+         "`setkeybinds(t)`",
+         "",
+         "Replaces the keybind table"
+        ],
+        [
+         "`ownspass()`",
+         "boolean",
+         "The pass ownership flag returned by the server with the saved settings"
+        ],
+        [
+         "`saved()`",
+         "boolean",
+         "True once the settings were saved"
+        ],
+        [
+         "`loaded()`",
+         "boolean",
+         "True once `load` has run"
+        ],
+        [
+         "`watch(k, fn)`",
+         "RBXScriptConnection",
+         "Calls `fn(value(k))` immediately and whenever `k` changes"
+        ],
+        [
+         "`onchange(fn)`",
+         "RBXScriptConnection",
+         "Calls `fn(k)` with the key of every changed setting"
+        ],
+        [
+         "`load()`",
+         "",
+         "Requests the saved settings from the server. Runs once."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-theme",
+     "title": "theme",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.theme` · Server and client · `von.loadlibrary(\"theme\")`"
+      },
+      {
+       "t": "p",
+       "x": "Interface colors and styles."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Value"
+       ],
+       "rows": [
+        [
+         "`panel`",
+         "Color3",
+         "rgb(16, 16, 18)"
+        ],
+        [
+         "`paneltransparency`",
+         "number",
+         "0.15"
+        ],
+        [
+         "`track`",
+         "Color3",
+         "rgb(32, 32, 36)"
+        ],
+        [
+         "`text`",
+         "Color3",
+         "rgb(232, 232, 228)"
+        ],
+        [
+         "`quiet`",
+         "Color3",
+         "rgb(150, 150, 146)"
+        ],
+        [
+         "`fill`",
+         "Color3",
+         "rgb(232, 232, 228)"
+        ],
+        [
+         "`danger`",
+         "Color3",
+         "rgb(200, 70, 60)"
+        ],
+        [
+         "`hit`",
+         "Color3",
+         "rgb(170, 0, 0)"
+        ],
+        [
+         "`success`",
+         "Color3",
+         "rgb(40, 190, 70)"
+        ],
+        [
+         "`accent`",
+         "Color3",
+         "rgb(202, 0, 121)"
+        ],
+        [
+         "`corner`",
+         "UDim",
+         "UDim.new(0, 4)"
+        ],
+        [
+         "`font`",
+         "Enum.Font",
+         "GothamBold"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-ui",
+     "title": "ui",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.ui` · Client · `von.loadlibrary(\"ui\")`"
+      },
+      {
+       "t": "p",
+       "x": "Access to the game's screens. The screen holders `Hud`, `Popups` and `Fx` are hidden from plugins, so `get` and `wait` return nil for plugins."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`get(name: string)`",
+         "Instance?",
+         "An element in the screen holders"
+        ],
+        [
+         "`wait(name: string, timeout: number?)`",
+         "Instance?",
+         "Yields for `get`"
+        ],
+        [
+         "`debug(name: string)`",
+         "Instance?",
+         "A debug screen in PlayerGui, copied from `ReplicatedStorage.debug` when missing"
+        ],
+        [
+         "`drift(checker: GuiObject, owner: Instance)`",
+         "",
+         "Scrolls a checker pattern while `owner` exists"
+        ],
+        [
+         "`holders`",
+         "{string}",
+         "`{\"Hud\", \"Popups\", \"Fx\"}`"
+        ],
+        [
+         "`start()`",
+         "",
+         "Startup function called by the game. Copies the screens into PlayerGui."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shared-windowlights",
+     "title": "windowlights",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.windowlights` · Server and client · `von.loadlibrary(\"windowlights\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`add(w: BasePart)`, `remove(w: BasePart)`",
+         "",
+         "Registers or unregisters a window part. Whether and when it lights is chosen from the Workspace `lightseed` attribute."
+        ],
+        [
+         "`track(root: Instance)`",
+         "",
+         "Registers every part named `Window` inside a `Windows` folder under `root`, including ones added later"
+        ],
+        [
+         "`step(dt, clock, t)`",
+         "",
+         "Updates the lights. `dt` in seconds, `clock` in hours, `t` any running time."
+        ],
+        [
+         "`setcolor(color, spread)`",
+         "",
+         "Sets the light color with random variation `spread`"
+        ],
+        [
+         "`restore()`",
+         "",
+         "Restores the default color"
+        ],
+        [
+         "`setpower(on, origin, instant)`",
+         "",
+         "Switches power on or off, spreading from `origin` unless `instant`"
+        ],
+        [
+         "`setsimple(on)`",
+         "",
+         "Low-detail mode"
+        ],
+        [
+         "`clear()`",
+         "",
+         "Unregisters every window"
+        ],
+        [
+         "`stats()`",
+         "table",
+         "Window counts"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-shared-qte",
+   "title": "shared.QTE",
+   "pages": [
+    {
+     "id": "lib-qte",
+     "title": "QTE",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.QTE` · Server and client · `von.loadlibrary(\"QTE\")`"
+      },
+      {
+       "t": "p",
+       "x": "Shared logic of the grab minigame. The server side is [QTEServer](lib-von-qteserver)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`actions`",
+         "Folder",
+         "`QTE_Actions`"
+        ],
+        [
+         "`weapons`",
+         "Folder",
+         "`WeaponSettings`"
+        ],
+        [
+         "`effects`",
+         "table",
+         "The loaded [QTE.Effects](lib-qte-effects) module"
+        ],
+        [
+         "`consolekey`",
+         "Enum.KeyCode",
+         "The gamepad key for prompts: `ButtonX`"
+        ],
+        [
+         "`scale(difficulty, easy, hard)`",
+         "number",
+         "Interpolates between `easy` and `hard` by difficulty"
+        ],
+        [
+         "`cps(difficulty, hard)`",
+         "number",
+         "Required presses per second"
+        ],
+        [
+         "`tokeypool(random)`",
+         "KeyPool",
+         "A key pool that draws from `random`"
+        ],
+        [
+         "`KeyPool:pick(avoid)`",
+         "KeyCode",
+         "A random key, excluding `avoid`"
+        ],
+        [
+         "`KeyPool:pickmany(n, distinct, avoid)`",
+         "{KeyCode}",
+         "`n` random keys"
+        ],
+        [
+         "`resolveaction(name: string)`",
+         "ModuleScript?",
+         "The module in `QTE_Actions` with this exact name, else a case-insensitive match that ignores a leading `key`"
+        ],
+        [
+         "`getsettings(weapon)`",
+         "table",
+         "The enabled settings module in `WeaponSettings` for the weapon, else the default settings"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-qte-effects",
+     "title": "QTE.Effects",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.QTE.Effects` · Client · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`flash(color)`",
+         "",
+         "Full-screen flash"
+        ],
+        [
+         "`impactframe()`",
+         "",
+         "Impact frame effect"
+        ],
+        [
+         "`knock(from, strength)`",
+         "",
+         "Camera knock away from `from`"
+        ],
+        [
+         "`impact(at, strength)`",
+         "",
+         "Impact effect at a position"
+        ],
+        [
+         "`hit()`",
+         "",
+         "Hit effect"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-qte-actions",
+     "title": "QTE_Actions",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.QTE.QTE_Actions.<name>` · Client · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "One module per action type. Each exports `client(ui, p)`, which runs the action's prompt in `ui` with parameters `p`. The server counterparts are in [QTEServer.Actions](lib-von-qteserver-actions)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Module",
+        "Extra members"
+       ],
+       "rows": [
+        [
+         "`KeyPress`",
+         ""
+        ],
+        [
+         "`Spam`",
+         ""
+        ],
+        [
+         "`AlternateSpam`",
+         ""
+        ],
+        [
+         "`KeyBarage`",
+         ""
+        ],
+        [
+         "`KeyHold`",
+         ""
+        ],
+        [
+         "`SkillCheck`",
+         "`needle(t, speed)`: the needle position at time `t`"
+        ],
+        [
+         "`BreakFree`",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-qte-weaponsettings",
+     "title": "WeaponSettings",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ReplicatedStorage.shared.QTE.WeaponSettings.<name>` · Server and client · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "Grab minigame settings per weapon: `Default`, `Machete` and `_Template` (the template for new weapons). Each module returns a settings table; `Disabled = true` excludes it from `QTE.getsettings`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-combat",
+   "title": "server.combat",
+   "pages": [
+    {
+     "id": "lib-combat-bodylook",
+     "title": "bodylook",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.bodylook` · Server · `von.loadlibrary(\"bodylook\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Replicates where each character is looking. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-combat",
+     "title": "combat",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.combat` · Server · `von.loadlibrary(\"combat\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Damage, shots and reloads. Every hit in the game passes through `damage`. Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`damage(attacker: Player?, hum: Humanoid?, amount: number, info: DamageInfo?)`",
+         "boolean",
+         "Same as [von.combat.damage](api-combat)"
+        ],
+        [
+         "`shoot(shooter: Model, tool: Instance, origin: Vector3, dir: Vector3, hitpart: Instance?, hitpos: Vector3?)`",
+         "",
+         "Processes one shot from a held gun: checks the fire rate, ammo and origin, consumes a round, traces the shot and applies damage"
+        ],
+        [
+         "`reload(char: Model, tool: Instance)`",
+         "",
+         "Reloads the held gun from its reserve. Yields until finished or cancelled."
+        ],
+        [
+         "`cancelreload(char: Model, tool: Instance)`",
+         "",
+         "Cancels a reload in progress"
+        ],
+        [
+         "`hit`",
+         "Signal",
+         "Fires `(attacker, model, amount, info)` after every applied hit"
+        ],
+        [
+         "`hooks`",
+         "table",
+         "Registered damage hooks. Read-only; use `von.combat.hook`."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-dodge",
+     "title": "dodge",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.dodge` · Server · `von.loadlibrary(\"dodge\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Validates dodges and sets the invulnerability window. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-fatigue",
+     "title": "fatigue",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.fatigue` · Server · `von.loadlibrary(\"fatigue\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Block fatigue. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`dealt(player: Player?)`",
+         "",
+         "Records that the player damaged Von, which counts toward `config.weapons.blockfatigue.players`"
+        ],
+        [
+         "`block(player: Player)`",
+         "",
+         "Adds `config.weapons.blockfatigue.perblock` fatigue for a caught block"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-gore",
+     "title": "gore",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.gore` · Server · `von.loadlibrary(\"gore\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Blood effects. Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`squirt(part, offset, normal, duration, strength)`",
+         "",
+         "Blood spray from `part`"
+        ],
+        [
+         "`bleed(character, amount)`",
+         "",
+         "Blood loss effects on a character"
+        ],
+        [
+         "`drip(character)`",
+         "",
+         "Blood drips from a character"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-immortal",
+     "title": "immortal",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.immortal` · Server · `von.loadlibrary(\"immortal\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Models tagged `Immortal` cannot die: the Dead Humanoid state is disabled and health is reset to MaxHealth whenever it drops. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-injured",
+     "title": "injured",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.injured` · Server · `von.loadlibrary(\"injured\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Injury trails and coughs that Von follows, and the injured warning. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`interest(from: Vector3)`",
+         "Vector3?",
+         "The newest trail point younger than `config.states.traillife` seconds and within `config.states.trailsee` studs of `from`. Cough points count at any distance. Nil when none."
+        ],
+        [
+         "`visited(pos: Vector3)`",
+         "",
+         "Removes trail points within 12 studs of `pos`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-melee",
+     "title": "melee",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.melee` · Server · `von.loadlibrary(\"melee\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Melee swings, hits and blocks for players and bots. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`swing(char: Model, tool: Instance, index: number)`",
+         "",
+         "Starts swing `index` for a player or bot"
+        ],
+        [
+         "`hit(char: Model, tool: Instance, part: Instance, position: Vector3)`",
+         "",
+         "Reports a melee hit. Validated against the swing window, reach and facing."
+        ],
+        [
+         "`swinging(char: Model, lead: number?)`",
+         "boolean",
+         "True while the character's swing is in its hit window, or will be within `lead` seconds"
+        ],
+        [
+         "`block(char: Model, tool: Instance)`",
+         "boolean",
+         "Starts a block. True when accepted."
+        ],
+        [
+         "`blocked(char: Model?, from: Vector3?)`",
+         "boolean",
+         "True when `char` is blocking a hit from `from`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-combat-ragdoll",
+     "title": "ragdoll",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.combat.ragdoll` · Server · `von.loadlibrary(\"ragdoll\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Ragdolls dead characters by replacing Motor6Ds with BallSocketConstraints. A player's own client simulates that player's ragdoll. Lifecycle: `start`, `stop`. `run(character: Model)` prepares a character to ragdoll on death; bots use it the same way as players. Ragdoll functions are in [lib.ragdoll](lib-lib-ragdoll)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-items",
+   "title": "server.items",
+   "pages": [
+    {
+     "id": "lib-items-beartrap",
+     "title": "beartrap",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.beartrap` · Server · `von.loadlibrary(\"beartrap\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Bear traps. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`spawn(owner: Player?, pos: Vector3, yaw: number)`",
+         "Model?",
+         "Places a trap from `ReplicatedStorage.BearTrap` on the ground at `pos`. `owner` is stored in the `Owner` attribute. Nil when the template is missing."
+        ],
+        [
+         "`trap(trap: Model, von: Model)`",
+         "",
+         "Springs `trap` on Von and holds him for his trapped animation. Sets the `BearTrapped` and `Stunned` attributes until he escapes."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-items-cash",
+     "title": "cash",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.cash` · Server · `von.loadlibrary(\"cash\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Cash balances, rewards and spending. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`give(player: Player, amount: number, reason: string?)`",
+         "",
+         "Adds cash immediately"
+        ],
+        [
+         "`spend(player: Player, amount: number)`",
+         "boolean",
+         "Removes cash. False when the balance is too low."
+        ],
+        [
+         "`earn(player: Player?, reason: string, amount: number?)`",
+         "",
+         "Pays a reward. `amount` defaults to `rewards[reason]`. During a night, rewards accumulate and are paid at night end; otherwise they are paid immediately. Ignored when the amount is 0 or less."
+        ],
+        [
+         "`nightstart()`",
+         "",
+         "Starts collecting night rewards"
+        ],
+        [
+         "`nightend(bloodmoon: boolean?)`",
+         "",
+         "Pays the collected night rewards. `bloodmoon` is true when the departing Von was the blood moon Von."
+        ],
+        [
+         "`rewards`",
+         "table",
+         "Reward amounts by reason: `minute` 20 (each full minute alive while Von is out), `bloodmoon` 75 (surviving a blood moon), `clash` 2, `interaction` 10, `qte` 10"
+        ]
+       ]
+      },
+      {
+       "t": "note",
+       "x": "VonIC servers run in a separate universe, so their balances are separate from VON balances. Plugins can call `give`, `spend` and `earn`. `earn` with a reason that is not in `rewards` pays nothing unless `amount` is passed."
+      }
+     ]
+    },
+    {
+     "id": "lib-items-cashpickups",
+     "title": "cashpickups",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.cashpickups` · Server · `von.loadlibrary(\"cashpickups\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Cash pickups placed in the map. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`reroll()`",
+         "",
+         "Removes the current pickups and places new ones"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-items-dropping",
+     "title": "dropping",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.dropping` · Server · `von.loadlibrary(\"dropping\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Drops the held tool at its position in the hand, moved out of any wall in front of the player. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-items-flashlight",
+     "title": "flashlight",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.flashlight` · Server · `von.loadlibrary(\"flashlight\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Flashlight state for every player. Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`isdark()`",
+         "boolean",
+         "True when the Lighting `phase` attribute is a dark phase or Workspace has the `lightsout` attribute"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-items-gunrig",
+     "title": "gunrig",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.gunrig` · Server · `von.loadlibrary(\"gunrig\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Attaches held guns to the arm of players and bots. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`attach(char: Model, tool: Tool)`",
+         "",
+         "Attaches the tool's Handle to the character's Right Arm at the tool's `GripC0` attribute. Does nothing when `GripC0` is not a CFrame."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-items-inventory",
+     "title": "inventory",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.inventory` · Server · `von.loadlibrary(\"inventory\")`"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`give(player: Player, itemname: string)`",
+         "boolean",
+         "Gives a tool by name. True when given."
+        ],
+        [
+         "`giveall(player: Player, skip: {[string]: boolean}?, instant: boolean?)`",
+         "",
+         "Gives the spawn loadout, excluding the names in `skip`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-items-itemsounds",
+     "title": "itemsounds",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.itemsounds` · Server · `von.loadlibrary(\"itemsounds\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Plays the `storage.ItemPickUp` sounds when a tool is added to a backpack. A tool returned from the hand within 1 second plays no sound. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-items-medkit",
+     "title": "medkit",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.items.medkit` · Server · `von.loadlibrary(\"medkit\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Medkit healing. A used medkit is consumed and a loose copy drops from the hand. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-lib",
+   "title": "server.lib",
+   "pages": [
+    {
+     "id": "lib-lib-ragdoll",
+     "title": "lib.ragdoll",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.lib.ragdoll` · Server · `von.loadlibrary(game:GetService(\"ServerScriptService\").server.lib.ragdoll)`"
+      },
+      {
+       "t": "p",
+       "x": "Ragdoll functions. The name is shared with the [ragdoll](lib-combat-ragdoll) system, so this module is loaded by instance. Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`isragdolled(character)`",
+         "boolean",
+         "True while the character is ragdolled"
+        ],
+        [
+         "`push(character, velocity)`",
+         "",
+         "Ragdolls the character and applies `velocity`"
+        ],
+        [
+         "`timed(character, duration, push)`",
+         "",
+         "Ragdolls the character for `duration` seconds"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-players",
+   "title": "server.players",
+   "pages": [
+    {
+     "id": "lib-players-bots",
+     "title": "bots",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.players.bots` · Server · `von.loadlibrary(\"bots\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The module behind [von.bot](api-bot). Functions take the bot model as the first argument. Bots created through this library are not removed when the plugin unloads; use von.bot for bots owned by a plugin. Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`spawn(opts)`",
+         "Model?",
+         "Same as `von.bot.Spawn`, returning the model"
+        ],
+        [
+         "`adopt(model: Model, opts)`",
+         "Model?",
+         "Same as `von.bot.Adopt`, returning the model"
+        ],
+        [
+         "`give(model, tool)`",
+         "Tool?",
+         "Same as `Bot:Give`"
+        ],
+        [
+         "`setsetting(model, name, value)`",
+         "(boolean, string?)",
+         "Same as `Bot:SetSetting`"
+        ],
+        [
+         "`getsetting(model, name)`",
+         "any",
+         "Same as `Bot:GetSetting`"
+        ],
+        [
+         "`goto(model, goal, near)`",
+         "",
+         "Same as `Bot:GoTo`"
+        ],
+        [
+         "`target(model, target)`",
+         "",
+         "Same as `Bot:Target`"
+        ],
+        [
+         "`press(model, jump, duck)`",
+         "",
+         "Same as `Bot:Press`"
+        ],
+        [
+         "`remove(model)`",
+         "",
+         "Destroys a spawned bot, or restores an adopted model"
+        ],
+        [
+         "`toggle(value: boolean)`",
+         "",
+         "Pauses (`false`) or resumes (`true`) every bot"
+        ],
+        [
+         "`enabled()`",
+         "boolean",
+         "True when bots are not paused"
+        ],
+        [
+         "`get(model: Model)`",
+         "table?",
+         "The internal record of a bot"
+        ],
+        [
+         "`list()`",
+         "{Model}",
+         "Every bot model"
+        ],
+        [
+         "`clear()`",
+         "",
+         "Removes every bot"
+        ],
+        [
+         "`friends(a, b)`",
+         "boolean",
+         "Same as `von.bot.Friends`"
+        ],
+        [
+         "`teamof(model)`",
+         "string?",
+         "Same as `von.bot.TeamOf`"
+        ],
+        [
+         "`settings`",
+         "{string}",
+         "The setting names accepted by `setsetting`; see [Bot settings](bot-settings)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-players-states",
+     "title": "states",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.players.states` · Server · `von.loadlibrary(\"states\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Player states. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`names`",
+         "{string}",
+         "The state names accepted by `set`"
+        ],
+        [
+         "`set(plr: Player, name: string, value: any)`",
+         "(boolean, string?)",
+         "Sets a state; see the table below. Returns `false, \"no record\"` when the player has no state record and `false, \"unknown state <name>\"` for other names."
+        ],
+        [
+         "`clear(plr: Player)`",
+         "",
+         "Ends every state"
+        ],
+        [
+         "`describe(plr: Player)`",
+         "string",
+         "A one-line debug summary of the player's states, or `no record`"
+        ],
+        [
+         "`kill(plr: Player)`",
+         "",
+         "Starts adrenaline for `config.states.adrenalinetime` seconds"
+        ],
+        [
+         "`clash(plr: Player)`",
+         "",
+         "Records a clash. Every `config.states.adrenalineclashes` clashes start adrenaline for `config.states.adrenalinetime` seconds."
+        ],
+        [
+         "`vonhit(char: Model)`",
+         "",
+         "Starts bleeding for a player hit by Von: `config.states.bleedamount` health, one tick every `config.states.bleedtick` seconds. Resets the clash count and plays the wound sound."
+        ],
+        [
+         "`quiet(char: Model)`",
+         "boolean",
+         "True while the player is quiet"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "State values for set"
+      },
+      {
+       "t": "table",
+       "head": [
+        "State",
+        "Value"
+       ],
+       "rows": [
+        [
+         "`bleeding`",
+         "Health to lose. Default `config.states.bleedamount`."
+        ],
+        [
+         "`scared`",
+         "Fear level 0–1. 0 or nil returns fear to its computed value."
+        ],
+        [
+         "`winded`",
+         "`\"off\"` or `\"0\"` clears; any other value sets it"
+        ],
+        [
+         "`adrenaline`",
+         "Duration in seconds. Default `config.states.adrenalinetime`. 0 ends it."
+        ],
+        [
+         "`disassociation`",
+         "Level 1–100, default 50. 0 or less ends it."
+        ],
+        [
+         "`passedout`",
+         "`\"off\"` or 0 wakes the player; any other value makes the player pass out"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-round",
+   "title": "server.round",
+   "pages": [
+    {
+     "id": "lib-round-daynight",
+     "title": "daynight",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.daynight` · Server · `von.loadlibrary(\"daynight\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Lighting and the clock for each phase, including the GamePage sky settings. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-round-deathnotice",
+     "title": "deathnotice",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.deathnotice` · Server · `von.loadlibrary(\"deathnotice\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Sends every kill feed row and death card. Disabled by the Kill feed setting. Lifecycle: `init`, `start`, `stop`. No other exports. See [Kill feed and death card](killfeed)."
+      }
+     ]
+    },
+    {
+     "id": "lib-round-duels",
+     "title": "duels",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.duels` · Server · `von.loadlibrary(\"duels\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. When the place mode is `duels`, sets the `PvP` attribute of `ReplicatedStorage.Guns` to true. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-round-dweekly",
+     "title": "dweekly",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.dweekly` · Server · `von.loadlibrary(\"dweekly\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The weekly poster and plush in `Workspace.DWWeekly`. Each weekday has a name: Gourdy (Sunday), Sprout, Shelly, Vee, Astro, Bassie, Pebble (Saturday), by UTC date. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`today()`",
+         "string",
+         "The name for today"
+        ],
+        [
+         "`get()`",
+         "string?",
+         "The name currently shown"
+        ],
+        [
+         "`set(name: string)`",
+         "boolean",
+         "Shows the poster and plush for `name` from `ServerStorage.DWWeekly`. False when any of the required instances is missing."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-round-hardcore",
+     "title": "round.hardcore",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.hardcore` · Server · `von.loadlibrary(game:GetService(\"ServerScriptService\").server.round.hardcore)`"
+      },
+      {
+       "t": "p",
+       "x": "System. Team kill warnings and hardcore bans. The string `\"hardcore\"` loads [shared.hardcore](lib-shared-hardcore), so this module is loaded by instance. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`banned(userid: number)`",
+         "number?",
+         "Seconds remaining on the user's hardcore ban, or nil"
+        ],
+        [
+         "`timeleft(seconds: number)`",
+         "string",
+         "`seconds` formatted as a duration"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-round-lightseed",
+     "title": "lightseed",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.lightseed` · Server · `von.loadlibrary(\"lightseed\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Sets the Workspace `lightseed` attribute to a random integer from 1 to 2^30 at start. [windowlights](lib-shared-windowlights) uses it to choose which windows light. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-round-notices",
+     "title": "notices",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.notices` · Server · `von.loadlibrary(\"notices\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Notices at the top of the screen. `kind` is `Notice`, `Warning` or `Error`; when `seconds` is nil the notice is shown for 5, 6 or 8 seconds respectively. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`all(kind: string, text: string, seconds: number?)`",
+         "",
+         "Shows a notice to every player"
+        ],
+        [
+         "`to(player: Player, kind: string, text: string, seconds: number?, sound: string?)`",
+         "",
+         "Shows a notice to one player"
+        ],
+        [
+         "`others(skip: Player, kind: string, text: string, seconds: number?, sound: string?)`",
+         "",
+         "Shows a notice to every player except `skip`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-round-round",
+     "title": "round",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.round.round` · Server · `von.loadlibrary(\"round\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The day, dusk and night cycle around Von. While the phase 2 Von is active, the night continues until his health is depleted. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`endnight(reason: string?)`",
+         "",
+         "Ends the current night"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-shop",
+   "title": "server.shop",
+   "pages": [
+    {
+     "id": "lib-shop-merchant",
+     "title": "merchant",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.shop.merchant` · Server · `von.loadlibrary(\"merchant\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The merchant character. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`sunset()`",
+         "",
+         "Plays the merchant rig's `SunsetAnim` animation once. Called by [shutters](lib-shop-shutters) at dusk."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shop-shop",
+     "title": "shop",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.shop.shop` · Server · `von.loadlibrary(\"shop\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Purchases and saved loadouts. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`items()`",
+         "{Tool}",
+         "Every item for sale"
+        ],
+        [
+         "`price(name: string)`",
+         "number",
+         "The price of an item"
+        ],
+        [
+         "`space(tool: Instance?)`",
+         "number",
+         "Inventory space the tool uses"
+        ],
+        [
+         "`used(player: Player)`",
+         "number",
+         "Inventory space the player uses"
+        ],
+        [
+         "`meets(player: Player, name: string)`",
+         "(boolean, string?)",
+         "Whether the player can buy the item, and the reason when not"
+        ],
+        [
+         "`inside(player: Player)`",
+         "boolean",
+         "True while the player is inside the shop"
+        ],
+        [
+         "`open()`",
+         "boolean",
+         "True while the shop is open"
+        ],
+        [
+         "`lastloadout(player: Player)`",
+         "{string}",
+         "The player's saved loadout"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-shop-shopdoors",
+     "title": "shopdoors",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.shop.shopdoors` · Server · `von.loadlibrary(\"shopdoors\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Swings models tagged `ShopDoor` toward the inside of the shop when a character is near. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-shop-shutters",
+     "title": "shutters",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.shop.shutters` · Server · `von.loadlibrary(\"shutters\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Store shutters. When the Workspace `RoundPhase` attribute becomes `dusk`, calls `merchant.sunset` and lowers the shutters `config.shop.shutterdelay` seconds later over `shuttertime` seconds; they rise when the phase becomes `day`. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-shop-storeclose",
+     "title": "storeclose",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.shop.storeclose` · Server · `von.loadlibrary(\"storeclose\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The store building closes `config.shop.closedelay` seconds into dusk, or immediately in any other non-day phase, and opens at day. While closed, the `STOREBARRIER` region part blocks the doorway and players inside the `STORE` region are moved to `STOREEXIT` every 0.5 seconds, except players being executed, interacting or rushed. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`inside(player: Player)`",
+         "boolean",
+         "True while the player is inside the store"
+        ],
+        [
+         "`isclosed()`",
+         "boolean",
+         "True while the store is closed"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-world",
+   "title": "server.world",
+   "pages": [
+    {
+     "id": "lib-world-collision",
+     "title": "collision",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.world.collision` · Server · `von.loadlibrary(\"collision\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Puts every part of player characters in the `Players` collision group, and sets the player's `MovementMode` attribute to 1 when it is unset. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-world-destructables",
+     "title": "destructables",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.world.destructables` · Server · `von.loadlibrary(\"destructables\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Breakable wood and glass; see [Destructibles](destructibles). Lifecycle: `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`hit(part: Instance, pos: Vector3, dir: Vector3, power: number?)`",
+         "",
+         "Applies a hit to breakable wood or glass"
+        ],
+        [
+         "`explode(pos: Vector3, radius: number)`",
+         "",
+         "Breaks destructibles within `radius`"
+        ],
+        [
+         "`meleepower()`",
+         "number",
+         "The power of a melee hit"
+        ],
+        [
+         "`regenpartsasync()`",
+         "",
+         "Restores every broken part. Yields."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-world-props",
+     "title": "props",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.world.props` · Server · `von.loadlibrary(\"props\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Training dummies. In every instance tagged `TrainingDummy` that contains a `Dummy` model and a `Regenerating Pad` part, a dead dummy is replaced 3 seconds after death by a copy of the original, placed on the pad. Lifecycle: `init`, `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-world-spawning",
+     "title": "spawning",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.world.spawning` · Server · `von.loadlibrary(\"spawning\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. Joining, respawning and spawn selection. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`pickspawn()`",
+         "",
+         "Chooses a spawn from the SpawnLocations in `Workspace.Gameplay` (or Workspace). Without any, uses the GamePage spawn point or the map center."
+        ],
+        [
+         "`preload()`",
+         "{{kind, id}}",
+         "Assets for clients to preload. `kind` is `mesh`, `audio`, `image` or `anim`."
+        ],
+        [
+         "`spawnsounds(char: Model)`",
+         "",
+         "Adds the spawn sounds to a character"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-server-von",
+   "title": "server.von",
+   "pages": [
+    {
+     "id": "lib-von-interactions",
+     "title": "interactions",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.interactions` · Server · `von.loadlibrary(\"interactions\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. While a character's `Interacting` attribute is true, the held tool is unequipped and tools equipped during that time return to the backpack; trade weapons are exempt. When the attribute turns false, the tool is equipped again. Lifecycle: `start`, `stop`. No other exports."
+      }
+     ]
+    },
+    {
+     "id": "lib-von-von",
+     "title": "von",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von` · Server · `von.loadlibrary(\"von\")`"
+      },
+      {
+       "t": "p",
+       "x": "System. The Von boss. Lifecycle: `init`, `start`, `stop`."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`running(model: Instance)`",
+         "boolean",
+         "True when `model` is an active Von"
+        ],
+        [
+         "`canspawn()`",
+         "boolean",
+         "True when a Von can be summoned now"
+        ],
+        [
+         "`spawn(immediate: boolean?)`",
+         "",
+         "Summons Von. `immediate` skips the summon sequence."
+        ],
+        [
+         "`phase2(model: Model)`",
+         "",
+         "Transforms a Von into phase 2"
+        ],
+        [
+         "`transforming()`",
+         "boolean",
+         "True during a transformation"
+        ],
+        [
+         "`desummon(model: Model, reason: string?)`",
+         "",
+         "Removes a Von with the desummon sequence"
+        ],
+        [
+         "`desummoning(model: Model)`",
+         "boolean",
+         "True while a desummon is in progress"
+        ],
+        [
+         "`list()`",
+         "{Model}",
+         "Every active Von"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-brain",
+     "title": "von.brain",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.brain` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "The phase 1 Von behavior. `run` builds the Von state `v`, calls `setup(v, cfg)` of each section in this order: `core`, `interaction`, `qte`, `melee`, `gunstage`, `roam`, `mind`, `reactions`, `ledger`, `execution`; then runs the addons, then runs `sections.loop` until Von is removed."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Member",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`run(npc: Model, cfg: table, systems: table)`",
+         "",
+         "Runs the phase 1 brain for `npc`. Yields until Von is removed. Called by the [von](lib-von-von) system for every Von whose `Brain` attribute is not `von2`."
+        ],
+        [
+         "`addons(v: VonState, cfg: table)`",
+         "",
+         "Calls `setup(v, cfg)` of every ModuleScript in [von.addons](lib-von-addons) whose `Disabled` attribute is not true, then every addon registered with [von.vonaddon](api-vonaddon). An error in one addon is written to the output and does not stop the others. Used by both brains."
+        ],
+        [
+         "`extra`",
+         "table",
+         "Addons registered with `von.vonaddon`: function to `dock/plugin`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Before the sections run, `v` contains `npc`, `systems`, `humanoid`, `root`, `phase = 1` and `alive()`. `run` also creates the `IsExecuting` BoolValue and `VonKills` IntValue in `npc` when they are missing."
+      }
+     ]
+    },
+    {
+     "id": "lib-von-von2",
+     "title": "von.von2",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.von2` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "The phase 2 Von behavior. Its state is held in local variables and is not exposed. Addons receive a `v` that contains only `npc`, `humanoid`, `root`, `systems`, `phase = 2` and `alive()`; [brain.addons](lib-von-brain) runs them before the behavior loop starts."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`run(npc: Model, cfg: table, systems: table)`",
+         "",
+         "Runs the phase 2 brain for `npc`. Yields until Von is removed. Called by the [von](lib-von-von) system for every Von whose `Brain` attribute is `von2`."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-pathing",
+     "title": "von.pathing",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.pathing` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`new(npc, params)`",
+         "PathFollower",
+         "Creates a path follower for a character with pathfinding agent parameters `params`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-spawner",
+     "title": "von.spawner",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.spawner` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "The summon sequence and the restoration of the world after it. `spawner.spawn` is a child ModuleScript used by the sequence."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`spawn(immediate)`",
+         "thread",
+         "Runs the summon sequence and returns its thread"
+        ],
+        [
+         "`:CallModule(immediate)`",
+         "",
+         "Runs the summon sequence"
+        ],
+        [
+         "`restoresky(seconds)`",
+         "",
+         "Restores the sky over `seconds`"
+        ],
+        [
+         "`restorelava(seconds)`",
+         "",
+         "Restores the lava over `seconds`"
+        ],
+        [
+         "`restorewindows()`",
+         "",
+         "Restores the windows"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-phase2",
+     "title": "von.phase2",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.phase2` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`transform(von)`",
+         "",
+         "Transforms a Von into phase 2 with the transformation sequence"
+        ],
+        [
+         "`transforming()`",
+         "boolean",
+         "True during a transformation"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-desummon",
+     "title": "von.desummon",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.desummon` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`run(model, reason)`",
+         "",
+         "Runs the desummon sequence. Yields until Von is removed."
+        ],
+        [
+         "`active(model)`",
+         "boolean",
+         "True while `model` is being desummoned"
+        ],
+        [
+         "`restore()`",
+         "",
+         "Restores the world after Von is removed"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-antitrip",
+     "title": "von.antitrip",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.antitrip` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`protect(model)`",
+         "",
+         "Disables the tripping, sitting and flopping Humanoid states of `model` and stands it back up"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-limbstun",
+     "title": "von.limbstun",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.limbstun` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`pick(part)`",
+         "",
+         "The stun animation for a hit on `part`"
+        ],
+        [
+         "`play(model, anim)`",
+         "AnimationTrack?",
+         "Plays a stun animation"
+        ],
+        [
+         "`length(track)`",
+         "number",
+         "The duration of a stun track"
+        ],
+        [
+         "`flinch(model, part)`",
+         "",
+         "Plays the flinch for a hit on `part`"
+        ],
+        [
+         "`stop(model)`",
+         "",
+         "Stops the stun animation playing on `model`"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-rootmotion",
+     "title": "von.rootmotion",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.rootmotion` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "Root motion for animations on a model whose root part is anchored."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`preload(...)`",
+         "",
+         "Preloads root motion data for animations"
+        ],
+        [
+         "`endcf(model, anim, from, ignore)`",
+         "CFrame",
+         "Where the animation ends, checked against walls; `ignore` is excluded from the check"
+        ],
+        [
+         "`settle(model, anim, from, ignore)`",
+         "",
+         "Moves the model to the animation's end position"
+        ],
+        [
+         "`follow(model, from)`",
+         "",
+         "Moves the anchored root along with the animation"
+        ],
+        [
+         "`cancel(motor, root, from, state)`",
+         "",
+         "Cancels the root joint's animated offset"
+        ],
+        [
+         "`restore(motor, state)`",
+         "",
+         "Restores the joint's original pose"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-executions",
+     "title": "von.executions",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.executions` · Server · load by instance"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`run(name: string?, info)`",
+         "info",
+         "Prepares `info` and runs the playback module for execution `name`, if one exists"
+        ],
+        [
+         "`fx`",
+         "table",
+         "The loaded `executions.Effects` module"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "executions.Effects"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`bloodstream(info, options)`",
+         "",
+         "Repeated blood spray from one face of a body part. `options.untildeath` (default true) continues until the victim dies; otherwise it stops after `duration`."
+        ],
+        [
+         "`blackout(info)`",
+         "",
+         "Black screen for the victim"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "executions.Playbacks"
+      },
+      {
+       "t": "p",
+       "x": "`Execution1`, `Execution2` and `_Template`. Each exports `ExecutionCustomFunctionServer(info)`, which runs on the server when the execution animations begin. `info` holds the player, character, Von, victim track, Von track and shared CFrame."
+      }
+     ]
+    },
+    {
+     "id": "lib-von-sections",
+     "title": "von.sections",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.sections.<name>` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "The parts of the phase 1 brain. Each section exports `setup(v, cfg)`, which adds its fields and functions to `v`; `loop` exports `run(v, cfg)` instead. The fields each section adds are listed on [Von state](lib-von-state)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Section",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`core`",
+         "Pathing, animations and sounds, targeting, line of sight, and the hunted player"
+        ],
+        [
+         "`interaction`",
+         "Weapon interactions with a player"
+        ],
+        [
+         "`qte`",
+         "The grab minigame: pressure per player, selection and playback"
+        ],
+        [
+         "`melee`",
+         "Slashes, clashes and the attack cooldown. Also exports `inhitbox(v, char): boolean`, true when `char` is inside Von's melee hitbox."
+        ],
+        [
+         "`gunstage`",
+         "The gun stage: equipping, firing and tracers"
+        ],
+        [
+         "`roam`",
+         "Random roam positions"
+        ],
+        [
+         "`mind`",
+         "Decisions: aggression, tactics, blinking, rushing, movement and unsticking"
+        ],
+        [
+         "`reactions`",
+         "AOE blast and stuns"
+        ],
+        [
+         "`ledger`",
+         "Health tracking and the start of phase 2"
+        ],
+        [
+         "`execution`",
+         "Executions of downed players. Adds nothing to `v`."
+        ],
+        [
+         "`loop`",
+         "`run(v, cfg)`: every 0.1 seconds, updates the state attributes, picks the target and calls `v.think`, until `v.alive()` is false"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-state",
+     "title": "Von state (v)",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The table `v` holds the state of one phase 1 Von. Sections add to it in setup order and read it every tick. Addons receive it as their first argument. Times are `os.clock()` values in seconds; `char` is a character model."
+      },
+      {
+       "t": "h",
+       "x": "Base"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`npc`",
+         "Model",
+         "The Von model"
+        ],
+        [
+         "`humanoid`",
+         "Humanoid",
+         "Von's Humanoid"
+        ],
+        [
+         "`root`",
+         "BasePart",
+         "Von's HumanoidRootPart"
+        ],
+        [
+         "`systems`",
+         "table",
+         "Every server system by name"
+        ],
+        [
+         "`phase`",
+         "number",
+         "1 in the phase 1 brain, 2 in the phase 2 brain"
+        ],
+        [
+         "`alive()`",
+         "boolean",
+         "True while `npc` and `humanoid` are parented"
+        ],
+        [
+         "`sections`",
+         "table",
+         "The loaded section modules by name"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "core"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`ragdoll`",
+         "table",
+         "The [lib.ragdoll](lib-lib-ragdoll) module"
+        ],
+        [
+         "`path`",
+         "PathFollower",
+         "Von's [pathing](lib-von-pathing) follower"
+        ],
+        [
+         "`chasing`",
+         "boolean",
+         "True while Von chases `target`"
+        ],
+        [
+         "`target`",
+         "Model?",
+         "The character being chased"
+        ],
+        [
+         "`hunttarget`",
+         "Model?",
+         "The character being hunted while not chasing"
+        ],
+        [
+         "`lastspotted`",
+         "Model?",
+         "The last character `notifyspotted` was called for"
+        ],
+        [
+         "`canattack`",
+         "boolean",
+         "False during the attack cooldown"
+        ],
+        [
+         "`attacking`",
+         "boolean",
+         "True during a slash"
+        ],
+        [
+         "`alerting`",
+         "boolean",
+         "True during the alert animation"
+        ],
+        [
+         "`stunned`",
+         "boolean",
+         "True during a stun"
+        ],
+        [
+         "`wandered`",
+         "boolean",
+         "When true, the next `alertandchase` plays the alert animation before the chase; when false, the chase starts immediately. Starts true."
+        ],
+        [
+         "`incombat`",
+         "boolean",
+         "True while Von chases and is attacking, interacting, rushing, or within `cfg.brain.battlerange` studs of his focus target"
+        ],
+        [
+         "`chasestart`",
+         "number",
+         "Time the current chase began"
+        ],
+        [
+         "`attackgraceuntil`",
+         "number",
+         "`attack` does nothing before this time"
+        ],
+        [
+         "`kills`",
+         "number",
+         "Mirrors `killcounter.Value`"
+        ],
+        [
+         "`killcounter`",
+         "IntValue",
+         "`VonKills` in `npc`"
+        ],
+        [
+         "`executionflag`",
+         "BoolValue",
+         "`IsExecuting` in `npc`"
+        ],
+        [
+         "`lastteleport`",
+         "number",
+         "Time of the last teleport"
+        ],
+        [
+         "`soundsfolder`",
+         "Folder?",
+         "`Sounds` in `npc`"
+        ],
+        [
+         "`teleportsound`, `teleportvfx`",
+         "Instance?",
+         "Teleport sound and the `TeleportVFX` attachment"
+        ],
+        [
+         "`runtrack`, `swingtrack1`, `swingtrack2`, `alerttrack`",
+         "AnimationTrack",
+         "Run, slash and alert animations; `runanimation`, `swinganim1`, `swinganim2`, `alertanim` are their Animation instances"
+        ],
+        [
+         "`hitsound`, `alertsound`",
+         "AudioPlayer",
+         "Hit and alert sounds"
+        ],
+        [
+         "`aimatt`, `aimalign`",
+         "Attachment, AlignOrientation",
+         "Turns Von toward a direction while `aimalign.Enabled` is true"
+        ],
+        [
+         "`knockplayer(char, from: Vector3, strength: number)`",
+         "",
+         "Shakes the player's camera away from `from`"
+        ],
+        [
+         "`playteleportvfx()`",
+         "",
+         "Plays the teleport sound and emits 15 particles from each emitter in `teleportvfx`"
+        ],
+        [
+         "`claimownership()`",
+         "",
+         "Sets the network owner of `root` to the server when it is not anchored"
+        ],
+        [
+         "`setgroup(part: Instance)`",
+         "",
+         "Puts a BasePart in the `Von` collision group"
+        ],
+        [
+         "`stabilizenpc()`",
+         "",
+         "Ends PlatformStand and stands Von up. Yields one frame."
+        ],
+        [
+         "`resetai()`",
+         "",
+         "Clears `chasing`, `target`, `hunttarget`, `attacking` and `alerting`"
+        ],
+        [
+         "`notifyteleport(pos: Vector3, target: Model?, rush: boolean?)`",
+         "",
+         "Plays the teleport scare for the target and for players near `pos`"
+        ],
+        [
+         "`hitfx(char)`",
+         "",
+         "Starts bleeding through [states.vonhit](lib-players-states) and plays the hit effect for the player"
+        ],
+        [
+         "`notifyspotted(target: Model?)`",
+         "",
+         "Tells the player that Von spotted them"
+        ],
+        [
+         "`sethunted(char: Model?)`",
+         "",
+         "Moves the `VonHunted` attribute to `char`"
+        ],
+        [
+         "`alertandchase(target: Model)`",
+         "",
+         "Starts chasing `target` and notifies the player. When `wandered` is true, plays the alert animation first and clears `wandered`. Does nothing while `alerting`. Without the alert, does nothing when `target` is dead or shielded."
+        ],
+        [
+         "`canseetarget(targetroot: BasePart)`",
+         "boolean",
+         "True when a ray from Von reaches `targetroot`"
+        ],
+        [
+         "`shielded(char)`",
+         "boolean",
+         "True when `char` has a ForceField that Von does not own"
+        ],
+        [
+         "`armed(char)`",
+         "boolean",
+         "True when `char` holds a melee weapon or gun"
+        ],
+        [
+         "`ignored(char)`",
+         "boolean",
+         "True before the character's `VonIgnoreUntil` attribute time"
+        ],
+        [
+         "`targetscore(char, dist: number)`",
+         "number",
+         "`dist`, multiplied by `cfg.unarmedweight` when unarmed. Lower is preferred."
+        ],
+        [
+         "`pickhunt()`",
+         "Model?",
+         "The character to hunt, by `targetscore`"
+        ],
+        [
+         "`getnearestvisibletarget()`",
+         "Model?",
+         "The nearest visible character"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "interaction"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`interacting`",
+         "boolean",
+         "True during an interaction, grab minigame or phase 2 transformation"
+        ],
+        [
+         "`interactionfolder`",
+         "Folder",
+         "`ReplicatedStorage.Interactions`"
+        ],
+        [
+         "`interactionkind`",
+         "string?",
+         "The interaction animation set of the current weapon"
+        ],
+        [
+         "`getinteractionanim(who: string, name: string)`",
+         "Animation?",
+         "An animation from the current interaction set"
+        ],
+        [
+         "`standheight(hum, root, char)`",
+         "number",
+         "Height of `root` above the ground for a standing character"
+        ],
+        [
+         "`playinteraction(player: Player)`",
+         "",
+         "Plays the weapon interaction with the player. Does nothing while `interacting`."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "qte"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`qtefolder`",
+         "Folder",
+         "`Interactions.QTE_STRUGGLE`"
+        ],
+        [
+         "`qtepressure`",
+         "table",
+         "Grab pressure per player"
+        ],
+        [
+         "`lastqte`",
+         "number",
+         "Time of the last grab minigame"
+        ],
+        [
+         "`qtestate`, `qtesession`, `qtesettings`, `qtefire`",
+         "any",
+         "State of the running grab minigame"
+        ],
+        [
+         "`playingqtesounds`",
+         "table",
+         "Playing minigame sounds by name"
+        ],
+        [
+         "`addpressure(player, amount: number)`, `getpressure(player)`",
+         "number",
+         "Adds to or reads the player's pressure, which decays by `cfg.qtedecay` per second"
+        ],
+        [
+         "`qtecandidate()`",
+         "Player?",
+         "The player to grab, or nil during `cfg.qtecooldown`"
+        ],
+        [
+         "`playqte(player)`",
+         "",
+         "Grabs the player and runs the minigame. Does nothing while `interacting`."
+        ],
+        [
+         "`runqte(...)`",
+         "",
+         "Runs the minigame playback. Called by `playqte`."
+        ],
+        [
+         "`endqte()`",
+         "",
+         "Ends the running minigame"
+        ],
+        [
+         "`getqteanim(who, name)`, `qteanimation(settings, key)`",
+         "Animation?",
+         "Minigame animations"
+        ],
+        [
+         "`playcue(name, fallback)`, `playqtesound(name)`, `playwhenstarted(track, name)`, `fadeqtesound(name, seconds)`",
+         "",
+         "Minigame sounds"
+        ],
+        [
+         "`ragdollvon(duration, push, posetrack)`",
+         "",
+         "Ragdolls Von"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "melee"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`attack(hum: Humanoid, front: boolean?)`",
+         "",
+         "Slashes at `hum`. Does nothing while `attacking`, before `attackgraceuntil`, when `hum` is dead, or during the cooldown unless `front` is true."
+        ],
+        [
+         "`lastfight`, `clashedat`, `slashedat`",
+         "number",
+         "Times of the last fight action, clash and slash"
+        ],
+        [
+         "`clashuntil`",
+         "number",
+         "End of the clash window"
+        ],
+        [
+         "`focuslock`",
+         "Model?",
+         "Character Von stays on after a fight"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "gunstage"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`gunmode`",
+         "boolean",
+         "True during the gun stage"
+        ],
+        [
+         "`gunequipped`, `guneqipping`",
+         "boolean",
+         "Gun equip state"
+        ],
+        [
+         "`gunstageend`",
+         "number",
+         "End time of the gun stage: the `GunModeDuration` attribute, else `cfg.gunstageduration`"
+        ],
+        [
+         "`draco`, `chainsaw`",
+         "Instance?",
+         "The gun and chainsaw models in `npc`"
+        ],
+        [
+         "`bulletspeed`, `tracerlength`, `tracercolor`, `spread`, `headmult`, `maxdist`",
+         "number, Color3",
+         "Shot settings: 900, 22, rgb(255, 214, 140), 1.6, 1.75, `cfg.gunfirerange * 1.6`"
+        ],
+        [
+         "`bulletparams`",
+         "RaycastParams",
+         "Shot raycast parameters"
+        ],
+        [
+         "`lastshot`, `firing`",
+         "number, boolean",
+         "Fire state"
+        ],
+        [
+         "`startgunstage()`, `endgunstage()`",
+         "",
+         "Starts or ends the gun stage. `endgunstage` resets `killcounter`."
+        ],
+        [
+         "`equipgun()`, `unequipgun()`, `showgun()`, `hidegun()`",
+         "",
+         "Gun visibility and equip"
+        ],
+        [
+         "`hidechainsaw()`, `showchainsaw()`, `silencechainsaw()`",
+         "",
+         "Chainsaw visibility and sound"
+        ],
+        [
+         "`gunbehavior(char)`",
+         "",
+         "Gun stage behavior for the target. Called every loop tick while `gunmode` is true."
+        ],
+        [
+         "`gunfire(char)`, `fireloop()`",
+         "",
+         "Fires at the target"
+        ],
+        [
+         "`firebullet(origin: Vector3, dir: Vector3, onhit)`",
+         "",
+         "Fires one tracer round"
+        ],
+        [
+         "`onbullethit(result: RaycastResult)`",
+         "",
+         "Applies a round's hit"
+        ],
+        [
+         "`facetarget(targetroot: BasePart)`",
+         "",
+         "Turns Von toward the target"
+        ],
+        [
+         "`emitmuzzleflash()`, `playfiresound()`, `playbullethit(part)`, `impactfx(pos, normal, part, flesh)`, `smoketrail(a, b)`",
+         "",
+         "Shot effects"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "roam"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`getrandomposition()`",
+         "Vector3",
+         "A random point between half and all of `cfg.roamradius` studs from Von"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "mind"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`aggro`",
+         "number",
+         "Aggression, 0–100. Starts at `cfg.brain.startaggro`. Mirrored in the `Aggression` attribute."
+        ],
+        [
+         "`tactic`, `tacticuntil`",
+         "string, number",
+         "The current tactic and when it ends"
+        ],
+        [
+         "`nextblink`, `lastblinkangle`",
+         "number",
+         "Teleport timing"
+        ],
+        [
+         "`staring`",
+         "boolean",
+         "True while Von stares at his target"
+        ],
+        [
+         "`rushing`, `rushstart`, `rushdir`",
+         "Model?, number, Vector3",
+         "The rushed character, when the rush began and its direction"
+        ],
+        [
+         "`unreachable`",
+         "number?",
+         "Time the current goal became unreachable"
+        ],
+        [
+         "`chasespeed`",
+         "number",
+         "Current chase speed"
+        ],
+        [
+         "`addaggro(n: number)`",
+         "",
+         "Adds `n` to `aggro`, clamped to 0–100"
+        ],
+        [
+         "`think(target, troot, thum, distance)`",
+         "",
+         "One decision for the current target. Called by `loop` every tick."
+        ],
+        [
+         "`goto(pos: Vector3, speed: number?, who: Model?)`",
+         "",
+         "Moves toward `pos`, pathfinding and unsticking when needed"
+        ],
+        [
+         "`unstuck(who)`",
+         "boolean",
+         "Teleports Von to a reachable spot near `who`. False when not possible."
+        ],
+        [
+         "`blink(target, mode, scare, rush, force)`",
+         "boolean",
+         "Teleports near `target`. False when Von is busy, not chasing `target`, or `canteleport()` is false without `force`."
+        ],
+        [
+         "`canteleport()`",
+         "boolean",
+         "True within `cfg.brain.teleportafterhit` seconds of a slash"
+        ],
+        [
+         "`endrush()`",
+         "",
+         "Ends a rush"
+        ],
+        [
+         "`roamspot()`",
+         "Vector3?",
+         "A random ground point within `cfg.roamradius`"
+        ],
+        [
+         "`clearline(from: Vector3, to: Vector3)`",
+         "boolean",
+         "True when nothing blocks a flat line between the points"
+        ],
+        [
+         "`groundat(pos: Vector3, params: RaycastParams?)`",
+         "Vector3?",
+         "Walkable ground below `pos`, excluding water and steep slopes"
+        ],
+        [
+         "`stat(name: string, value: any)`",
+         "",
+         "Sets an attribute of `npc` when it changed"
+        ],
+        [
+         "`playat(template: AudioPlayer)`",
+         "",
+         "Plays a copy of `template` at Von"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "reactions"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`aoeactive`, `aoepending`",
+         "boolean",
+         "True during and before an AOE blast"
+        ],
+        [
+         "`lastaoetriggertime`",
+         "number",
+         "Time of the last AOE trigger"
+        ],
+        [
+         "`nextshotstun`",
+         "number",
+         "Gun stuns do nothing before this time"
+        ],
+        [
+         "`playaoe()`",
+         "",
+         "Plays the AOE blast"
+        ],
+        [
+         "`doaoeimpact()`",
+         "",
+         "Applies the AOE blast within the `AOEBlastRadius` attribute radius"
+        ],
+        [
+         "`playstun(override, gun: boolean?)`",
+         "",
+         "Stuns Von. Does nothing while stunned, in an AOE or interacting."
+        ],
+        [
+         "`emitaoeattachment(attachment, amount)`, `playaoesound(template)`",
+         "",
+         "AOE effects"
+        ],
+        [
+         "`aoeanimation`, `aoestartupsound`, `aoeexplosionsound`, `aoeexplosionsoundimpact`, `aoeheadmain`, `aoestartupattachment`, `aoeexplosionattachment`, `shockwavetemplate`",
+         "Instance?",
+         "AOE assets"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "ledger"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`phase2damage`",
+         "number",
+         "Damage taken toward `cfg.phase2threshold`"
+        ],
+        [
+         "`phase2started`",
+         "boolean",
+         "True once the phase 2 transformation began"
+        ],
+        [
+         "`lastobservedhealth`, `restoringhealth`",
+         "number, boolean",
+         "Health tracking"
+        ],
+        [
+         "`startphase2()`",
+         "",
+         "Starts the phase 2 transformation. Runs once."
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "loop"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Field",
+        "Type",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`huntedwas`",
+         "Model?",
+         "The hunted character from the previous tick"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-addons",
+     "title": "von.addons",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.von.addons` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "Modules that add behavior to every Von. Each exports `setup(v, cfg)`, called by [brain.addons](lib-von-brain) after the sections are set up, in both phases. A module whose `Disabled` attribute is true is skipped. Plugins cannot place modules in this folder; they add addons with [von.vonaddon](api-vonaddon)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Addon",
+        "Phase",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`beartrap`",
+         "1",
+         "Stops Von while the `BearTrapped` attribute is true and plays the stun sound for melee hits during the trap. On release, Von resumes and gains `cfg.trapaggro` aggression (default 30)."
+        ],
+        [
+         "`desummonhook`",
+         "1",
+         "Keeps the `Busy` attribute equal to whether Von is interacting, executing, stunned or in an AOE. When the `Desummoning` attribute becomes true, resets the AI and holds Von in place."
+        ],
+        [
+         "`headlook`",
+         "1",
+         "Sets the `LookTarget` ObjectValue in Von to his target, or to the nearest living player within `cfg.headlookrange` studs, every `cfg.headlookrate` seconds. Cleared while Von is busy."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-qteserver",
+     "title": "QTEServer",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.QTEServer` · Server · `von.loadlibrary(\"QTEServer\")`"
+      },
+      {
+       "t": "p",
+       "x": "Server side of the grab minigame. The shared side is [QTE](lib-qte)."
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`new(action, random, time, failbranch, options)`",
+         "",
+         "Defines a QTE step"
+        ],
+        [
+         "`runaction(session, module, pool, time, options)`",
+         "",
+         "Runs one action in a session"
+        ],
+        [
+         "`opensession(thread, session)`",
+         "",
+         "Associates a session with a thread"
+        ],
+        [
+         "`closesession(thread)`",
+         "",
+         "Ends the thread's session"
+        ],
+        [
+         "`session()`",
+         "",
+         "The current thread's session"
+        ],
+        [
+         "`length()`",
+         "number",
+         "The length of the current playback"
+        ],
+        [
+         "`keyframetime(name, fallbackfraction)`",
+         "number",
+         "The time of a named animation keyframe, or `fallbackfraction` of the length"
+        ],
+        [
+         "`wait(seconds)`, `waituntil(seconds)`",
+         "",
+         "Waits within the current session"
+        ],
+        [
+         "`playbacks`",
+         "Folder",
+         "`QTEServer.Playbacks`"
+        ],
+        [
+         "`serverfx`",
+         "table",
+         "The loaded `QTEServer.Effects` module"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "x": "QTEServer.Effects"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Function",
+        "Returns",
+        "Description"
+       ],
+       "rows": [
+        [
+         "`dropchainsaw(info)`",
+         "",
+         "Removes Von's chainsaw and drops a physical copy in front of the grabbed player until the QTE ends"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lib-von-qteserver-actions",
+     "title": "QTEServer.Actions",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.QTEServer.Actions.<name>` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "Server side of each action type. Each exports `server(ctx)`. `SkillCheck` also exports `needle(t, speed)`. Modules: `KeyPress`, `Spam`, `AlternateSpam`, `KeyBarage`, `KeyHold`, `SkillCheck`, `BreakFree`."
+      }
+     ]
+    },
+    {
+     "id": "lib-von-qteserver-playbacks",
+     "title": "QTEServer.Playbacks",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ServerScriptService.server.von.QTEServer.Playbacks.<name>` · Server · load by instance"
+      },
+      {
+       "t": "p",
+       "x": "Grab minigame playbacks per weapon: `Default`, `Machete` and `_Template`. Each exports `:TriggerNew()` and `QTECustomFunctionServer(info)`, which runs on the server when the animations begin. `info` holds the player, character, Von, weapon and settings."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
